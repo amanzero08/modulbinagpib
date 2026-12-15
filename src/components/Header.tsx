@@ -7,7 +7,6 @@ interface HeaderProps {
   activeView: 'dashboard' | 'form';
   onGoDashboard: () => void;
   onCreateNew: () => void;
-  onOpenDockerGuide: () => void;
   onShareLink?: () => void;
 }
 
@@ -15,7 +14,6 @@ export const Header: React.FC<HeaderProps> = ({
   activeView,
   onGoDashboard,
   onCreateNew,
-  onOpenDockerGuide,
   onShareLink,
 }) => {
   const { isInstallable, isInstalled, isIOS, install } = usePWAInstall();
@@ -72,13 +70,6 @@ export const Header: React.FC<HeaderProps> = ({
               }`}
             >
               Daftar Form
-            </button>
-            <button
-              type="button"
-              onClick={onOpenDockerGuide}
-              className="whitespace-nowrap shrink-0 py-1 transition-colors hover:text-blue-900 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-900"
-            >
-              Supabase Docker
             </button>
             {!isInstalled && (isInstallable || isIOS) && (
               <button

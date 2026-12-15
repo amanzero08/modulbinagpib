@@ -1,7 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { CheckCircle2, Info, X, XCircle } from 'lucide-react';
 import { DashboardView } from './components/DashboardView.tsx';
-import { DockerSupabaseModal } from './components/DockerSupabaseModal.tsx';
 import { FormWorkspace } from './components/FormWorkspace.tsx';
 import { Header, OfflineIndicator } from './components/Header.tsx';
 import { SEED_FORMS } from './data/master-data.ts';
@@ -45,8 +44,6 @@ export default function App() {
   const [activeFormId, setActiveFormId] = useState<string | null>(() =>
     parseFormIdFromLocation()
   );
-  const [storageMode, setStorageMode] = useState<'supabase' | 'local'>('local');
-  const [dockerModalOpen, setDockerModalOpen] = useState(false);
   const [toasts, setToasts] = useState<ToastMessage[]>([]);
 
   const notify = useCallback(
@@ -79,16 +76,7 @@ export default function App() {
   const loadForms = useCallback(async () => {
     setLoadingForms(true);
     try {
-      const [formsRes, healthRes] = await Promise.all([
-        fetch('/api/form'),
-        fetch('/api/health').catch(() => null),
-      ]);
-      if (healthRes && healthRes.ok) {
-        const hJson = await healthRes.json();
-        if (hJson?.data?.storageMode === 'supabase') {
-          setStorageMode('supabase');
-        }
-      }
+      const formsRes = await fetch('/api/form');
       if (!formsRes.ok) throw new Error('Gagal memuat form');
       const json = await formsRes.json();
       const loaded = (json.data ?? []) as WorkshopForm[];
@@ -251,7 +239,6 @@ export default function App() {
         activeView={activeForm ? 'form' : 'dashboard'}
         onGoDashboard={() => navigateTo('/', null)}
         onCreateNew={() => void handleCreateNew()}
-        onOpenDockerGuide={() => setDockerModalOpen(true)}
         onShareLink={activeForm ? () => void handleShareLink() : undefined}
       />
 
@@ -271,15 +258,8 @@ export default function App() {
           onCreateNew={() => void handleCreateNew()}
           onDuplicateForm={(f) => void handleDuplicateForm(f)}
           onDeleteForm={(id) => void handleDeleteForm(id)}
-          onOpenDockerGuide={() => setDockerModalOpen(true)}
         />
       )}
-
-      <DockerSupabaseModal
-        open={dockerModalOpen}
-        storageMode={storageMode}
-        onClose={() => setDockerModalOpen(false)}
-      />
 
       <OfflineIndicator />
 

@@ -7,7 +7,6 @@ import {
   FileText,
   Plus,
   Search,
-  Server,
   Trash2,
 } from 'lucide-react';
 import { computeCompletionPercent, runStructuralCrosscheck } from '../lib/form-logic.ts';
@@ -22,7 +21,6 @@ interface DashboardViewProps {
   onCreateNew: () => void;
   onDuplicateForm: (form: WorkshopForm) => void;
   onDeleteForm: (formId: string) => void;
-  onOpenDockerGuide: () => void;
 }
 
 const JALUR_OPTIONS: Array<'Semua' | JalurMateri> = [
@@ -40,7 +38,6 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
   onCreateNew,
   onDuplicateForm,
   onDeleteForm,
-  onOpenDockerGuide,
 }) => {
   const [search, setSearch] = useState('');
   const [jalurFilter, setJalurFilter] = useState<'Semua' | JalurMateri>('Semua');
@@ -94,7 +91,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
           <p className="mt-3 max-w-2xl text-sm leading-relaxed text-slate-600">
             Ruang kerja digital kelompok untuk merancang keterkaitan Kemampuan Utama, Karakter
             Kristus, Perilaku Kunci, Tujuan Instruksional Khusus (TIK), hingga usulan Tim Penulis
-            secara real-time dengan dukungan Asisten AI dan penyimpanan Supabase di Docker.
+            secara real-time dengan dukungan Asisten AI dan penyimpanan Supabase Cloud.
           </p>
         </div>
 
@@ -109,14 +106,6 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
               Pasang Aplikasi Desktop
             </button>
           )}
-          <button
-            type="button"
-            onClick={onOpenDockerGuide}
-            className="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-medium text-slate-800 transition-colors hover:bg-slate-50 whitespace-nowrap shrink-0"
-          >
-            <Server className="h-4 w-4 text-slate-600" aria-hidden="true" />
-            Panduan Supabase Docker
-          </button>
           <button
             type="button"
             onClick={onCreateNew}
