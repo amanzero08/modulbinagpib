@@ -31,7 +31,7 @@ export const AiSuggestionCard: React.FC<AiSuggestionCardProps> = ({
   onDismiss,
 }) => {
   return (
-    <div className="mt-4 rounded-lg border border-line bg-surface-muted p-4">
+    <div className="mt-4 rounded-xl border border-brand-line bg-ai-surface p-4 shadow-xs">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line pb-2.5">
         <div className="flex items-center gap-2">
           <span className="text-xs font-semibold text-ink">{title}</span>

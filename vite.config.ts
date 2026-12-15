@@ -16,7 +16,7 @@ export default defineConfig(() => {
         includeAssets: ['icon.svg', 'apple-touch-icon.png', 'pwa-192x192.png', 'pwa-512x512.png', 'pwa-maskable-512x512.png'],
         manifest: {
           id: '/',
-          name: 'Form Modul-Bina GPIB — Lokakarya Kolaboratif',
+          name: 'Modul Bina GPIB — Lokakarya Kolaboratif',
           short_name: 'Form GPIB',
           description: 'Aplikasi PWA Desktop-First Form Kerja Kelompok Modul–Materi Bina GPIB berbasis PKUPPG III.',
           theme_color: COLORS.brand,

@@ -38,16 +38,16 @@ export const Langkah1Form: React.FC<Langkah1FormProps> = ({
 
   return (
     <div className="space-y-8">
-      <div className="border-b border-line pb-4">
-        <p className="text-xs font-medium text-faint">Langkah 1 dari 5 · 14 Kemampuan Utama</p>
-        <h2 className="mt-1 text-xl tracking-tight font-semibold text-ink">
+      <div className="space-y-3 border-b border-line pb-5">
+        <p className="eyebrow">Langkah 1 dari 5 · 7 Profil · 14 Kemampuan Utama</p>
+        <h2 className="text-2xl font-bold tracking-tight text-ink">
           Kemampuan Utama (KU)
         </h2>
-        <p className="mt-1.5 text-sm text-muted">
-          Pertanyaan pemandu:{' '}
+        <div className="prompt-callout">
+          <span className="font-semibold text-brand">Pertanyaan pemandu:</span>{' '}
           <em>Kemampuan pemimpin apa yang paling perlu dibentuk oleh materi ini?</em> Pilih maksimal
           3 KU secara berurutan berdasarkan prioritas relevansi.
-        </p>
+        </div>
       </div>
 
       <div className="divide-y divide-line">

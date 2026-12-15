@@ -26,7 +26,7 @@ import type {
   WorkshopForm,
 } from '../types/form.ts';
 import { AiAssistantPanel } from './AiAssistantPanel.tsx';
-import { FormStepper } from './FormStepper.tsx';
+import { FormStepper, FORM_STEPS } from './FormStepper.tsx';
 import { Bagian0Form } from './steps/Bagian0Form.tsx';
 import { Langkah1Form } from './steps/Langkah1Form.tsx';
 import { Langkah2Form } from './steps/Langkah2Form.tsx';
@@ -314,6 +314,8 @@ export const FormWorkspace: React.FC<FormWorkspaceProps> = ({
           formId: form.id,
           namaMateri: form.namaMateri,
           jalur: form.jalur,
+          deskripsiSingkat: form.deskripsiSingkat?.trim() || undefined,
+          tujuanUmum: form.tujuanUmum?.trim() || undefined,
           kuIds: getSelectedKuIds(form.step1),
           karakterIds: getSelectedKarakterIds(form.step2),
           pkIds: getSelectedPkIds(form.step3),
@@ -322,6 +324,7 @@ export const FormWorkspace: React.FC<FormWorkspaceProps> = ({
             sikapSosial: form.step4.sikapSosial,
             pengetahuan: form.step4.pengetahuan,
             keterampilan: form.step4.keterampilan,
+            parameterPerRanah: form.step4.parameterPerRanah,
           },
         }),
       });
@@ -356,9 +359,13 @@ export const FormWorkspace: React.FC<FormWorkspaceProps> = ({
           formId: form.id,
           namaMateri: form.namaMateri,
           jalur: form.jalur,
+          jenjangSasaran: form.jenjangSasaran?.length ? form.jenjangSasaran : undefined,
+          deskripsiSingkat: form.deskripsiSingkat?.trim() || undefined,
+          tujuanUmum: form.tujuanUmum?.trim() || undefined,
           kuIds,
           karakterIds: getSelectedKarakterIds(form.step2),
           pkIds: getSelectedPkIds(form.step3),
+          parameterPerRanah: form.step4.parameterPerRanah,
         }),
       });
       const json = await res.json();
@@ -368,6 +375,7 @@ export const FormWorkspace: React.FC<FormWorkspaceProps> = ({
       handleFormChange((prev) => ({
         ...prev,
         step4: {
+          ...prev.step4,
           sikapSpiritual: json.data.sikapSpiritual ?? '',
           sikapSosial: json.data.sikapSosial ?? '',
           pengetahuan: json.data.pengetahuan ?? '',
@@ -486,55 +494,47 @@ export const FormWorkspace: React.FC<FormWorkspaceProps> = ({
 
   return (
     <div className="app-shell flex flex-col">
-      {/* Sub-header metadata bar (unboxed clean typography) */}
-      <div className="border-b border-line bg-surface-muted/80">
-        <div className="mx-auto flex max-w-app flex-wrap items-center justify-between gap-3 px-4 py-2.5 text-xs text-muted sm:px-6 lg:px-8">
-          <div className="flex flex-wrap items-center gap-2">
+      {/* Context bar: form identity, status, collaboration & save state */}
+      <div className="border-b border-line bg-surface/70">
+        <div className="mx-auto flex max-w-app flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-3 text-xs text-muted sm:px-6 lg:px-8">
+          <div className="flex min-w-0 flex-wrap items-center gap-x-2.5 gap-y-1.5">
             <button
               type="button"
               onClick={onBackToDashboard}
-              className="inline-flex items-center gap-1 font-medium text-body hover:text-brand"
+              className="group -ml-2 inline-flex items-center gap-1.5 rounded-lg px-2 py-1 font-medium text-muted transition-colors duration-200 hover:bg-surface-muted hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
             >
-              <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+              <ArrowLeft
+                className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-x-0.5"
+                aria-hidden="true"
+              />
               Kembali ke Daftar
             </button>
-            <span aria-hidden="true" className="text-line-strong">
-              /
-            </span>
-            <span className="font-mono font-semibold text-brand">
+            <span aria-hidden="true" className="h-4 w-px bg-line" />
+            <span className="rounded-md bg-brand-soft px-1.5 py-0.5 font-mono text-nano font-semibold tracking-wide text-brand">
               {form.kode || 'BARU'}
             </span>
-            <span aria-hidden="true" className="text-line-strong">
-              ·
-            </span>
-            <span className="font-medium text-ink">
+            <span className="font-display text-base leading-tight font-medium text-ink">
               {form.namaMateri || 'Materi Baru'}
             </span>
-            <span aria-hidden="true" className="text-line-strong">
-              ·
-            </span>
-            <span>{form.jalur}</span>
-            <span aria-hidden="true" className="text-line-strong">
-              ·
-            </span>
+            <span className="badge badge-neutral">{form.jalur}</span>
             <span
-              className={
-                form.step5.status === 'submitted'
-                  ? 'font-semibold text-success-strong'
-                  : 'font-medium text-warning-strong'
-              }
+              className={`badge ${
+                form.step5.status === 'submitted' ? 'badge-success' : 'badge-warning'
+              }`}
             >
               {form.step5.status === 'submitted' ? 'Submitted' : 'Draft'}
             </span>
           </div>
 
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-3 text-nano sm:gap-4">
             <span className="inline-flex items-center gap-1.5 text-muted tabular-nums">
               <Users className="h-3.5 w-3.5 text-subtle" aria-hidden="true" />
               {activeUsers} kolaborator aktif
             </span>
 
-            <span className="inline-flex items-center gap-1.5 text-faint">
+            <span aria-hidden="true" className="h-3.5 w-px bg-line" />
+
+            <span className="inline-flex items-center gap-1.5 font-medium text-faint">
               {saveState === 'saving' && (
                 <>
                   <Loader2 className="h-3.5 w-3.5 animate-spin text-brand" />
@@ -551,7 +551,15 @@ export const FormWorkspace: React.FC<FormWorkspaceProps> = ({
                   })}
                 </>
               )}
-              {saveState === 'dirty' && 'Perubahan belum disimpan'}
+              {saveState === 'dirty' && (
+                <>
+                  <span
+                    aria-hidden="true"
+                    className="h-1.5 w-1.5 rounded-full bg-warning"
+                  />
+                  Perubahan belum disimpan
+                </>
+              )}
               {saveState === 'offline' && (
                 <>
                   <CloudOff className="h-3.5 w-3.5 text-warning-strong" />
@@ -572,11 +580,11 @@ export const FormWorkspace: React.FC<FormWorkspaceProps> = ({
       />
 
       {/* Main 65 / 35 Desktop Grid */}
-      <main className="mx-auto w-full max-w-app flex-1 px-4 py-8 sm:px-6 lg:px-8">
+      <main className="mx-auto w-full max-w-app flex-1 px-4 py-7 sm:px-6 sm:py-8 lg:px-8">
         {validationErrors.length > 0 && (
           <div
             role="alert"
-            className="mb-6 rounded-lg border border-danger-line bg-danger-soft p-4 text-sm text-danger-ink"
+            className="mb-6 rounded-xl border border-danger-line bg-danger-soft p-4 text-sm text-danger-ink shadow-xs"
           >
             <div className="flex items-start gap-2.5">
               <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-danger-strong" aria-hidden="true" />
@@ -592,10 +600,10 @@ export const FormWorkspace: React.FC<FormWorkspaceProps> = ({
           </div>
         )}
 
-        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start lg:gap-8">
           {/* Form Area: 65% (8 of 12 cols) */}
           <div className="lg:col-span-8">
-            <div className="rounded-lg border border-line bg-surface p-6 sm:p-8">
+            <div className="card-elevated p-6 sm:p-8">
               {currentStep === 0 && (
                 <Bagian0Form
                   form={form}
@@ -667,23 +675,32 @@ export const FormWorkspace: React.FC<FormWorkspaceProps> = ({
       </main>
 
       {/* Bottom Sticky Navigation Footer */}
-      <footer className="sticky bottom-0 z-20 border-t border-line bg-surface/95 backdrop-blur-sm">
-        <div className="mx-auto flex max-w-app items-center justify-between gap-2 px-3 py-2.5 sm:gap-3 sm:px-6 sm:py-3 lg:px-8">
+      <footer className="sticky bottom-0 z-20 border-t border-line bg-surface/90 backdrop-blur-md">
+        <div className="mx-auto grid max-w-app grid-cols-[1fr_auto_1fr] items-center gap-3 px-4 py-3 sm:px-6 lg:px-8">
           <button
             type="button"
             disabled={currentStep === 0}
             onClick={() => void goToStep(currentStep - 1)}
-            className="btn-secondary px-2.5 py-2 text-xs sm:px-3.5 sm:text-sm"
+            className="btn-secondary justify-self-start px-3 py-2 text-xs sm:px-4 sm:text-sm"
           >
             <ArrowLeft className="h-3.5 w-3.5 sm:h-4 sm:w-4" aria-hidden="true" />
             Sebelumnya
           </button>
 
-          <div className="flex items-center gap-2 sm:gap-2.5">
+          <div className="hidden text-center lg:block">
+            <p className="text-nano font-semibold tracking-widest text-faint uppercase">
+              {FORM_STEPS[currentStep]?.shortLabel ?? `Langkah ${currentStep}`}
+            </p>
+            <p className="mt-0.5 font-display text-sm font-medium text-ink-soft">
+              {FORM_STEPS[currentStep]?.title}
+            </p>
+          </div>
+
+          <div className="flex items-center gap-2 justify-self-end sm:gap-2.5">
             <button
               type="button"
               onClick={() => void persistForm(form, false)}
-              className="btn-secondary px-2.5 py-2 text-xs sm:px-3.5 sm:text-sm"
+              className="btn-secondary px-3 py-2 text-xs sm:px-4 sm:text-sm"
             >
               <Save className="h-3.5 w-3.5 text-muted sm:h-4 sm:w-4" aria-hidden="true" />
               <span className="hidden sm:inline">Simpan Draft</span>

@@ -1,0 +1,5544 @@
+{
+  "version": "draft151226",
+  "kompetensiFundamental": [
+    {
+      "id": 1,
+      "nama": "Spiritualitas"
+    },
+    {
+      "id": 2,
+      "nama": "Penuh Pertimbangan"
+    },
+    {
+      "id": 3,
+      "nama": "Pantang Menyerah"
+    },
+    {
+      "id": 4,
+      "nama": "Menguasai Diri"
+    },
+    {
+      "id": 5,
+      "nama": "Mengasihi Sesama"
+    },
+    {
+      "id": 6,
+      "nama": "Dapat Diandalkan"
+    },
+    {
+      "id": 7,
+      "nama": "Senantiasa Mengucap Syukur"
+    },
+    {
+      "id": 8,
+      "nama": "Bertindak Sebagai Pendorong"
+    },
+    {
+      "id": 9,
+      "nama": "Menghormati Pimpinan"
+    }
+  ],
+  "karakterKristus": [
+    {
+      "id": 1,
+      "fundamentalId": 1,
+      "nama": "Spiritualitas",
+      "definisi": "Mengaku imannya kepada Yesus Kristus sebagai Juru selamatnya dan oleh kemurahan Allah melalui Yesus Kristus, dalam persekutuan dengan Roh Kudus, martabatnya sebagai manusia yang diciptakan menurut gambar Allah dipulihkan kembali"
+    },
+    {
+      "id": 2,
+      "fundamentalId": 2,
+      "nama": "Kebijaksanaan",
+      "definisi": "Mengenali kehendak Allah dan memandang serta menanggapi berbagai situasi kehidupan berdasarkan sudut pandang dan kehendak Allah."
+    },
+    {
+      "id": 3,
+      "fundamentalId": 2,
+      "nama": "Efisien",
+      "definisi": "Menggunakan waktu, kemampuan, dan sumber daya yang dipercayakan Tuhan secara tepat guna untuk melaksanakan tugas dan tanggung jawab dengan sebaik-baiknya."
+    },
+    {
+      "id": 4,
+      "fundamentalId": 2,
+      "nama": "Keprihatinan",
+      "definisi": "Menunjukkan kepekaan terhadap keadaan dan kebutuhan orang lain serta kesediaan untuk memikirkan dan mengupayakan pemenuhannya."
+    },
+    {
+      "id": 5,
+      "fundamentalId": 2,
+      "nama": "Kewajaran",
+      "definisi": "Memperlakukan setiap orang secara adil tanpa membeda-bedakan dan tanpa dipengaruhi prasangka maupun kepentingan pribadi."
+    },
+    {
+      "id": 6,
+      "fundamentalId": 3,
+      "nama": "Ketekunan",
+      "definisi": "Menunjukkan ketekunan dengan tetap berusaha mencapai tujuan dan menyelesaikan tanggung jawab sekalipun menghadapi berbagai rintangan."
+    },
+    {
+      "id": 7,
+      "fundamentalId": 3,
+      "nama": "Kesabaran",
+      "definisi": "Menerima dan menghadapi keadaan yang sulit dengan sabar, tanpa kehilangan penguasaan diri atau memaksakan waktu kepada Tuhan untuk mengubah keadaan tersebut."
+    },
+    {
+      "id": 8,
+      "fundamentalId": 3,
+      "nama": "Keteguhan Hati",
+      "definisi": "Menunjukkan keberanian dan keteguhan untuk menghadapi tantangan besar, termasuk keadaan yang tampaknya tidak mungkin diatasi."
+    },
+    {
+      "id": 9,
+      "fundamentalId": 3,
+      "nama": "Kerajinan",
+      "definisi": "Melaksanakan setiap tugas dengan kasih dan kesungguhan, serta memandang pekerjaan dan pelayanan sebagai tanggung jawab yang dipercayakan Allah untuk diselesaikan dengan sebaik-baiknya."
+    },
+    {
+      "id": 10,
+      "fundamentalId": 4,
+      "nama": "Keramahan",
+      "definisi": "Menyambut dan menerima setiap orang, baik yang dikenal maupun yang belum dikenal, dengan sikap terbuka, bersahabat, dan bersedia membantu."
+    },
+    {
+      "id": 11,
+      "fundamentalId": 4,
+      "nama": "Rendah Hati",
+      "definisi": "Menyadari diri sebagai ciptaan Allah yang memiliki keterbatasan dan tidak terlepas dari dosa, serta mengakui bahwa setiap pencapaian dalam kehidupan dimungkinkan oleh karunia Allah dan dukungan orang lain."
+    },
+    {
+      "id": 12,
+      "fundamentalId": 4,
+      "nama": "Kelemah-lembutan",
+      "definisi": "Mengendalikan kemarahan, ketidakpuasan, dan penggunaan kekuasaan, serta memperlakukan orang lain dengan kelembutan, perhatian, dan kesediaan untuk memenuhi kebutuhan mereka."
+    },
+    {
+      "id": 13,
+      "fundamentalId": 4,
+      "nama": "Penguasaan Diri",
+      "definisi": "Mengenali dan mengendalikan pikiran, perasaan, keinginan, serta tindakan diri agar tetap selaras dengan kehendak Allah melalui tuntunan Roh Kudus."
+    },
+    {
+      "id": 14,
+      "fundamentalId": 5,
+      "nama": "Pengampunan",
+      "definisi": "Menunjukkan kesediaan untuk mengampuni kesalahan orang lain, melepaskan keinginan untuk membalas, serta tetap menyalurkan kasih Tuhan kepada mereka meskipun pernah mengalami perlakuan yang menyakitkan."
+    },
+    {
+      "id": 15,
+      "fundamentalId": 5,
+      "nama": "Belas Kasihan",
+      "definisi": "Turut merasakan penderitaan dan kesulitan yang dialami orang lain, serta tergerak untuk memberikan bantuan, penghiburan, dan dukungan yang diperlukan bagi pemulihan mereka."
+    },
+    {
+      "id": 16,
+      "fundamentalId": 5,
+      "nama": "Kemurah-hatian",
+      "definisi": "Menyadari bahwa segala sesuatu yang dimiliki merupakan milik Allah yang dipercayakan kepadanya, serta bersedia membagikan waktu, kemampuan, dan sumber daya dengan tulus untuk memenuhi kebutuhan dan mendukung kebaikan orang lain sesuai dengan kehendak-Nya."
+    },
+    {
+      "id": 17,
+      "fundamentalId": 5,
+      "nama": "Kepedulian",
+      "definisi": "Menunjukkan perhatian yang sungguh-sungguh terhadap orang lain dengan mendengarkan secara empatik, memahami perkataan dan perasaannya, serta memberikan tanggapan yang sesuai dengan kebutuhan dan keadaan yang dialaminya."
+    },
+    {
+      "id": 18,
+      "fundamentalId": 5,
+      "nama": "Kesediaan/Keberadaan",
+      "definisi": "Menunjukkan kesiapan untuk mendengarkan kehendak Tuhan, memahami kebutuhan orang lain, serta menyediakan diri untuk hadir dan melayani dengan mengutamakan kebutuhan orang yang dilayani secara bertanggung jawab."
+    },
+    {
+      "id": 19,
+      "fundamentalId": 6,
+      "nama": "Kejujuran",
+      "definisi": "Berpegang pada kebenaran dengan menyampaikan informasi sesuai fakta, bertindak tanpa kebohongan atau penipuan, serta menjaga keselarasan antara perkataan dan perbuatan berdasarkan nilai-nilai Kristiani."
+    },
+    {
+      "id": 20,
+      "fundamentalId": 6,
+      "nama": "Kesucian hati",
+      "definisi": "Mengupayakan kehidupan yang kudus di hadapan Allah dengan menjaga kemurnian hati, pikiran, dan motivasi, menjauhkan diri dari dosa, serta bertindak dengan ketulusan sesuai dengan kehendak-Nya."
+    },
+    {
+      "id": 21,
+      "fundamentalId": 6,
+      "nama": "Bisa Dipercaya",
+      "definisi": "Menunjukkan kesetiaan dan konsistensi dalam menjaga kepercayaan, memenuhi janji, serta menjalankan amanat yang dipercayakan kepadanya, sekalipun menghadapi kesulitan atau harus mengorbankan kepentingan pribadi secara bertanggung jawab."
+    },
+    {
+      "id": 22,
+      "fundamentalId": 6,
+      "nama": "Bertanggung jawab",
+      "definisi": "Memahami tugas, kewajiban, dan tanggung jawab yang dipercayakan Allah dan sesama, serta bersedia memenuhinya dengan sungguh-sungguh dan mempertanggungjawabkan keputusan, tindakan, maupun hasilnya."
+    },
+    {
+      "id": 23,
+      "fundamentalId": 6,
+      "nama": "Bekerja sama",
+      "definisi": "Membangun hubungan kerja yang saling mendukung dengan menghargai kontribusi setiap orang, berbagi tanggung jawab, dan memadukan kemampuan untuk mencapai tujuan bersama."
+    },
+    {
+      "id": 24,
+      "fundamentalId": 7,
+      "nama": "Bersyukur",
+      "definisi": "Menyadari dan menghargai setiap berkat, kebaikan, serta kesempatan yang diterima dalam kehidupan, dan mengungkapkan rasa syukur kepada Allah serta penghargaan kepada orang lain melalui perkataan dan tindakan."
+    },
+    {
+      "id": 25,
+      "fundamentalId": 7,
+      "nama": "Sukacita",
+      "definisi": "Menghayati sukacita yang bersumber dari kehadiran dan penyertaan Allah, serta mengungkapkannya melalui sikap, perkataan, dan tindakan yang membawa kegembiraan bagi diri sendiri dan orang lain dalam berbagai keadaan kehidupan."
+    },
+    {
+      "id": 26,
+      "fundamentalId": 7,
+      "nama": "Damai sejahtera",
+      "definisi": "Menghayati kedamaian batin yang berakar pada hubungan dengan Allah, serta memilih sikap dan tindakan yang membangun kerukunan, memelihara hubungan yang baik, dan mengupayakan perdamaian dengan sesama dalam berbagai keadaan kehidupan."
+    },
+    {
+      "id": 27,
+      "fundamentalId": 7,
+      "nama": "Pengobaran semangat",
+      "definisi": "Menumbuhkan dan menguatkan semangat orang lain melalui perkataan, keteladanan, serta dukungan yang membangun, sehingga mereka terdorong untuk mengembangkan kemampuan, menghadapi tantangan, dan melakukan hal-hal yang baik."
+    },
+    {
+      "id": 28,
+      "fundamentalId": 7,
+      "nama": "Kegairahan",
+      "definisi": "Menunjukkan antusiasme dan semangat yang positif dalam menjalani kehidupan, pekerjaan, dan pelayanan sebagai perwujudan sukacita, serta terdorong untuk memberikan kontribusi terbaik dan menghasilkan hal-hal yang bermanfaat bagi sesama."
+    },
+    {
+      "id": 29,
+      "fundamentalId": 8,
+      "nama": "Percaya diri",
+      "definisi": "Meyakini penyertaan dan kuasa Allah serta menghargai kemampuan yang dipercayakan-Nya, sehingga berani menyatakan sikap, mengambil keputusan, dan melakukan tindakan yang benar dengan tetap menyadari keterbatasan diri."
+    },
+    {
+      "id": 30,
+      "fundamentalId": 8,
+      "nama": "Optimis",
+      "definisi": "Memelihara pengharapan akan kemungkinan terjadinya perubahan dan keadaan yang lebih baik berdasarkan kepercayaan kepada kuasa dan penyertaan Allah, serta mewujudkan pengharapan tersebut melalui pemikiran yang positif, perencanaan, dan usaha yang bertanggung jawab."
+    },
+    {
+      "id": 31,
+      "fundamentalId": 8,
+      "nama": "Adaptif",
+      "definisi": "Menunjukkan kepekaan terhadap pembaruan, dan kesediaan untuk terus belajar, menerima koreksi, dan memperbarui cara berpikir, sikap, serta tindakan sesuai perkembangan dan kebutuhan kehidupan, dengan tetap berpegang pada iman dan nilai-nilai Kristiani."
+    },
+    {
+      "id": 32,
+      "fundamentalId": 8,
+      "nama": "Keyakinan",
+      "definisi": "Mempercayakan diri kepada Allah, berusaha memahami kehendak-Nya dalam berbagai situasi kehidupan, serta menunjukkan keteguhan untuk mengambil keputusan dan bertindak berdasarkan iman dan kebenaran yang diyakini."
+    },
+    {
+      "id": 33,
+      "fundamentalId": 8,
+      "nama": "Prakarsa",
+      "definisi": "Menunjukkan kepekaan terhadap kebutuhan, persoalan, dan peluang, serta mengambil langkah yang tepat dan bertanggung jawab untuk melakukan hal-hal yang diperlukan tanpa harus menunggu perintah atau dorongan dari orang lain."
+    },
+    {
+      "id": 34,
+      "fundamentalId": 9,
+      "nama": "Kepatuhan",
+      "definisi": "Menunjukkan kesediaan untuk menaati arahan, aturan, dan keputusan yang sah, serta menggunakan kebebasan, kemampuan, dan kreativitas secara bertanggung jawab dalam batas kewenangan dengan tetap berpegang pada iman, kebenaran, dan nilai-nilai Kristiani."
+    },
+    {
+      "id": 35,
+      "fundamentalId": 9,
+      "nama": "Penghormatan",
+      "definisi": "Menghargai martabat, peran, dan tanggung jawab orang lain, khususnya mereka yang dipercayakan untuk memimpin, serta menyadari bahwa Allah dapat bekerja melalui sesama untuk membentuk dan mengembangkan diri menjadi semakin serupa dengan Kristus."
+    }
+  ],
+  "perilakuKunci": [
+    {
+      "id": 1,
+      "profilId": 1,
+      "deskripsi": "Menyediakan waktu secara teratur untuk berdoa, membaca dan merenungkan Firman Tuhan, serta mengevaluasi kehidupan dan keputusan yang diambil."
+    },
+    {
+      "id": 2,
+      "profilId": 1,
+      "deskripsi": "Mengandalkan kehendak dan kedaulatan Allah dalam mengambil keputusan, bukan semata-mata mengikuti ambisi, kepentingan, atau keinginan pribadi."
+    },
+    {
+      "id": 3,
+      "profilId": 1,
+      "deskripsi": "Mengakui keterbatasan dan kesalahan diri, bersedia menerima masukan, serta tidak menganggap dirinya selalu benar."
+    },
+    {
+      "id": 4,
+      "profilId": 1,
+      "deskripsi": "Menyampaikan sesuatu sesuai fakta, bersikap jujur, dan berani mempertahankan kebenaran sekalipun menghadapi tekanan atau risiko bagi dirinya."
+    },
+    {
+      "id": 5,
+      "profilId": 1,
+      "deskripsi": "Mendahulukan kepentingan dan kebutuhan orang yang dilayani daripada mencari keuntungan, penghormatan, atau kedudukan bagi dirinya sendiri."
+    },
+    {
+      "id": 6,
+      "profilId": 1,
+      "deskripsi": "Memberikan perhatian, waktu, tenaga, dan pertolongan secara nyata kepada anggota keluarga, warga gereja, dan masyarakat yang membutuhkan."
+    },
+    {
+      "id": 7,
+      "profilId": 1,
+      "deskripsi": "Menunjukkan keselarasan antara iman, perkataan, dan tindakan dalam kehidupan pribadi, keluarga, gereja, pekerjaan, dan masyarakat."
+    },
+    {
+      "id": 8,
+      "profilId": 2,
+      "deskripsi": "Memperlakukan setiap orang dengan adil dan hormat tanpa membedakan usia, jenis kelamin, latar belakang, kondisi sosial, maupun kemampuan."
+    },
+    {
+      "id": 9,
+      "profilId": 2,
+      "deskripsi": "Mendengarkan kebutuhan, aspirasi, dan kesulitan warga jemaat, termasuk kelompok yang kurang mendapat perhatian."
+    },
+    {
+      "id": 10,
+      "profilId": 2,
+      "deskripsi": "Memberikan kesempatan yang setara kepada setiap orang untuk terlibat, melayani, dan mengembangkan potensinya."
+    },
+    {
+      "id": 11,
+      "profilId": 2,
+      "deskripsi": "Menggunakan waktu, tenaga, kemampuan, keuangan, dan fasilitas yang dipercayakan kepadanya secara bertanggung jawab dan tidak untuk kepentingan pribadi."
+    },
+    {
+      "id": 12,
+      "profilId": 2,
+      "deskripsi": "Menjalankan tugas dan pelayanan secara jujur, transparan, serta dapat dipertanggungjawabkan."
+    },
+    {
+      "id": 13,
+      "profilId": 2,
+      "deskripsi": "Mengutamakan kepentingan bersama dan kesejahteraan orang yang dilayani daripada keuntungan atau kepentingan pribadi."
+    },
+    {
+      "id": 14,
+      "profilId": 2,
+      "deskripsi": "Mengambil tindakan nyata untuk membantu memulihkan hubungan, mengatasi ketidakadilan, dan meningkatkan kesejahteraan sesama."
+    },
+    {
+      "id": 15,
+      "profilId": 3,
+      "deskripsi": "Mengikuti perkembangan zaman dan memperhatikan perubahan kebutuhan serta persoalan yang dihadapi masyarakat dan gereja."
+    },
+    {
+      "id": 16,
+      "profilId": 3,
+      "deskripsi": "Bersedia mempelajari pengetahuan, keterampilan, dan cara kerja baru yang relevan dengan kebutuhan pelayanan."
+    },
+    {
+      "id": 17,
+      "profilId": 3,
+      "deskripsi": "Terbuka terhadap gagasan, kritik, dan masukan dari berbagai generasi serta latar belakang."
+    },
+    {
+      "id": 18,
+      "profilId": 3,
+      "deskripsi": "Menyesuaikan pendekatan dan cara pelayanan berdasarkan perubahan situasi dan kebutuhan warga yang dilayani."
+    },
+    {
+      "id": 19,
+      "profilId": 3,
+      "deskripsi": "Menghasilkan dan mencoba gagasan atau cara baru untuk meningkatkan kualitas pelayanan dan menjawab persoalan kehidupan."
+    },
+    {
+      "id": 20,
+      "profilId": 3,
+      "deskripsi": "Mengembangkan kegiatan pembelajaran yang sesuai dengan pengalaman, kebutuhan, dan tahap perkembangan peserta, khususnya generasi muda."
+    },
+    {
+      "id": 21,
+      "profilId": 3,
+      "deskripsi": "Mengevaluasi hasil pembelajaran dan pelayanan serta melakukan perbaikan berdasarkan pengalaman dan masukan."
+    },
+    {
+      "id": 22,
+      "profilId": 4,
+      "deskripsi": "Menghargai perbedaan pandangan, latar belakang, kemampuan, dan pengalaman setiap orang."
+    },
+    {
+      "id": 23,
+      "profilId": 4,
+      "deskripsi": "Melibatkan pihak-pihak yang berkepentingan dalam pembahasan dan pengambilan keputusan bersama."
+    },
+    {
+      "id": 24,
+      "profilId": 4,
+      "deskripsi": "Membangun komunikasi yang terbuka, saling menghormati, dan memberikan kesempatan yang seimbang kepada setiap orang untuk menyampaikan pendapat."
+    },
+    {
+      "id": 25,
+      "profilId": 4,
+      "deskripsi": "Membagi peran, tugas, dan tanggung jawab secara jelas sesuai kemampuan dan potensi masing-masing."
+    },
+    {
+      "id": 26,
+      "profilId": 4,
+      "deskripsi": "Menjalankan kesepakatan bersama secara konsisten serta menyampaikan perkembangan dan hasil pekerjaan secara transparan."
+    },
+    {
+      "id": 27,
+      "profilId": 4,
+      "deskripsi": "Membuka ruang partisipasi bagi perempuan, anak, generasi muda, penyandang disabilitas, dan kelompok yang sering tersisih."
+    },
+    {
+      "id": 28,
+      "profilId": 4,
+      "deskripsi": "Membangun kerja sama lintas kelompok, mencegah perlakuan diskriminatif dan pengucilan, serta menyelesaikan perbedaan melalui dialog dan semangat saling menghargai."
+    },
+    {
+      "id": 29,
+      "profilId": 5,
+      "deskripsi": "Mengikuti perkembangan teknologi digital dan memahami manfaat serta risiko penggunaannya bagi kehidupan manusia dan lingkungan."
+    },
+    {
+      "id": 30,
+      "profilId": 5,
+      "deskripsi": "Menggunakan teknologi digital secara bijaksana, etis, bertanggung jawab, dan tidak merugikan orang lain."
+    },
+    {
+      "id": 31,
+      "profilId": 5,
+      "deskripsi": "Memeriksa kebenaran informasi sebelum menerima, menggunakan, atau menyebarkannya melalui media digital."
+    },
+    {
+      "id": 32,
+      "profilId": 5,
+      "deskripsi": "Memanfaatkan teknologi dan pengetahuan untuk mendukung pelayanan, pendidikan, komunikasi, serta penyelesaian persoalan kehidupan."
+    },
+    {
+      "id": 33,
+      "profilId": 5,
+      "deskripsi": "Menunjukkan kepedulian terhadap lingkungan melalui penggunaan sumber daya secara bijaksana, pengurangan limbah, dan pemeliharaan lingkungan sekitar."
+    },
+    {
+      "id": 34,
+      "profilId": 5,
+      "deskripsi": "Mengidentifikasi dan menyampaikan persoalan lingkungan maupun dampak negatif penggunaan teknologi yang terjadi di lingkungan kehidupan."
+    },
+    {
+      "id": 35,
+      "profilId": 5,
+      "deskripsi": "Mengajak dan melibatkan orang lain dalam tindakan nyata serta mengembangkan kesepakatan dan tata kelola bersama untuk mengatasi kerusakan lingkungan dan mencegah penggunaan teknologi yang destruktif."
+    },
+    {
+      "id": 36,
+      "profilId": 6,
+      "deskripsi": "Memiliki arah dan tujuan hidup serta pelayanan yang jelas berdasarkan iman dan pengharapan kepada Allah."
+    },
+    {
+      "id": 37,
+      "profilId": 6,
+      "deskripsi": "Mempertimbangkan dampak jangka panjang dari keputusan dan tindakan yang diambil, termasuk dampaknya terhadap keberlanjutan kehidupan dan hak generasi mendatang."
+    },
+    {
+      "id": 38,
+      "profilId": 6,
+      "deskripsi": "Menunjukkan keteguhan dan pengharapan ketika menghadapi kesulitan, kegagalan, perubahan, maupun krisis kehidupan"
+    },
+    {
+      "id": 39,
+      "profilId": 6,
+      "deskripsi": "Belajar dari pengalaman dan kegagalan serta melakukan perbaikan untuk menghadapi tantangan berikutnya."
+    },
+    {
+      "id": 40,
+      "profilId": 6,
+      "deskripsi": "Memberikan teladan, pendampingan, dan kesempatan kepada generasi muda untuk mengembangkan potensi, karakter, serta kemampuan kepemimpinannya sejak dalam keluarga."
+    },
+    {
+      "id": 41,
+      "profilId": 6,
+      "deskripsi": "Mempersiapkan orang lain untuk mengambil tanggung jawab dan melanjutkan pelayanan, serta mewariskan nilai-nilai iman dan karakter bagi generasi berikutnya"
+    },
+    {
+      "id": 42,
+      "profilId": 6,
+      "deskripsi": "Mengelola keuangan dan sumber daya lainnya dengan berorientasi pada nilai kekekalan/investasi pembentukan karakter pemimpin yang disiapkan dengan rapi, tertib, dan terencana, untuk mewujudkan pelayanan yang misioner dan ekumenis"
+    },
+    {
+      "id": 43,
+      "profilId": 7,
+      "deskripsi": "Menunjukkan keselarasan antara iman, perkataan, dan tindakan dalam kehidupan pribadi, keluarga, pekerjaan, gereja, dan masyarakat."
+    },
+    {
+      "id": 44,
+      "profilId": 7,
+      "deskripsi": "Menjadi teladan dalam menghidupi nilai kasih, keadilan, kebenaran, dan pemulihan di lingkungan tempat berada."
+    },
+    {
+      "id": 45,
+      "profilId": 7,
+      "deskripsi": "Menghargai pemeluk agama dan keyakinan lain serta membangun hubungan yang saling menghormati."
+    },
+    {
+      "id": 46,
+      "profilId": 7,
+      "deskripsi": "Membangun kerja sama dengan gereja lain, komunitas, dan kelompok lintas agama untuk menjawab persoalan kemanusiaan dan kehidupan bersama."
+    },
+    {
+      "id": 47,
+      "profilId": 7,
+      "deskripsi": "Memberikan pertolongan yang mendorong orang lain menjadi lebih mandiri, berdaya, dan mampu memperbaiki kehidupannya."
+    },
+    {
+      "id": 48,
+      "profilId": 7,
+      "deskripsi": "Menunjukkan kepedulian dan keberpihakan kepada orang-orang yang mengalami ketidakadilan, penindasan, atau perlakuan diskriminatif."
+    },
+    {
+      "id": 49,
+      "profilId": 7,
+      "deskripsi": "Berani menyampaikan kebenaran dan menyuarakan keadilan secara bertanggung jawab, berdasarkan fakta, serta dengan cara yang menghormati martabat manusia."
+    }
+  ],
+  "perilakuKunciT2": [
+    {
+      "id": 1,
+      "karakterId": 1,
+      "deskripsi": "Mengakui iman kepada Yesus Kristus di hadapan Allah dan jemaat-Nya melalui pengakuan iman (Sidi).",
+      "potensiIrisan": null,
+      "catatan": null
+    },
+    {
+      "id": 2,
+      "karakterId": 1,
+      "deskripsi": "Mengikuti ibadah dan persekutuan secara teratur sebagai bagian dari kehidupan beriman.",
+      "potensiIrisan": null,
+      "catatan": null
+    },
+    {
+      "id": 3,
+      "karakterId": 1,
+      "deskripsi": "Membiasakan diri berdoa dalam berbagai situasi kehidupan.",
+      "potensiIrisan": null,
+      "catatan": null
+    },
+    {
+      "id": 4,
+      "karakterId": 1,
+      "deskripsi": "Membaca Alkitab dan menerapkan ajarannya dalam kehidupan sehari-hari.",
+      "potensiIrisan": null,
+      "catatan": null
+    },
+    {
+      "id": 5,
+      "karakterId": 1,
+      "deskripsi": "Memberikan persepuluhan sebagai wujud iman dan rasa syukur kepada Allah.",
+      "potensiIrisan": null,
+      "catatan": null
+    },
+    {
+      "id": 6,
+      "karakterId": 1,
+      "deskripsi": "Menunjukkan perilaku yang mencerminkan iman Kristiani sehingga menjadi teladan yang baik di masyarakat.",
+      "potensiIrisan": null,
+      "catatan": null
+    },
+    {
+      "id": 7,
+      "karakterId": 2,
+      "deskripsi": "Mengambil keputusan dengan mempertimbangkan aturan yang berlaku serta nilai-nilai Kristiani.",
+      "potensiIrisan": null,
+      "catatan": null
+    },
+    {
+      "id": 8,
+      "karakterId": 2,
+      "deskripsi": "Membedakan hal yang baik dan yang buruk berdasarkan ajaran iman Kristiani.",
+      "potensiIrisan": null,
+      "catatan": null
+    },
+    {
+      "id": 9,
+      "karakterId": 2,
+      "deskripsi": "Mempertimbangkan keadilan dan dampak terhadap orang lain sebelum mengambil keputusan atau tindakan.",
+      "potensiIrisan": null,
+      "catatan": null
+    },
+    {
+      "id": 10,
+      "karakterId": 2,
+      "deskripsi": "Memberikan dukungan terhadap program dan kegiatan jemaat yang selaras dengan tujuan pelayanan gereja.",
+      "potensiIrisan": "Kepatuhan; Bekerja Sama",
+      "catatan": "Audit irisan; belum ada keputusan pemindahan"
+    },
+    {
+      "id": 11,
+      "karakterId": 2,
+      "deskripsi": "Mengambil hikmah dan pembelajaran dari berbagai peristiwa kehidupan, termasuk pengalaman yang sulit.",
+      "potensiIrisan": null,
+      "catatan": null
+    },
+    {
+      "id": 12,
+      "karakterId": 3,
+      "deskripsi": "Menggunakan dan memelihara fasilitas gereja secara tepat guna dan bertanggung jawab.",
+      "potensiIrisan": null,
+      "catatan": null
+    },
+    {
+      "id": 13,
+      "karakterId": 3,
+      "deskripsi": "Mengatur dan menggunakan waktu sesuai dengan prioritas tugas dan tanggung jawab.",
+      "potensiIrisan": null,
+      "catatan": null
+    },
+    {
+      "id": 14,
+      "karakterId": 3,
+      "deskripsi": "Mengelola dan memanfaatkan berkat yang dipercayakan Tuhan secara bijaksana dan bertanggung jawab.",
+      "potensiIrisan": null,
+      "catatan": null
+    },
+    {
+      "id": 15,
+      "karakterId": 3,
+      "deskripsi": "Mengendalikan keinginan untuk mengejar kesenangan yang berlebihan.",
+      "potensiIrisan": "Penguasaan Diri",
+      "catatan": "Audit irisan; belum ada keputusan pemindahan"
+    },
+    {
+      "id": 16,
+      "karakterId": 3,
+      "deskripsi": "Mempertimbangkan kebutuhan sebelum membeli atau menggunakan barang dan jasa agar tidak terjadi pemborosan.",
+      "potensiIrisan": null,
+      "catatan": null
+    },
+    {
+      "id": 17,
+      "karakterId": 4,
+      "deskripsi": "Memberikan bantuan kepada orang lain sesuai dengan kebutuhan dan kemampuan yang dimiliki.",
+      "potensiIrisan": "Kepedulian; Belas Kasihan",
+      "catatan": "Audit irisan; belum ada keputusan pemindahan"
+    },
+    {
+      "id": 18,
+      "karakterId": 4,
+      "deskripsi": "Menyediakan waktu untuk hadir dan mendampingi orang lain ketika mengalami kesulitan.",
+      "potensiIrisan": "Kepedulian; Belas Kasihan",
+      "catatan": "Audit irisan; belum ada keputusan pemindahan"
+    },
+    {
+      "id": 19,
+      "karakterId": 4,
+      "deskripsi": "Mencari tahu dan memberikan perhatian terhadap keadaan yang sedang dialami orang lain.",
+      "potensiIrisan": "Kepedulian; Belas Kasihan",
+      "catatan": "Audit irisan; belum ada keputusan pemindahan"
+    },
+    {
+      "id": 20,
+      "karakterId": 4,
+      "deskripsi": "Memperhatikan keadaan lingkungan dan orang-orang di sekitarnya serta menanggapi persoalan yang ditemukan.",
+      "potensiIrisan": "Kepedulian; Belas Kasihan",
+      "catatan": "Audit irisan; belum ada keputusan pemindahan"
+    },
+    {
+      "id": 21,
+      "karakterId": 4,
+      "deskripsi": "Mengenali kebutuhan orang lain, termasuk kebutuhan yang belum disampaikan secara langsung.",
+      "potensiIrisan": "Kepedulian; Belas Kasihan",
+      "catatan": "Audit irisan; belum ada keputusan pemindahan"
+    },
+    {
+      "id": 22,
+      "karakterId": 4,
+      "deskripsi": "Mendahulukan kepentingan orang lain ketika kebutuhan mereka lebih mendesak daripada kepentingan pribadi.",
+      "potensiIrisan": "Kepedulian; Belas Kasihan",
+      "catatan": "Audit irisan; belum ada keputusan pemindahan"
+    },
+    {
+      "id": 23,
+      "karakterId": 5,
+      "deskripsi": "Mengenali dan mengakui prasangka pribadi serta tidak membiarkannya memengaruhi perlakuan terhadap orang lain.",
+      "potensiIrisan": null,
+      "catatan": null
+    },
+    {
+      "id": 24,
+      "karakterId": 5,
+      "deskripsi": "Memberikan kesempatan yang adil kepada setiap orang tanpa dipengaruhi kedekatan, perasaan, atau kepentingan pribadi.",
+      "potensiIrisan": null,
+      "catatan": null
+    },
+    {
+      "id": 25,
+      "karakterId": 5,
+      "deskripsi": "Mengambil keputusan dengan mempertimbangkan manfaat, dampak, dan hak setiap pihak yang terkait.",
+      "potensiIrisan": null,
+      "catatan": null
+    },
+    {
+      "id": 26,
+      "karakterId": 5,
+      "deskripsi": "Membantu pihak-pihak yang berbeda pendapat untuk menemukan penyelesaian melalui proses yang adil dan tidak memihak.",
+      "potensiIrisan": null,
+      "catatan": null
+    },
+    {
+      "id": 27,
+      "karakterId": 5,
+      "deskripsi": "Mempertimbangkan fakta dan berbagai sudut pandang sebelum memberikan penilaian terhadap suatu persoalan.",
+      "potensiIrisan": null,
+      "catatan": null
+    },
+    {
+      "id": 28,
+      "karakterId": 6,
+      "deskripsi": "Tetap berusaha dan mencari jalan keluar ketika menghadapi rintangan.",
+      "potensiIrisan": null,
+      "catatan": null
+    },
+    {
+      "id": 29,
+      "karakterId": 6,
+      "deskripsi": "Melakukan upaya secara berkelanjutan untuk mencapai tujuan yang telah ditetapkan.",
+      "potensiIrisan": null,
+      "catatan": null
+    },
+    {
+      "id": 30,
+      "karakterId": 6,
+      "deskripsi": "Melaksanakan tugas dan tanggung jawab pelayanan secara konsisten dan setia.",
+      "potensiIrisan": null,
+      "catatan": null
+    },
+    {
+      "id": 31,
+      "karakterId": 6,
+      "deskripsi": "Menjaga kedisiplinan dalam menjalankan tugas meskipun menghadapi hambatan.",
+      "potensiIrisan": null,
+      "catatan": null
+    },
+    {
+      "id": 32,
+      "karakterId": 6,
+      "deskripsi": "Menemukan makna dan sukacita dalam menjalani proses pelayanan, termasuk ketika menghadapi kesulitan.",
+      "potensiIrisan": "Sukacita",
+      "catatan": "Audit irisan; belum ada keputusan pemindahan"
+    },
+    {
+      "id": 33,
+      "karakterId": 6,
+      "deskripsi": "Menjaga fokus dan mengarahkan kemampuan yang dimiliki untuk menyelesaikan tanggung jawab pelayanan.",
+      "potensiIrisan": null,
+      "catatan": null
+    },
+    {
+      "id": 34,
+      "karakterId": 7,
+      "deskripsi": "Menghadapi pergumulan hidup dengan tetap sabar dan percaya kepada Tuhan.",
+      "potensiIrisan": null,
+      "catatan": null
+    },
+    {
+      "id": 35,
+      "karakterId": 7,
+      "deskripsi": "Menghadapi persoalan tanpa tergesa-gesa menyalahkan orang lain.",
+      "potensiIrisan": null,
+      "catatan": null
+    },
+    {
+      "id": 36,
+      "karakterId": 7,
+      "deskripsi": "Menghadapi pergumulan tanpa terus-menerus mengeluh atau bersungut-sungut.",
+      "potensiIrisan": null,
+      "catatan": null
+    },
+    {
+      "id": 37,
+      "karakterId": 7,
+      "deskripsi": "Menerima kenyataan yang sedang dihadapi tanpa memaksakan penyelesaian secara tergesa-gesa.",
+      "potensiIrisan": null,
+      "catatan": null
+    },
+    {
+      "id": 38,
+      "karakterId": 7,
+      "deskripsi": "Memberikan ruang kepada orang lain dan tidak memaksakan kehendak pribadi ketika menghadapi perbedaan.",
+      "potensiIrisan": "Rendah Hati; Penguasaan Diri",
+      "catatan": "Audit irisan; belum ada keputusan pemindahan"
+    },
+    {
+      "id": 39,
+      "karakterId": 8,
+      "deskripsi": "Berani menghadapi risiko yang telah dipertimbangkan dalam menjalankan tugas dan tanggung jawab.",
+      "potensiIrisan": null,
+      "catatan": null
+    },
+    {
+      "id": 40,
+      "karakterId": 8,
+      "deskripsi": "Mengambil keputusan untuk tetap melangkah maju meskipun menghadapi tantangan besar.",
+      "potensiIrisan": null,
+      "catatan": null
+    },
+    {
+      "id": 41,
+      "karakterId": 8,
+      "deskripsi": "Menjaga ketenangan dan keberanian ketika menghadapi persoalan yang berat.",
+      "potensiIrisan": null,
+      "catatan": null
+    },
+    {
+      "id": 42,
+      "karakterId": 8,
+      "deskripsi": "Tetap berpegang pada prinsip dan nilai-nilai Kristiani meskipun menghadapi tekanan.",
+      "potensiIrisan": null,
+      "catatan": null
+    },
+    {
+      "id": 43,
+      "karakterId": 8,
+      "deskripsi": "Menghadapi tantangan dengan keyakinan bahwa masih terdapat kemungkinan untuk mengatasinya.",
+      "potensiIrisan": "Optimis; Keyakinan",
+      "catatan": "Audit irisan; belum ada keputusan pemindahan"
+    },
+    {
+      "id": 44,
+      "karakterId": 9,
+      "deskripsi": "Menyelesaikan tugas yang menjadi tanggung jawabnya dengan sungguh-sungguh dan tuntas.",
+      "potensiIrisan": null,
+      "catatan": null
+    },
+    {
+      "id": 45,
+      "karakterId": 9,
+      "deskripsi": "Menerima dan menjalankan tugas yang dipercayakan kepadanya dengan kesediaan dan kesungguhan.",
+      "potensiIrisan": null,
+      "catatan": null
+    },
+    {
+      "id": 46,
+      "karakterId": 9,
+      "deskripsi": "Menunjukkan perhatian dan kesungguhan dalam melaksanakan pekerjaan yang menjadi tanggung jawabnya.",
+      "potensiIrisan": null,
+      "catatan": null
+    },
+    {
+      "id": 47,
+      "karakterId": 9,
+      "deskripsi": "Melaksanakan tugas pelayanan dengan sikap positif dan sukacita.",
+      "potensiIrisan": "Sukacita",
+      "catatan": "Audit irisan; belum ada keputusan pemindahan"
+    },
+    {
+      "id": 48,
+      "karakterId": 9,
+      "deskripsi": "Mengerahkan waktu, tenaga, dan kemampuan secara sungguh-sungguh untuk menghasilkan pelayanan yang berkualitas.",
+      "potensiIrisan": null,
+      "catatan": null
+    },
+    {
+      "id": 49,
+      "karakterId": 10,
+      "deskripsi": "Menjalin hubungan dengan orang lain melalui sikap terbuka dan bersahabat.",
+      "potensiIrisan": null,
+      "catatan": null
+    },
+    {
+      "id": 50,
+      "karakterId": 10,
+      "deskripsi": "Membangun komunikasi yang ramah dengan orang lain dari berbagai latar belakang.",
+      "potensiIrisan": null,
+      "catatan": null
+    },
+    {
+      "id": 51,
+      "karakterId": 10,
+      "deskripsi": "Menyambut dan memperlakukan setiap orang dengan ramah tanpa membedakan latar belakang atau status sosialnya.",
+      "potensiIrisan": "Kewajaran",
+      "catatan": "Audit irisan; belum ada keputusan pemindahan"
+    },
+    {
+      "id": 52,
+      "karakterId": 10,
+      "deskripsi": "Menyapa dan menyambut orang lain dengan ekspresi yang hangat dan bersahabat.",
+      "potensiIrisan": null,
+      "catatan": null
+    },
+    {
+      "id": 53,
+      "karakterId": 10,
+      "deskripsi": "Menggunakan tutur kata dan menunjukkan sikap yang sopan serta santun dalam berinteraksi dengan orang lain.",
+      "potensiIrisan": null,
+      "catatan": null
+    },
+    {
+      "id": 54,
+      "karakterId": 11,
+      "deskripsi": "Mengungkapkan rasa syukur dan memuliakan Allah atas keberhasilan yang dicapai.",
+      "potensiIrisan": "Spiritualitas; Bersyukur",
+      "catatan": "Audit irisan; belum ada keputusan pemindahan"
+    },
+    {
+      "id": 55,
+      "karakterId": 11,
+      "deskripsi": "Memperlakukan orang lain dengan hormat tanpa merasa dirinya lebih tinggi atau lebih baik.",
+      "potensiIrisan": "Penghormatan; Kewajaran",
+      "catatan": "Audit irisan; belum ada keputusan pemindahan"
+    },
+    {
+      "id": 56,
+      "karakterId": 11,
+      "deskripsi": "Menyampaikan kemampuan dan pencapaian diri secara wajar tanpa mencari pujian atau pengakuan yang berlebihan.",
+      "potensiIrisan": null,
+      "catatan": null
+    },
+    {
+      "id": 57,
+      "karakterId": 11,
+      "deskripsi": "Mengakui dan menghargai kemampuan, kelebihan, serta keberhasilan orang lain.",
+      "potensiIrisan": null,
+      "catatan": null
+    },
+    {
+      "id": 58,
+      "karakterId": 11,
+      "deskripsi": "Mengakui kontribusi dan menyampaikan penghargaan kepada orang lain yang telah mendukung keberhasilannya.",
+      "potensiIrisan": null,
+      "catatan": null
+    },
+    {
+      "id": 59,
+      "karakterId": 12,
+      "deskripsi": "Menggunakan tutur kata yang lembut, santun, dan tidak menyakiti orang lain, termasuk ketika menghadapi perbedaan.",
+      "potensiIrisan": "Keramahan; Penghormatan",
+      "catatan": "Audit irisan; belum ada keputusan pemindahan"
+    },
+    {
+      "id": 60,
+      "karakterId": 12,
+      "deskripsi": "Menanggapi perkataan atau tindakan yang tidak menyenangkan dengan tenang tanpa mudah terpancing kemarahan.",
+      "potensiIrisan": "Penguasaan Diri",
+      "catatan": "Audit irisan; belum ada keputusan pemindahan"
+    },
+    {
+      "id": 61,
+      "karakterId": 12,
+      "deskripsi": "Menggunakan kedudukan, kemampuan, dan kewenangan tanpa menindas, mengintimidasi, atau merendahkan orang lain.",
+      "potensiIrisan": null,
+      "catatan": null
+    },
+    {
+      "id": 62,
+      "karakterId": 12,
+      "deskripsi": "Membantu meredakan ketegangan melalui perkataan dan tindakan yang menenangkan.",
+      "potensiIrisan": "Damai Sejahtera",
+      "catatan": "Audit irisan; belum ada keputusan pemindahan"
+    },
+    {
+      "id": 63,
+      "karakterId": 12,
+      "deskripsi": "Mendampingi dan menenangkan orang lain agar mampu menghadapi kesulitan dengan lebih sabar.",
+      "potensiIrisan": null,
+      "catatan": null
+    },
+    {
+      "id": 64,
+      "karakterId": 13,
+      "deskripsi": "Mengendalikan keinginan untuk melakukan hal-hal yang tidak bermanfaat atau dapat merugikan diri sendiri dan orang lain.",
+      "potensiIrisan": null,
+      "catatan": null
+    },
+    {
+      "id": 65,
+      "karakterId": 13,
+      "deskripsi": "Mengendalikan keinginan untuk memaksakan kehendak pribadi ketika menghadapi perbedaan.",
+      "potensiIrisan": "Kesabaran; Rendah Hati",
+      "catatan": "Audit irisan; belum ada keputusan pemindahan"
+    },
+    {
+      "id": 66,
+      "karakterId": 13,
+      "deskripsi": "Menahan diri dari keinginan membalas perlakuan buruk dan memilih tanggapan yang sesuai dengan nilai-nilai Kristiani.",
+      "potensiIrisan": "Pengampunan",
+      "catatan": "Audit irisan; belum ada keputusan pemindahan"
+    },
+    {
+      "id": 67,
+      "karakterId": 13,
+      "deskripsi": "Mengelola kesedihan secara sehat dan secara bertahap kembali menjalani kehidupan serta tanggung jawabnya.",
+      "potensiIrisan": null,
+      "catatan": null
+    },
+    {
+      "id": 68,
+      "karakterId": 13,
+      "deskripsi": "Mengenali dan mengelola kemarahan agar tidak menguasai pikiran, perkataan, dan tindakan.",
+      "potensiIrisan": null,
+      "catatan": null
+    },
+    {
+      "id": 69,
+      "karakterId": 14,
+      "deskripsi": "Memberikan pengampunan kepada orang yang telah melakukan kesalahan atau menyakiti dirinya.",
+      "potensiIrisan": null,
+      "catatan": null
+    },
+    {
+      "id": 70,
+      "karakterId": 14,
+      "deskripsi": "Tidak menggunakan kesalahan masa lalu yang telah diampuni untuk mempermalukan atau merendahkan orang lain.",
+      "potensiIrisan": null,
+      "catatan": null
+    },
+    {
+      "id": 71,
+      "karakterId": 14,
+      "deskripsi": "Tetap memperlakukan orang yang pernah berbuat salah dengan baik dan manusiawi tanpa membenarkan kesalahannya.",
+      "potensiIrisan": null,
+      "catatan": null
+    },
+    {
+      "id": 72,
+      "karakterId": 14,
+      "deskripsi": "Berusaha melepaskan dendam dan tidak membiarkan kesalahan masa lalu terus menguasai sikapnya terhadap orang lain.",
+      "potensiIrisan": "Kesucian Hati",
+      "catatan": "Audit irisan; belum ada keputusan pemindahan"
+    },
+    {
+      "id": 73,
+      "karakterId": 14,
+      "deskripsi": "Mendoakan orang yang telah melakukan kesalahan terhadap dirinya agar mengalami perubahan dan pemulihan.",
+      "potensiIrisan": null,
+      "catatan": null
+    },
+    {
+      "id": 74,
+      "karakterId": 15,
+      "deskripsi": "Mengunjungi dan memberikan penghiburan kepada orang yang sedang mengalami kedukaan.",
+      "potensiIrisan": null,
+      "catatan": null
+    },
+    {
+      "id": 75,
+      "karakterId": 15,
+      "deskripsi": "Menghadiri ibadah kedukaan sebagai wujud solidaritas dan dukungan kepada keluarga yang berduka.",
+      "potensiIrisan": null,
+      "catatan": null
+    },
+    {
+      "id": 76,
+      "karakterId": 15,
+      "deskripsi": "Menyediakan waktu dan kemampuan untuk membantu orang yang sedang mengalami penderitaan atau kesulitan.",
+      "potensiIrisan": "Kesediaan/Keberadaan",
+      "catatan": "Audit irisan; belum ada keputusan pemindahan"
+    },
+    {
+      "id": 77,
+      "karakterId": 15,
+      "deskripsi": "Mengunjungi dan memberikan perhatian serta dukungan kepada orang yang sedang sakit sesuai dengan kondisinya.",
+      "potensiIrisan": null,
+      "catatan": null
+    },
+    {
+      "id": 78,
+      "karakterId": 15,
+      "deskripsi": "Mendonorkan darah apabila memenuhi persyaratan kesehatan sebagai bentuk kepedulian terhadap kebutuhan orang lain.",
+      "potensiIrisan": null,
+      "catatan": null
+    },
+    {
+      "id": 79,
+      "karakterId": 15,
+      "deskripsi": "Memberikan bantuan dan dukungan kepada orang yang mengalami musibah sesuai dengan kebutuhan mereka dan kemampuan yang dimiliki.",
+      "potensiIrisan": null,
+      "catatan": null
+    },
+    {
+      "id": 80,
+      "karakterId": 16,
+      "deskripsi": "Membagikan waktu, kemampuan, atau sumber daya yang dimiliki kepada orang lain yang membutuhkannya.",
+      "potensiIrisan": null,
+      "catatan": null
+    },
+    {
+      "id": 81,
+      "karakterId": 16,
+      "deskripsi": "Mempertimbangkan dan mengutamakan kebutuhan orang lain ketika mereka memerlukan dukungan yang lebih mendesak.",
+      "potensiIrisan": "Keprihatinan",
+      "catatan": "Audit irisan; belum ada keputusan pemindahan"
+    },
+    {
+      "id": 82,
+      "karakterId": 16,
+      "deskripsi": "Memberikan bantuan dengan tulus tanpa mengharapkan imbalan atau keuntungan pribadi.",
+      "potensiIrisan": null,
+      "catatan": null
+    },
+    {
+      "id": 83,
+      "karakterId": 16,
+      "deskripsi": "Bersedia mengorbankan sebagian waktu, tenaga, atau sumber daya yang dimiliki demi kebaikan orang lain secara bertanggung jawab.",
+      "potensiIrisan": null,
+      "catatan": null
+    },
+    {
+      "id": 84,
+      "karakterId": 16,
+      "deskripsi": "Tidak menggunakan bantuan atau kebaikan yang pernah diberikan untuk menuntut balasan atau merendahkan penerimanya.",
+      "potensiIrisan": null,
+      "catatan": null
+    },
+    {
+      "id": 85,
+      "karakterId": 16,
+      "deskripsi": "Memberikan dukungan, kesempatan, dan bantuan yang memungkinkan orang lain berkembang dan mencapai keberhasilan.",
+      "potensiIrisan": null,
+      "catatan": null
+    },
+    {
+      "id": 86,
+      "karakterId": 17,
+      "deskripsi": "Mendengarkan pendapat dan pengalaman orang lain dengan penuh perhatian tanpa menyela secara tidak perlu.",
+      "potensiIrisan": null,
+      "catatan": null
+    },
+    {
+      "id": 87,
+      "karakterId": 17,
+      "deskripsi": "Memberikan kesempatan kepada orang lain untuk menyampaikan pikiran, perasaan, dan kebutuhannya.",
+      "potensiIrisan": null,
+      "catatan": null
+    },
+    {
+      "id": 88,
+      "karakterId": 17,
+      "deskripsi": "Memberikan perhatian yang sungguh-sungguh ketika berinteraksi dengan orang lain tanpa mengabaikan hal-hal yang sedang mereka sampaikan.",
+      "potensiIrisan": null,
+      "catatan": null
+    },
+    {
+      "id": 89,
+      "karakterId": 17,
+      "deskripsi": "Memperhatikan ekspresi, nada bicara, dan bahasa tubuh untuk memahami perasaan atau kebutuhan yang belum disampaikan secara langsung.",
+      "potensiIrisan": "Keprihatinan",
+      "catatan": "Audit irisan; belum ada keputusan pemindahan"
+    },
+    {
+      "id": 90,
+      "karakterId": 17,
+      "deskripsi": "Membantu orang lain menemukan alternatif penyelesaian masalah dengan mempertimbangkan kebutuhan, keadaan, dan pandangan mereka.",
+      "potensiIrisan": "Rendah Hati; Kepedulian",
+      "catatan": "Audit irisan; belum ada keputusan pemindahan"
+    },
+    {
+      "id": 91,
+      "karakterId": 18,
+      "deskripsi": "Membuka diri terhadap orang lain tanpa tergesa-gesa menghakimi atau memberikan penilaian negatif.",
+      "potensiIrisan": "Rendah Hati; Kepedulian",
+      "catatan": "Audit irisan; belum ada keputusan pemindahan"
+    },
+    {
+      "id": 92,
+      "karakterId": 18,
+      "deskripsi": "Mendengarkan dan menghargai pendapat orang lain meskipun berbeda dengan pandangan pribadi.",
+      "potensiIrisan": null,
+      "catatan": null
+    },
+    {
+      "id": 93,
+      "karakterId": 18,
+      "deskripsi": "Menyediakan waktu dan hadir ketika keberadaan atau bantuannya dibutuhkan oleh orang lain.",
+      "potensiIrisan": null,
+      "catatan": null
+    },
+    {
+      "id": 94,
+      "karakterId": 18,
+      "deskripsi": "Memberikan perhatian dan mempertimbangkan saran yang disampaikan oleh orang lain.",
+      "potensiIrisan": "Adaptif",
+      "catatan": "Audit irisan; belum ada keputusan pemindahan"
+    },
+    {
+      "id": 95,
+      "karakterId": 18,
+      "deskripsi": "Memanfaatkan saran yang membangun dari orang lain sebagai bahan pembelajaran dan perbaikan diri.",
+      "potensiIrisan": "Adaptif",
+      "catatan": "Audit irisan; belum ada keputusan pemindahan"
+    },
+    {
+      "id": 96,
+      "karakterId": 18,
+      "deskripsi": "Menerima dan mempelajari kritik secara terbuka untuk mengenali hal-hal yang perlu diperbaiki.",
+      "potensiIrisan": "Adaptif",
+      "catatan": "Audit irisan; belum ada keputusan pemindahan"
+    },
+    {
+      "id": 97,
+      "karakterId": 19,
+      "deskripsi": "Memenuhi janji dan kesepakatan yang telah dibuat serta menyampaikan secara jujur apabila terdapat kendala dalam memenuhinya.",
+      "potensiIrisan": "Bisa Dipercaya",
+      "catatan": "Audit irisan; belum ada keputusan pemindahan"
+    },
+    {
+      "id": 98,
+      "karakterId": 19,
+      "deskripsi": "Menyampaikan informasi sesuai dengan fakta yang diketahui tanpa menambah, mengurangi, atau memutarbalikkan kebenaran.",
+      "potensiIrisan": null,
+      "catatan": null
+    },
+    {
+      "id": 99,
+      "karakterId": 19,
+      "deskripsi": "Melaksanakan pekerjaan sesuai dengan ketentuan yang berlaku tanpa melakukan kecurangan atau manipulasi.",
+      "potensiIrisan": null,
+      "catatan": null
+    },
+    {
+      "id": 100,
+      "karakterId": 19,
+      "deskripsi": "Bersikap jujur dalam setiap interaksi dan tidak memanfaatkan ketidaktahuan orang lain untuk memperoleh keuntungan pribadi.",
+      "potensiIrisan": null,
+      "catatan": null
+    },
+    {
+      "id": 101,
+      "karakterId": 19,
+      "deskripsi": "Menyampaikan laporan pertanggungjawaban secara benar, lengkap, dan transparan kepada pihak yang berhak menerimanya.",
+      "potensiIrisan": "Bertanggung Jawab",
+      "catatan": "Audit irisan; belum ada keputusan pemindahan"
+    },
+    {
+      "id": 102,
+      "karakterId": 19,
+      "deskripsi": "Menunjukkan keselarasan antara hal-hal yang disampaikan, dijanjikan, dan dilakukan dalam kehidupan sehari-hari.",
+      "potensiIrisan": "Bisa Dipercaya",
+      "catatan": "Audit irisan; belum ada keputusan pemindahan"
+    },
+    {
+      "id": 103,
+      "karakterId": 20,
+      "deskripsi": "Menjaga perkataan dan tindakan agar tetap sesuai dengan nilai-nilai Kristiani, baik ketika bersama orang lain maupun ketika seorang diri.",
+      "potensiIrisan": null,
+      "catatan": null
+    },
+    {
+      "id": 104,
+      "karakterId": 20,
+      "deskripsi": "Mengenali dan menahan diri terhadap godaan yang dapat menjauhkan dirinya dari kehendak Allah.",
+      "potensiIrisan": "Penguasaan Diri",
+      "catatan": "Audit irisan; belum ada keputusan pemindahan"
+    },
+    {
+      "id": 105,
+      "karakterId": 20,
+      "deskripsi": "Menghindari situasi dan kebiasaan yang dapat mendorong dirinya melakukan tindakan yang bertentangan dengan kehendak Allah.",
+      "potensiIrisan": "Penguasaan Diri",
+      "catatan": "Audit irisan; belum ada keputusan pemindahan"
+    },
+    {
+      "id": 106,
+      "karakterId": 20,
+      "deskripsi": "Mengenali dan mengupayakan pelepasan kepahitan, kebencian, serta niat buruk yang tersimpan dalam hati.",
+      "potensiIrisan": "Pengampunan",
+      "catatan": "Audit irisan; belum ada keputusan pemindahan"
+    },
+    {
+      "id": 107,
+      "karakterId": 20,
+      "deskripsi": "Melakukan tindakan dengan motivasi yang tulus tanpa menyembunyikan maksud yang merugikan orang lain.",
+      "potensiIrisan": null,
+      "catatan": null
+    },
+    {
+      "id": 108,
+      "karakterId": 21,
+      "deskripsi": "Menjaga kerahasiaan informasi pribadi yang dipercayakan oleh orang lain.",
+      "potensiIrisan": null,
+      "catatan": null
+    },
+    {
+      "id": 109,
+      "karakterId": 21,
+      "deskripsi": "Menjaga kerahasiaan informasi yang diperoleh melalui jabatan atau tanggung jawab sesuai dengan ketentuan dan etika yang berlaku.",
+      "potensiIrisan": null,
+      "catatan": null
+    },
+    {
+      "id": 110,
+      "karakterId": 21,
+      "deskripsi": "Menahan diri dari menyebarkan informasi mengenai kelemahan atau kesalahan orang lain yang tidak semestinya disebarluaskan.",
+      "potensiIrisan": "Pengampunan; Kelemah-lembutan",
+      "catatan": "Audit irisan; belum ada keputusan pemindahan"
+    },
+    {
+      "id": 111,
+      "karakterId": 21,
+      "deskripsi": "Menjaga dan menjalankan setiap amanat yang dipercayakan kepadanya dengan setia dan bertanggung jawab.",
+      "potensiIrisan": "Bertanggung Jawab",
+      "catatan": "Audit irisan; belum ada keputusan pemindahan"
+    },
+    {
+      "id": 112,
+      "karakterId": 21,
+      "deskripsi": "Memberikan perlindungan dan dukungan kepada orang yang berada dalam keadaan lemah atau rentan sehingga mereka dapat mengandalkan keberadaannya.",
+      "potensiIrisan": "Belas Kasihan; Kepedulian",
+      "catatan": "Audit irisan; belum ada keputusan pemindahan"
+    },
+    {
+      "id": 113,
+      "karakterId": 22,
+      "deskripsi": "Bersedia mempertanggungjawabkan keputusan yang diambil dan menghadapi konsekuensi yang menjadi tanggung jawabnya.",
+      "potensiIrisan": null,
+      "catatan": null
+    },
+    {
+      "id": 114,
+      "karakterId": 22,
+      "deskripsi": "Melaksanakan tugas dan kewajiban sesuai dengan kesepakatan yang telah dibuat bersama.",
+      "potensiIrisan": null,
+      "catatan": null
+    },
+    {
+      "id": 115,
+      "karakterId": 22,
+      "deskripsi": "Menyelesaikan tugas yang menjadi tanggung jawabnya sesuai dengan kualitas dan waktu yang telah ditetapkan.",
+      "potensiIrisan": "Kerajinan; Efisien",
+      "catatan": "Audit irisan; belum ada keputusan pemindahan"
+    },
+    {
+      "id": 116,
+      "karakterId": 22,
+      "deskripsi": "Mengakui kesalahan yang dilakukan dan bersedia mengambil langkah untuk memperbaikinya.",
+      "potensiIrisan": "Kejujuran; Rendah Hati",
+      "catatan": "Audit irisan; belum ada keputusan pemindahan"
+    },
+    {
+      "id": 117,
+      "karakterId": 22,
+      "deskripsi": "Mempelajari penyebab kesalahan dan melakukan perbaikan agar kesalahan yang sama tidak terulang.",
+      "potensiIrisan": "Adaptif",
+      "catatan": "Audit irisan; belum ada keputusan pemindahan"
+    },
+    {
+      "id": 118,
+      "karakterId": 23,
+      "deskripsi": "Mengutamakan kepentingan dan tujuan bersama tanpa mengabaikan hak serta kebutuhan setiap anggota kelompok.",
+      "potensiIrisan": "Keprihatinan; Kemurah-hatian",
+      "catatan": "Audit irisan; belum ada keputusan pemindahan"
+    },
+    {
+      "id": 119,
+      "karakterId": 23,
+      "deskripsi": "Berbagi tugas dan saling membantu dalam menyelesaikan pekerjaan untuk mencapai tujuan bersama.",
+      "potensiIrisan": null,
+      "catatan": null
+    },
+    {
+      "id": 120,
+      "karakterId": 23,
+      "deskripsi": "Mendengarkan dan mempertimbangkan pendapat serta masukan anggota kelompok dalam menyelesaikan pekerjaan bersama.",
+      "potensiIrisan": "Kesediaan/Keberadaan; Adaptif",
+      "catatan": "Audit irisan; belum ada keputusan pemindahan"
+    },
+    {
+      "id": 121,
+      "karakterId": 23,
+      "deskripsi": "Memberikan kontribusi dan dukungan yang dibutuhkan kelompok sesuai dengan kemampuan yang dimiliki.",
+      "potensiIrisan": null,
+      "catatan": null
+    },
+    {
+      "id": 122,
+      "karakterId": 23,
+      "deskripsi": "Membangun komunikasi yang terbuka, saling menghargai, dan mendukung tercapainya tujuan bersama.",
+      "potensiIrisan": null,
+      "catatan": null
+    },
+    {
+      "id": 123,
+      "karakterId": 24,
+      "deskripsi": "Menghargai keberadaan, kebaikan, dan kontribusi orang lain dalam kehidupan sehari-hari.",
+      "potensiIrisan": "Rendah Hati; Penghormatan",
+      "catatan": "Audit irisan; belum ada keputusan pemindahan"
+    },
+    {
+      "id": 124,
+      "karakterId": 24,
+      "deskripsi": "Mengungkapkan rasa syukur kepada Tuhan atas berkat dan penyertaan-Nya dalam berbagai keadaan kehidupan.",
+      "potensiIrisan": "Rendah Hati; Penghormatan",
+      "catatan": "Audit irisan; belum ada keputusan pemindahan"
+    },
+    {
+      "id": 125,
+      "karakterId": 24,
+      "deskripsi": "Menyampaikan ucapan terima kasih kepada orang lain atas bantuan, perhatian, dan kebaikan yang diterima.",
+      "potensiIrisan": "Rendah Hati; Penghormatan",
+      "catatan": "Audit irisan; belum ada keputusan pemindahan"
+    },
+    {
+      "id": 126,
+      "karakterId": 24,
+      "deskripsi": "Mengenali dan menyampaikan penghargaan terhadap sikap, tindakan, serta kontribusi positif orang lain.",
+      "potensiIrisan": "Rendah Hati; Penghormatan",
+      "catatan": "Audit irisan; belum ada keputusan pemindahan"
+    },
+    {
+      "id": 127,
+      "karakterId": 24,
+      "deskripsi": "Mengambil inisiatif untuk menyapa orang lain sebagai wujud penghargaan terhadap keberadaan mereka.",
+      "potensiIrisan": "Keramahan",
+      "catatan": "Audit irisan; belum ada keputusan pemindahan"
+    },
+    {
+      "id": 128,
+      "karakterId": 25,
+      "deskripsi": "Menyapa orang lain dengan sikap hangat dan ekspresi yang mencerminkan sukacita.",
+      "potensiIrisan": "Keramahan",
+      "catatan": "Audit irisan; belum ada keputusan pemindahan"
+    },
+    {
+      "id": 129,
+      "karakterId": 25,
+      "deskripsi": "Mengungkapkan sukacita kepada Tuhan melalui pujian dan penyembahan.",
+      "potensiIrisan": null,
+      "catatan": null
+    },
+    {
+      "id": 130,
+      "karakterId": 25,
+      "deskripsi": "Membangun suasana yang menggembirakan dan membangkitkan sukacita dalam kebersamaan dengan orang lain.",
+      "potensiIrisan": null,
+      "catatan": null
+    },
+    {
+      "id": 131,
+      "karakterId": 25,
+      "deskripsi": "Mengikuti ibadah dengan penuh perhatian dan sukacita serta menghindari penggunaan gawai yang mengganggu penghayatan ibadah.",
+      "potensiIrisan": "Spiritualitas; Penguasaan Diri",
+      "catatan": "Audit irisan; belum ada keputusan pemindahan"
+    },
+    {
+      "id": 132,
+      "karakterId": 26,
+      "deskripsi": "Mengupayakan dan mendorong terciptanya hubungan yang rukun dalam keluarga, jemaat, dan masyarakat.",
+      "potensiIrisan": null,
+      "catatan": null
+    },
+    {
+      "id": 133,
+      "karakterId": 26,
+      "deskripsi": "Menunjukkan sikap, perkataan, dan tindakan yang membawa ketenangan serta kedamaian bagi orang lain.",
+      "potensiIrisan": null,
+      "catatan": null
+    },
+    {
+      "id": 134,
+      "karakterId": 26,
+      "deskripsi": "Memelihara rasa syukur kepada Allah dalam berbagai keadaan sebagai bagian dari upaya menjaga kedamaian batin.",
+      "potensiIrisan": "Bersyukur",
+      "catatan": "Audit irisan; belum ada keputusan pemindahan"
+    },
+    {
+      "id": 135,
+      "karakterId": 26,
+      "deskripsi": "Mempertimbangkan perasaan, kebutuhan, dan keadaan orang lain untuk menjaga hubungan yang harmonis.",
+      "potensiIrisan": "Kepedulian; Kelemah-lembutan",
+      "catatan": "Audit irisan; belum ada keputusan pemindahan"
+    },
+    {
+      "id": 136,
+      "karakterId": 26,
+      "deskripsi": "Mengupayakan penyelesaian secara damai meskipun menghadapi perbedaan, tekanan, atau keadaan yang tidak menyenangkan.",
+      "potensiIrisan": null,
+      "catatan": null
+    },
+    {
+      "id": 137,
+      "karakterId": 27,
+      "deskripsi": "Mendorong orang lain untuk mengembangkan sikap dan melakukan tindakan yang membawa kebaikan.",
+      "potensiIrisan": null,
+      "catatan": null
+    },
+    {
+      "id": 138,
+      "karakterId": 27,
+      "deskripsi": "Memberikan penguatan dan semangat kepada saudara seiman dalam menjalani kehidupan dan menghadapi pergumulan.",
+      "potensiIrisan": null,
+      "catatan": null
+    },
+    {
+      "id": 139,
+      "karakterId": 27,
+      "deskripsi": "Membantu orang lain mengenali kemampuan dan harapannya sehingga terdorong untuk terus berkembang.",
+      "potensiIrisan": null,
+      "catatan": null
+    },
+    {
+      "id": 140,
+      "karakterId": 27,
+      "deskripsi": "Memberikan keteladanan dan dukungan nyata yang mendorong orang lain untuk melakukan hal-hal yang baik.",
+      "potensiIrisan": null,
+      "catatan": null
+    },
+    {
+      "id": 141,
+      "karakterId": 27,
+      "deskripsi": "Membantu orang lain mengenali peluang, kemungkinan penyelesaian, dan pembelajaran dari tantangan yang sedang dihadapi.",
+      "potensiIrisan": "Optimis; Adaptif",
+      "catatan": "Audit irisan; belum ada keputusan pemindahan"
+    },
+    {
+      "id": 142,
+      "karakterId": 28,
+      "deskripsi": "Menjalani kehidupan sehari-hari dengan antusiasme dan semangat yang positif.",
+      "potensiIrisan": null,
+      "catatan": null
+    },
+    {
+      "id": 143,
+      "karakterId": 28,
+      "deskripsi": "Menjalankan tugas pelayanan dengan antusiasme dan sukacita.",
+      "potensiIrisan": "Sukacita; Kerajinan",
+      "catatan": "Audit irisan; belum ada keputusan pemindahan"
+    },
+    {
+      "id": 144,
+      "karakterId": 28,
+      "deskripsi": "Melaksanakan pekerjaan dengan semangat, antusiasme, dan sukacita.",
+      "potensiIrisan": "Sukacita; Kerajinan",
+      "catatan": "Audit irisan; belum ada keputusan pemindahan"
+    },
+    {
+      "id": 145,
+      "karakterId": 28,
+      "deskripsi": "Menyalurkan semangat dan kreativitas untuk menghasilkan gagasan atau cara baru yang bermanfaat dalam kehidupan.",
+      "potensiIrisan": "Adaptif; Prakarsa",
+      "catatan": "Audit irisan; belum ada keputusan pemindahan"
+    },
+    {
+      "id": 146,
+      "karakterId": 28,
+      "deskripsi": "Menunjukkan semangat untuk memberikan hasil yang lebih baik daripada yang diharapkan dengan tetap memperhatikan kemampuan dan tanggung jawab yang dimiliki.",
+      "potensiIrisan": null,
+      "catatan": null
+    },
+    {
+      "id": 147,
+      "karakterId": 29,
+      "deskripsi": "Menyampaikan pendapat dan menyatakan sikap secara jelas, berani, dan bertanggung jawab di hadapan orang lain.",
+      "potensiIrisan": null,
+      "catatan": null
+    },
+    {
+      "id": 148,
+      "karakterId": 29,
+      "deskripsi": "Mengambil keputusan dengan percaya diri berdasarkan pertimbangan yang matang dan sesuai dengan tanggung jawabnya.",
+      "potensiIrisan": null,
+      "catatan": null
+    },
+    {
+      "id": 149,
+      "karakterId": 29,
+      "deskripsi": "Mengelola rasa khawatir dan tetap berani menjalani kehidupan ketika menghadapi tekanan atau kesulitan.",
+      "potensiIrisan": null,
+      "catatan": null
+    },
+    {
+      "id": 150,
+      "karakterId": 29,
+      "deskripsi": "Berani menyatakan dan menerapkan kebenaran meskipun menghadapi rasa takut, malu, atau tekanan dari orang lain.",
+      "potensiIrisan": "Kejujuran; Keteguhan Hati; Keyakinan",
+      "catatan": "Audit irisan; belum ada keputusan pemindahan"
+    },
+    {
+      "id": 151,
+      "karakterId": 29,
+      "deskripsi": "Membantu orang lain mengenali dan menghargai kemampuan yang dimilikinya agar semakin berani mengambil peran dan tanggung jawab.",
+      "potensiIrisan": "Pengobaran Semangat",
+      "catatan": "Audit irisan; belum ada keputusan pemindahan"
+    },
+    {
+      "id": 152,
+      "karakterId": 30,
+      "deskripsi": "Memelihara keyakinan bahwa usaha yang dilakukan dengan sungguh-sungguh dapat menghasilkan perubahan atau hasil yang baik.",
+      "potensiIrisan": null,
+      "catatan": null
+    },
+    {
+      "id": 153,
+      "karakterId": 30,
+      "deskripsi": "Menjaga semangat dan pengharapan meskipun sedang menghadapi persoalan atau pergumulan kehidupan.",
+      "potensiIrisan": "Ketekunan; Keteguhan Hati; Kegairahan",
+      "catatan": "Audit irisan; belum ada keputusan pemindahan"
+    },
+    {
+      "id": 154,
+      "karakterId": 30,
+      "deskripsi": "Memelihara pengharapan terhadap masa depan yang lebih baik dan melakukan langkah-langkah untuk mewujudkannya.",
+      "potensiIrisan": null,
+      "catatan": null
+    },
+    {
+      "id": 155,
+      "karakterId": 30,
+      "deskripsi": "Menyusun rencana yang realistis dan terarah untuk mewujudkan tujuan serta harapan yang ingin dicapai.",
+      "potensiIrisan": "Kebijaksanaan; Efisien",
+      "catatan": "Audit irisan; belum ada keputusan pemindahan"
+    },
+    {
+      "id": 156,
+      "karakterId": 30,
+      "deskripsi": "Mengenali kemungkinan, peluang, dan hal-hal yang dapat dikembangkan tanpa mengabaikan kenyataan serta risiko yang dihadapi.",
+      "potensiIrisan": null,
+      "catatan": null
+    },
+    {
+      "id": 157,
+      "karakterId": 31,
+      "deskripsi": "Terus belajar untuk memahami perkembangan dan kebutuhan kehidupan.",
+      "potensiIrisan": null,
+      "catatan": null
+    },
+    {
+      "id": 158,
+      "karakterId": 31,
+      "deskripsi": "Menerima masukan, kritik, dan pandangan baru dari orang lain.",
+      "potensiIrisan": "Kesediaan/Keberadaan",
+      "catatan": "Audit irisan; belum ada keputusan pemindahan"
+    },
+    {
+      "id": 159,
+      "karakterId": 31,
+      "deskripsi": "Memperbarui cara berpikir, sikap, dan tindakan berdasarkan pembelajaran dan masukan yang diterima.",
+      "potensiIrisan": "Kesediaan/Keberadaan",
+      "catatan": "Audit irisan; belum ada keputusan pemindahan"
+    },
+    {
+      "id": 160,
+      "karakterId": 31,
+      "deskripsi": "Mempertimbangkan manfaat dan dampak pembaruan berdasarkan iman dan nilai-nilai Kristiani.",
+      "potensiIrisan": "Kebijaksanaan",
+      "catatan": "Audit irisan; belum ada keputusan pemindahan"
+    },
+    {
+      "id": 161,
+      "karakterId": 32,
+      "deskripsi": "Melakukan tindakan yang baik dengan keyakinan bahwa tindakan tersebut selaras dengan iman dan nilai-nilai Kristiani.",
+      "potensiIrisan": "Percaya Diri",
+      "catatan": "Audit irisan; belum ada keputusan pemindahan"
+    },
+    {
+      "id": 162,
+      "karakterId": 32,
+      "deskripsi": "Menyelaraskan tindakan dengan kehendak Tuhan yang dipahami melalui doa, firman-Nya, dan pertimbangan yang bijaksana.",
+      "potensiIrisan": null,
+      "catatan": null
+    },
+    {
+      "id": 163,
+      "karakterId": 32,
+      "deskripsi": "Mengambil keputusan berdasarkan pemahaman akan kehendak Tuhan dengan tetap terbuka terhadap nasihat dan koreksi yang membangun.",
+      "potensiIrisan": null,
+      "catatan": null
+    },
+    {
+      "id": 164,
+      "karakterId": 32,
+      "deskripsi": "Memegang teguh keyakinan akan kebenaran dan tetap berusaha mewujudkannya meskipun menghadapi tantangan.",
+      "potensiIrisan": "Keteguhan Hati",
+      "catatan": "Audit irisan; belum ada keputusan pemindahan"
+    },
+    {
+      "id": 165,
+      "karakterId": 32,
+      "deskripsi": "Memberikan kepercayaan kepada orang lain berdasarkan pengenalan dan pertimbangan yang bertanggung jawab.",
+      "potensiIrisan": "Bekerja Sama",
+      "catatan": "Audit irisan; belum ada keputusan pemindahan"
+    },
+    {
+      "id": 166,
+      "karakterId": 33,
+      "deskripsi": "Mengambil inisiatif berdasarkan pemahaman terhadap kebutuhan, situasi, dan kemungkinan dampak dari tindakan yang dilakukan.",
+      "potensiIrisan": null,
+      "catatan": null
+    },
+    {
+      "id": 167,
+      "karakterId": 33,
+      "deskripsi": "Mengenali kemungkinan munculnya masalah dan mengambil langkah pencegahan sebelum masalah tersebut berkembang.",
+      "potensiIrisan": null,
+      "catatan": null
+    },
+    {
+      "id": 168,
+      "karakterId": 33,
+      "deskripsi": "Mengembangkan dan mengusulkan gagasan baru yang dapat menjawab kebutuhan atau memperbaiki keadaan.",
+      "potensiIrisan": "Adaptif; Kegairahan",
+      "catatan": "Audit irisan; belum ada keputusan pemindahan"
+    },
+    {
+      "id": 169,
+      "karakterId": 33,
+      "deskripsi": "Mengambil inisiatif untuk menyampaikan pendapat, gagasan, atau usulan yang membangun dalam berbagai forum dan kesempatan.",
+      "potensiIrisan": null,
+      "catatan": null
+    },
+    {
+      "id": 170,
+      "karakterId": 33,
+      "deskripsi": "Mengambil inisiatif untuk mengajak dan menggerakkan orang lain dalam memberikan bantuan kepada mereka yang mengalami musibah.",
+      "potensiIrisan": "Belas Kasihan; Pengobaran Semangat",
+      "catatan": "Audit irisan; belum ada keputusan pemindahan"
+    },
+    {
+      "id": 171,
+      "karakterId": 34,
+      "deskripsi": "Melaksanakan arahan pimpinan yang sah secara tepat waktu, efektif, efisien, dan bertanggung jawab.",
+      "potensiIrisan": null,
+      "catatan": null
+    },
+    {
+      "id": 172,
+      "karakterId": 34,
+      "deskripsi": "Menghormati dan melaksanakan keputusan bersama yang sah meskipun berbeda dengan pendapat pribadi.",
+      "potensiIrisan": null,
+      "catatan": null
+    },
+    {
+      "id": 173,
+      "karakterId": 34,
+      "deskripsi": "Menghargai peran, tanggung jawab, dan kewenangan pimpinan dalam menjalankan tugas bersama.",
+      "potensiIrisan": "Penghormatan",
+      "catatan": "Audit irisan; belum ada keputusan pemindahan"
+    },
+    {
+      "id": 174,
+      "karakterId": 34,
+      "deskripsi": "Menyampaikan kritik, saran, atau keberatan secara santun dan konstruktif melalui cara yang bertanggung jawab.",
+      "potensiIrisan": "Percaya Diri; Prakarsa",
+      "catatan": "Audit irisan; belum ada keputusan pemindahan"
+    },
+    {
+      "id": 175,
+      "karakterId": 34,
+      "deskripsi": "Menggunakan kemampuan, kreativitas, dan inisiatif dengan tetap memperhatikan arahan, aturan, serta batas kewenangan yang berlaku.",
+      "potensiIrisan": null,
+      "catatan": null
+    },
+    {
+      "id": 176,
+      "karakterId": 35,
+      "deskripsi": "Menempatkan diri secara tepat dalam hubungan dengan orang lain dengan memahami peran, tanggung jawab, dan batas kewenangan masing-masing.",
+      "potensiIrisan": null,
+      "catatan": null
+    },
+    {
+      "id": 177,
+      "karakterId": 35,
+      "deskripsi": "Memperlakukan pimpinan dengan sikap, tutur kata, dan tindakan yang mencerminkan penghormatan terhadap martabat dan tanggung jawabnya.",
+      "potensiIrisan": null,
+      "catatan": null
+    },
+    {
+      "id": 178,
+      "karakterId": 35,
+      "deskripsi": "Menghargai keputusan pimpinan yang sah dan mendukung pelaksanaannya secara bertanggung jawab.",
+      "potensiIrisan": "Kepatuhan",
+      "catatan": "Audit irisan; belum ada keputusan pemindahan"
+    },
+    {
+      "id": 179,
+      "karakterId": 35,
+      "deskripsi": "Membangun hubungan yang dilandasi kepercayaan terhadap pimpinan dengan tetap menjunjung kebenaran dan tanggung jawab bersama.",
+      "potensiIrisan": null,
+      "catatan": null
+    },
+    {
+      "id": 180,
+      "karakterId": 35,
+      "deskripsi": "Mengenali dan meneladani sikap, tindakan, serta nilai-nilai positif yang ditunjukkan oleh pimpinan.",
+      "potensiIrisan": null,
+      "catatan": null
+    }
+  ],
+  "perilakuKunciRelasi": [
+    {
+      "pkT1Id": 1,
+      "pkT2Id": 2,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 1,
+      "pkT2Id": 3,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 1,
+      "pkT2Id": 4,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 1,
+      "pkT2Id": 8,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 1,
+      "pkT2Id": 13,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 1,
+      "pkT2Id": 34,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 1,
+      "pkT2Id": 54,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 1,
+      "pkT2Id": 124,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 1,
+      "pkT2Id": 129,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 1,
+      "pkT2Id": 131,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 1,
+      "pkT2Id": 162,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 1,
+      "pkT2Id": 163,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 2,
+      "pkT2Id": 3,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 2,
+      "pkT2Id": 4,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 2,
+      "pkT2Id": 7,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 2,
+      "pkT2Id": 8,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 2,
+      "pkT2Id": 15,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 2,
+      "pkT2Id": 54,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 2,
+      "pkT2Id": 64,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 2,
+      "pkT2Id": 104,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 2,
+      "pkT2Id": 105,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 2,
+      "pkT2Id": 107,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 2,
+      "pkT2Id": 161,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 2,
+      "pkT2Id": 162,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 2,
+      "pkT2Id": 163,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 2,
+      "pkT2Id": 164,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 3,
+      "pkT2Id": 35,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 3,
+      "pkT2Id": 55,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 3,
+      "pkT2Id": 57,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 3,
+      "pkT2Id": 65,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 3,
+      "pkT2Id": 91,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 3,
+      "pkT2Id": 92,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 3,
+      "pkT2Id": 94,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 3,
+      "pkT2Id": 95,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 3,
+      "pkT2Id": 96,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 3,
+      "pkT2Id": 116,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 3,
+      "pkT2Id": 117,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 3,
+      "pkT2Id": 158,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 3,
+      "pkT2Id": 159,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 3,
+      "pkT2Id": 174,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 4,
+      "pkT2Id": 7,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 4,
+      "pkT2Id": 8,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 4,
+      "pkT2Id": 27,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 4,
+      "pkT2Id": 39,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 4,
+      "pkT2Id": 42,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 4,
+      "pkT2Id": 98,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 4,
+      "pkT2Id": 99,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 4,
+      "pkT2Id": 100,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 4,
+      "pkT2Id": 101,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 4,
+      "pkT2Id": 103,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 4,
+      "pkT2Id": 147,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 4,
+      "pkT2Id": 150,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 4,
+      "pkT2Id": 164,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 4,
+      "pkT2Id": 169,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 4,
+      "pkT2Id": 174,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 5,
+      "pkT2Id": 21,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 5,
+      "pkT2Id": 22,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 5,
+      "pkT2Id": 54,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 5,
+      "pkT2Id": 55,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 5,
+      "pkT2Id": 56,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 5,
+      "pkT2Id": 61,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 5,
+      "pkT2Id": 65,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 5,
+      "pkT2Id": 81,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 5,
+      "pkT2Id": 82,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 5,
+      "pkT2Id": 83,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 5,
+      "pkT2Id": 84,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 5,
+      "pkT2Id": 100,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 5,
+      "pkT2Id": 104,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 5,
+      "pkT2Id": 107,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 5,
+      "pkT2Id": 162,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 6,
+      "pkT2Id": 17,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 6,
+      "pkT2Id": 18,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 6,
+      "pkT2Id": 21,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 6,
+      "pkT2Id": 74,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 6,
+      "pkT2Id": 76,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 6,
+      "pkT2Id": 77,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 6,
+      "pkT2Id": 79,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 6,
+      "pkT2Id": 80,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 6,
+      "pkT2Id": 82,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 6,
+      "pkT2Id": 83,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 6,
+      "pkT2Id": 85,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 6,
+      "pkT2Id": 86,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 6,
+      "pkT2Id": 87,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 6,
+      "pkT2Id": 90,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 6,
+      "pkT2Id": 93,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 6,
+      "pkT2Id": 112,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 6,
+      "pkT2Id": 170,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 7,
+      "pkT2Id": 3,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 7,
+      "pkT2Id": 4,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 7,
+      "pkT2Id": 6,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 7,
+      "pkT2Id": 66,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 7,
+      "pkT2Id": 69,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 7,
+      "pkT2Id": 71,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 7,
+      "pkT2Id": 97,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 7,
+      "pkT2Id": 98,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 7,
+      "pkT2Id": 102,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 7,
+      "pkT2Id": 103,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 7,
+      "pkT2Id": 107,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 7,
+      "pkT2Id": 111,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 7,
+      "pkT2Id": 114,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 7,
+      "pkT2Id": 116,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 7,
+      "pkT2Id": 140,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 7,
+      "pkT2Id": 162,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 8,
+      "pkT2Id": 23,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 8,
+      "pkT2Id": 24,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 8,
+      "pkT2Id": 25,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 8,
+      "pkT2Id": 49,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 8,
+      "pkT2Id": 50,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 8,
+      "pkT2Id": 51,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 8,
+      "pkT2Id": 53,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 8,
+      "pkT2Id": 55,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 8,
+      "pkT2Id": 57,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 8,
+      "pkT2Id": 59,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 8,
+      "pkT2Id": 61,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 8,
+      "pkT2Id": 71,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 8,
+      "pkT2Id": 91,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 8,
+      "pkT2Id": 92,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 8,
+      "pkT2Id": 118,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 8,
+      "pkT2Id": 123,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 8,
+      "pkT2Id": 176,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 9,
+      "pkT2Id": 18,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 9,
+      "pkT2Id": 19,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 9,
+      "pkT2Id": 20,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 9,
+      "pkT2Id": 21,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 9,
+      "pkT2Id": 49,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 9,
+      "pkT2Id": 86,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 9,
+      "pkT2Id": 87,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 9,
+      "pkT2Id": 88,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 9,
+      "pkT2Id": 89,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 9,
+      "pkT2Id": 90,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 9,
+      "pkT2Id": 91,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 9,
+      "pkT2Id": 92,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 9,
+      "pkT2Id": 93,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 9,
+      "pkT2Id": 112,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 9,
+      "pkT2Id": 135,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 10,
+      "pkT2Id": 24,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 10,
+      "pkT2Id": 25,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 10,
+      "pkT2Id": 57,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 10,
+      "pkT2Id": 85,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 10,
+      "pkT2Id": 87,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 10,
+      "pkT2Id": 118,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 10,
+      "pkT2Id": 119,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 10,
+      "pkT2Id": 121,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 10,
+      "pkT2Id": 137,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 10,
+      "pkT2Id": 139,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 10,
+      "pkT2Id": 140,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 10,
+      "pkT2Id": 151,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 10,
+      "pkT2Id": 165,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 10,
+      "pkT2Id": 168,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 11,
+      "pkT2Id": 12,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 11,
+      "pkT2Id": 13,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 11,
+      "pkT2Id": 14,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 11,
+      "pkT2Id": 15,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 11,
+      "pkT2Id": 16,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 11,
+      "pkT2Id": 22,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 11,
+      "pkT2Id": 48,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 11,
+      "pkT2Id": 81,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 11,
+      "pkT2Id": 82,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 11,
+      "pkT2Id": 83,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 11,
+      "pkT2Id": 99,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 11,
+      "pkT2Id": 100,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 11,
+      "pkT2Id": 107,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 11,
+      "pkT2Id": 111,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 11,
+      "pkT2Id": 113,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 11,
+      "pkT2Id": 114,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 11,
+      "pkT2Id": 115,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 12,
+      "pkT2Id": 30,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 12,
+      "pkT2Id": 44,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 12,
+      "pkT2Id": 97,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 12,
+      "pkT2Id": 98,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 12,
+      "pkT2Id": 99,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 12,
+      "pkT2Id": 101,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 12,
+      "pkT2Id": 102,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 12,
+      "pkT2Id": 109,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 12,
+      "pkT2Id": 111,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 12,
+      "pkT2Id": 113,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 12,
+      "pkT2Id": 114,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 12,
+      "pkT2Id": 115,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 12,
+      "pkT2Id": 116,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 12,
+      "pkT2Id": 117,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 12,
+      "pkT2Id": 171,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 13,
+      "pkT2Id": 9,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 13,
+      "pkT2Id": 14,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 13,
+      "pkT2Id": 17,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 13,
+      "pkT2Id": 22,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 13,
+      "pkT2Id": 24,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 13,
+      "pkT2Id": 25,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 13,
+      "pkT2Id": 55,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 13,
+      "pkT2Id": 56,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 13,
+      "pkT2Id": 80,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 13,
+      "pkT2Id": 81,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 13,
+      "pkT2Id": 82,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 13,
+      "pkT2Id": 83,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 13,
+      "pkT2Id": 84,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 13,
+      "pkT2Id": 100,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 13,
+      "pkT2Id": 107,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 13,
+      "pkT2Id": 118,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 13,
+      "pkT2Id": 121,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 14,
+      "pkT2Id": 17,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 14,
+      "pkT2Id": 20,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 14,
+      "pkT2Id": 21,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 14,
+      "pkT2Id": 23,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 14,
+      "pkT2Id": 24,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 14,
+      "pkT2Id": 25,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 14,
+      "pkT2Id": 26,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 14,
+      "pkT2Id": 62,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 14,
+      "pkT2Id": 69,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 14,
+      "pkT2Id": 70,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 14,
+      "pkT2Id": 71,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 14,
+      "pkT2Id": 72,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 14,
+      "pkT2Id": 73,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 14,
+      "pkT2Id": 76,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 14,
+      "pkT2Id": 79,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 14,
+      "pkT2Id": 80,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 14,
+      "pkT2Id": 83,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 14,
+      "pkT2Id": 85,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 14,
+      "pkT2Id": 90,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 14,
+      "pkT2Id": 112,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 14,
+      "pkT2Id": 118,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 14,
+      "pkT2Id": 132,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 14,
+      "pkT2Id": 135,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 14,
+      "pkT2Id": 136,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 14,
+      "pkT2Id": 137,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 14,
+      "pkT2Id": 141,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 14,
+      "pkT2Id": 166,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 14,
+      "pkT2Id": 170,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 15,
+      "pkT2Id": 19,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 15,
+      "pkT2Id": 20,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 15,
+      "pkT2Id": 21,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 15,
+      "pkT2Id": 27,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 15,
+      "pkT2Id": 94,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 15,
+      "pkT2Id": 156,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 15,
+      "pkT2Id": 157,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 15,
+      "pkT2Id": 158,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 15,
+      "pkT2Id": 160,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 15,
+      "pkT2Id": 167,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 16,
+      "pkT2Id": 29,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 16,
+      "pkT2Id": 46,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 16,
+      "pkT2Id": 48,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 16,
+      "pkT2Id": 94,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 16,
+      "pkT2Id": 95,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 16,
+      "pkT2Id": 96,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 16,
+      "pkT2Id": 141,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 16,
+      "pkT2Id": 145,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 16,
+      "pkT2Id": 157,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 16,
+      "pkT2Id": 158,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 16,
+      "pkT2Id": 159,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 16,
+      "pkT2Id": 160,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 16,
+      "pkT2Id": 168,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 17,
+      "pkT2Id": 38,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 17,
+      "pkT2Id": 50,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 17,
+      "pkT2Id": 55,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 17,
+      "pkT2Id": 57,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 17,
+      "pkT2Id": 59,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 17,
+      "pkT2Id": 86,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 17,
+      "pkT2Id": 87,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 17,
+      "pkT2Id": 91,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 17,
+      "pkT2Id": 92,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 17,
+      "pkT2Id": 94,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 17,
+      "pkT2Id": 95,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 17,
+      "pkT2Id": 96,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 17,
+      "pkT2Id": 120,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 17,
+      "pkT2Id": 122,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 17,
+      "pkT2Id": 158,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 17,
+      "pkT2Id": 174,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 18,
+      "pkT2Id": 19,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 18,
+      "pkT2Id": 20,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 18,
+      "pkT2Id": 21,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 18,
+      "pkT2Id": 25,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 18,
+      "pkT2Id": 87,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 18,
+      "pkT2Id": 90,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 18,
+      "pkT2Id": 95,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 18,
+      "pkT2Id": 117,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 18,
+      "pkT2Id": 141,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 18,
+      "pkT2Id": 157,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 18,
+      "pkT2Id": 158,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 18,
+      "pkT2Id": 159,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 18,
+      "pkT2Id": 160,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 18,
+      "pkT2Id": 166,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 18,
+      "pkT2Id": 168,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 19,
+      "pkT2Id": 20,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 19,
+      "pkT2Id": 28,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 19,
+      "pkT2Id": 48,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 19,
+      "pkT2Id": 141,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 19,
+      "pkT2Id": 145,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 19,
+      "pkT2Id": 146,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 19,
+      "pkT2Id": 156,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 19,
+      "pkT2Id": 157,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 19,
+      "pkT2Id": 159,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 19,
+      "pkT2Id": 160,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 19,
+      "pkT2Id": 166,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 19,
+      "pkT2Id": 168,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 19,
+      "pkT2Id": 169,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 19,
+      "pkT2Id": 175,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 20,
+      "pkT2Id": 21,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 20,
+      "pkT2Id": 25,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 20,
+      "pkT2Id": 57,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 20,
+      "pkT2Id": 63,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 20,
+      "pkT2Id": 85,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 20,
+      "pkT2Id": 87,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 20,
+      "pkT2Id": 89,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 20,
+      "pkT2Id": 90,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 20,
+      "pkT2Id": 95,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 20,
+      "pkT2Id": 139,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 20,
+      "pkT2Id": 140,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 20,
+      "pkT2Id": 141,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 20,
+      "pkT2Id": 151,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 20,
+      "pkT2Id": 157,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 20,
+      "pkT2Id": 158,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 20,
+      "pkT2Id": 159,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 20,
+      "pkT2Id": 168,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 21,
+      "pkT2Id": 11,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 21,
+      "pkT2Id": 27,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 21,
+      "pkT2Id": 94,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 21,
+      "pkT2Id": 95,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 21,
+      "pkT2Id": 96,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 21,
+      "pkT2Id": 113,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 21,
+      "pkT2Id": 115,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 21,
+      "pkT2Id": 116,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 21,
+      "pkT2Id": 117,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 21,
+      "pkT2Id": 141,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 21,
+      "pkT2Id": 157,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 21,
+      "pkT2Id": 158,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 21,
+      "pkT2Id": 159,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 21,
+      "pkT2Id": 160,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 22,
+      "pkT2Id": 23,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 22,
+      "pkT2Id": 27,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 22,
+      "pkT2Id": 38,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 22,
+      "pkT2Id": 50,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 22,
+      "pkT2Id": 51,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 22,
+      "pkT2Id": 55,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 22,
+      "pkT2Id": 57,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 22,
+      "pkT2Id": 59,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 22,
+      "pkT2Id": 86,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 22,
+      "pkT2Id": 91,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 22,
+      "pkT2Id": 92,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 22,
+      "pkT2Id": 158,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 23,
+      "pkT2Id": 9,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 23,
+      "pkT2Id": 24,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 23,
+      "pkT2Id": 25,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 23,
+      "pkT2Id": 27,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 23,
+      "pkT2Id": 57,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 23,
+      "pkT2Id": 87,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 23,
+      "pkT2Id": 92,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 23,
+      "pkT2Id": 118,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 23,
+      "pkT2Id": 120,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 23,
+      "pkT2Id": 122,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 23,
+      "pkT2Id": 158,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 24,
+      "pkT2Id": 24,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 24,
+      "pkT2Id": 38,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 24,
+      "pkT2Id": 50,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 24,
+      "pkT2Id": 53,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 24,
+      "pkT2Id": 59,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 24,
+      "pkT2Id": 61,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 24,
+      "pkT2Id": 65,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 24,
+      "pkT2Id": 86,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 24,
+      "pkT2Id": 87,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 24,
+      "pkT2Id": 89,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 24,
+      "pkT2Id": 92,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 24,
+      "pkT2Id": 122,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 24,
+      "pkT2Id": 151,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 25,
+      "pkT2Id": 24,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 25,
+      "pkT2Id": 57,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 25,
+      "pkT2Id": 58,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 25,
+      "pkT2Id": 85,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 25,
+      "pkT2Id": 114,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 25,
+      "pkT2Id": 119,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 25,
+      "pkT2Id": 121,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 25,
+      "pkT2Id": 139,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 25,
+      "pkT2Id": 151,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 25,
+      "pkT2Id": 165,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 25,
+      "pkT2Id": 176,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 26,
+      "pkT2Id": 97,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 26,
+      "pkT2Id": 98,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 26,
+      "pkT2Id": 101,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 26,
+      "pkT2Id": 102,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 26,
+      "pkT2Id": 111,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 26,
+      "pkT2Id": 113,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 26,
+      "pkT2Id": 114,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 26,
+      "pkT2Id": 115,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 26,
+      "pkT2Id": 118,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 26,
+      "pkT2Id": 122,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 26,
+      "pkT2Id": 171,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 26,
+      "pkT2Id": 172,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 26,
+      "pkT2Id": 178,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 27,
+      "pkT2Id": 21,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 27,
+      "pkT2Id": 23,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 27,
+      "pkT2Id": 24,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 27,
+      "pkT2Id": 25,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 27,
+      "pkT2Id": 51,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 27,
+      "pkT2Id": 61,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 27,
+      "pkT2Id": 85,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 27,
+      "pkT2Id": 87,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 27,
+      "pkT2Id": 90,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 27,
+      "pkT2Id": 112,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 27,
+      "pkT2Id": 118,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 27,
+      "pkT2Id": 139,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 27,
+      "pkT2Id": 151,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 27,
+      "pkT2Id": 159,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 27,
+      "pkT2Id": 168,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 28,
+      "pkT2Id": 23,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 28,
+      "pkT2Id": 26,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 28,
+      "pkT2Id": 38,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 28,
+      "pkT2Id": 42,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 28,
+      "pkT2Id": 61,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 28,
+      "pkT2Id": 62,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 28,
+      "pkT2Id": 71,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 28,
+      "pkT2Id": 92,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 28,
+      "pkT2Id": 118,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 28,
+      "pkT2Id": 119,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 28,
+      "pkT2Id": 120,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 28,
+      "pkT2Id": 122,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 28,
+      "pkT2Id": 132,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 28,
+      "pkT2Id": 136,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 28,
+      "pkT2Id": 167,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 29,
+      "pkT2Id": 7,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 29,
+      "pkT2Id": 8,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 29,
+      "pkT2Id": 20,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 29,
+      "pkT2Id": 27,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 29,
+      "pkT2Id": 64,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 29,
+      "pkT2Id": 156,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 29,
+      "pkT2Id": 157,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 29,
+      "pkT2Id": 160,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 29,
+      "pkT2Id": 167,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 30,
+      "pkT2Id": 7,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 30,
+      "pkT2Id": 8,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 30,
+      "pkT2Id": 9,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 30,
+      "pkT2Id": 14,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 30,
+      "pkT2Id": 15,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 30,
+      "pkT2Id": 42,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 30,
+      "pkT2Id": 64,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 30,
+      "pkT2Id": 98,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 30,
+      "pkT2Id": 99,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 30,
+      "pkT2Id": 100,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 30,
+      "pkT2Id": 103,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 30,
+      "pkT2Id": 104,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 30,
+      "pkT2Id": 105,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 30,
+      "pkT2Id": 108,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 30,
+      "pkT2Id": 109,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 30,
+      "pkT2Id": 110,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 30,
+      "pkT2Id": 131,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 30,
+      "pkT2Id": 160,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 30,
+      "pkT2Id": 161,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 30,
+      "pkT2Id": 175,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 31,
+      "pkT2Id": 7,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 31,
+      "pkT2Id": 8,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 31,
+      "pkT2Id": 27,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 31,
+      "pkT2Id": 64,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 31,
+      "pkT2Id": 98,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 31,
+      "pkT2Id": 99,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 31,
+      "pkT2Id": 100,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 31,
+      "pkT2Id": 108,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 31,
+      "pkT2Id": 109,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 31,
+      "pkT2Id": 110,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 31,
+      "pkT2Id": 150,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 31,
+      "pkT2Id": 160,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 32,
+      "pkT2Id": 10,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 32,
+      "pkT2Id": 12,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 32,
+      "pkT2Id": 48,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 32,
+      "pkT2Id": 85,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 32,
+      "pkT2Id": 90,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 32,
+      "pkT2Id": 119,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 32,
+      "pkT2Id": 121,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 32,
+      "pkT2Id": 145,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 32,
+      "pkT2Id": 157,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 32,
+      "pkT2Id": 159,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 32,
+      "pkT2Id": 160,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 32,
+      "pkT2Id": 166,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 32,
+      "pkT2Id": 168,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 32,
+      "pkT2Id": 175,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 33,
+      "pkT2Id": 9,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 33,
+      "pkT2Id": 12,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 33,
+      "pkT2Id": 14,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 33,
+      "pkT2Id": 15,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 33,
+      "pkT2Id": 16,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 33,
+      "pkT2Id": 20,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 33,
+      "pkT2Id": 64,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 33,
+      "pkT2Id": 83,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 33,
+      "pkT2Id": 111,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 33,
+      "pkT2Id": 118,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 33,
+      "pkT2Id": 160,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 33,
+      "pkT2Id": 166,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 33,
+      "pkT2Id": 167,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 34,
+      "pkT2Id": 9,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 34,
+      "pkT2Id": 20,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 34,
+      "pkT2Id": 21,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 34,
+      "pkT2Id": 27,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 34,
+      "pkT2Id": 64,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 34,
+      "pkT2Id": 98,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 34,
+      "pkT2Id": 147,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 34,
+      "pkT2Id": 157,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 34,
+      "pkT2Id": 160,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 34,
+      "pkT2Id": 166,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 34,
+      "pkT2Id": 167,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 34,
+      "pkT2Id": 169,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 35,
+      "pkT2Id": 12,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 35,
+      "pkT2Id": 14,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 35,
+      "pkT2Id": 20,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 35,
+      "pkT2Id": 25,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 35,
+      "pkT2Id": 26,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 35,
+      "pkT2Id": 90,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 35,
+      "pkT2Id": 114,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 35,
+      "pkT2Id": 118,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 35,
+      "pkT2Id": 119,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 35,
+      "pkT2Id": 120,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 35,
+      "pkT2Id": 121,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 35,
+      "pkT2Id": 122,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 35,
+      "pkT2Id": 159,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 35,
+      "pkT2Id": 160,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 35,
+      "pkT2Id": 166,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 35,
+      "pkT2Id": 167,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 35,
+      "pkT2Id": 168,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 35,
+      "pkT2Id": 169,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 35,
+      "pkT2Id": 170,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 35,
+      "pkT2Id": 172,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 35,
+      "pkT2Id": 175,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 36,
+      "pkT2Id": 3,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 36,
+      "pkT2Id": 4,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 36,
+      "pkT2Id": 6,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 36,
+      "pkT2Id": 7,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 36,
+      "pkT2Id": 29,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 36,
+      "pkT2Id": 33,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 36,
+      "pkT2Id": 34,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 36,
+      "pkT2Id": 124,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 36,
+      "pkT2Id": 152,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 36,
+      "pkT2Id": 153,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 36,
+      "pkT2Id": 154,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 36,
+      "pkT2Id": 155,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 36,
+      "pkT2Id": 161,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 36,
+      "pkT2Id": 162,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 36,
+      "pkT2Id": 163,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 36,
+      "pkT2Id": 164,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 37,
+      "pkT2Id": 7,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 37,
+      "pkT2Id": 9,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 37,
+      "pkT2Id": 14,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 37,
+      "pkT2Id": 16,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 37,
+      "pkT2Id": 20,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 37,
+      "pkT2Id": 25,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 37,
+      "pkT2Id": 27,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 37,
+      "pkT2Id": 154,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 37,
+      "pkT2Id": 155,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 37,
+      "pkT2Id": 156,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 37,
+      "pkT2Id": 160,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 37,
+      "pkT2Id": 166,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 37,
+      "pkT2Id": 167,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 38,
+      "pkT2Id": 28,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 38,
+      "pkT2Id": 29,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 38,
+      "pkT2Id": 31,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 38,
+      "pkT2Id": 32,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 38,
+      "pkT2Id": 34,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 38,
+      "pkT2Id": 36,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 38,
+      "pkT2Id": 37,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 38,
+      "pkT2Id": 39,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 38,
+      "pkT2Id": 40,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 38,
+      "pkT2Id": 41,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 38,
+      "pkT2Id": 42,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 38,
+      "pkT2Id": 43,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 38,
+      "pkT2Id": 67,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 38,
+      "pkT2Id": 124,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 38,
+      "pkT2Id": 134,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 38,
+      "pkT2Id": 138,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 38,
+      "pkT2Id": 149,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 38,
+      "pkT2Id": 152,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 38,
+      "pkT2Id": 153,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 38,
+      "pkT2Id": 154,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 38,
+      "pkT2Id": 164,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 39,
+      "pkT2Id": 11,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 39,
+      "pkT2Id": 28,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 39,
+      "pkT2Id": 35,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 39,
+      "pkT2Id": 37,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 39,
+      "pkT2Id": 43,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 39,
+      "pkT2Id": 95,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 39,
+      "pkT2Id": 96,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 39,
+      "pkT2Id": 116,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 39,
+      "pkT2Id": 117,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 39,
+      "pkT2Id": 141,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 39,
+      "pkT2Id": 152,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 39,
+      "pkT2Id": 156,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 39,
+      "pkT2Id": 157,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 39,
+      "pkT2Id": 158,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 39,
+      "pkT2Id": 159,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 40,
+      "pkT2Id": 4,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 40,
+      "pkT2Id": 6,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 40,
+      "pkT2Id": 21,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 40,
+      "pkT2Id": 38,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 40,
+      "pkT2Id": 57,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 40,
+      "pkT2Id": 61,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 40,
+      "pkT2Id": 85,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 40,
+      "pkT2Id": 86,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 40,
+      "pkT2Id": 87,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 40,
+      "pkT2Id": 90,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 40,
+      "pkT2Id": 93,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 40,
+      "pkT2Id": 139,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 40,
+      "pkT2Id": 140,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 40,
+      "pkT2Id": 151,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 40,
+      "pkT2Id": 159,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 41,
+      "pkT2Id": 3,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 41,
+      "pkT2Id": 4,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 41,
+      "pkT2Id": 6,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 41,
+      "pkT2Id": 8,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 41,
+      "pkT2Id": 30,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 41,
+      "pkT2Id": 85,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 41,
+      "pkT2Id": 93,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 41,
+      "pkT2Id": 111,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 41,
+      "pkT2Id": 114,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 41,
+      "pkT2Id": 116,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 41,
+      "pkT2Id": 119,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 41,
+      "pkT2Id": 140,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 41,
+      "pkT2Id": 151,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 41,
+      "pkT2Id": 165,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 42,
+      "pkT2Id": 7,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 42,
+      "pkT2Id": 13,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 42,
+      "pkT2Id": 14,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 42,
+      "pkT2Id": 16,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 42,
+      "pkT2Id": 80,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 42,
+      "pkT2Id": 83,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 42,
+      "pkT2Id": 85,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 42,
+      "pkT2Id": 93,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 42,
+      "pkT2Id": 101,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 42,
+      "pkT2Id": 111,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 42,
+      "pkT2Id": 113,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 42,
+      "pkT2Id": 155,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 42,
+      "pkT2Id": 166,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 43,
+      "pkT2Id": 3,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 43,
+      "pkT2Id": 4,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 43,
+      "pkT2Id": 6,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 43,
+      "pkT2Id": 66,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 43,
+      "pkT2Id": 69,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 43,
+      "pkT2Id": 71,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 43,
+      "pkT2Id": 97,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 43,
+      "pkT2Id": 98,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 43,
+      "pkT2Id": 102,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 43,
+      "pkT2Id": 103,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 43,
+      "pkT2Id": 107,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 43,
+      "pkT2Id": 111,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 43,
+      "pkT2Id": 114,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 43,
+      "pkT2Id": 116,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 43,
+      "pkT2Id": 140,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 43,
+      "pkT2Id": 162,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 44,
+      "pkT2Id": 4,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 44,
+      "pkT2Id": 6,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 44,
+      "pkT2Id": 17,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 44,
+      "pkT2Id": 23,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 44,
+      "pkT2Id": 24,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 44,
+      "pkT2Id": 26,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 44,
+      "pkT2Id": 42,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 44,
+      "pkT2Id": 55,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 44,
+      "pkT2Id": 61,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 44,
+      "pkT2Id": 69,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 44,
+      "pkT2Id": 71,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 44,
+      "pkT2Id": 76,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 44,
+      "pkT2Id": 85,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 44,
+      "pkT2Id": 98,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 44,
+      "pkT2Id": 103,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 44,
+      "pkT2Id": 107,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 44,
+      "pkT2Id": 112,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 44,
+      "pkT2Id": 132,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 44,
+      "pkT2Id": 136,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 44,
+      "pkT2Id": 140,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 44,
+      "pkT2Id": 150,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 44,
+      "pkT2Id": 161,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 44,
+      "pkT2Id": 164,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 45,
+      "pkT2Id": 23,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 45,
+      "pkT2Id": 38,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 45,
+      "pkT2Id": 49,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 45,
+      "pkT2Id": 50,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 45,
+      "pkT2Id": 51,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 45,
+      "pkT2Id": 53,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 45,
+      "pkT2Id": 55,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 45,
+      "pkT2Id": 59,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 45,
+      "pkT2Id": 61,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 45,
+      "pkT2Id": 86,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 45,
+      "pkT2Id": 91,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 45,
+      "pkT2Id": 92,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 45,
+      "pkT2Id": 118,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 45,
+      "pkT2Id": 132,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 45,
+      "pkT2Id": 135,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 45,
+      "pkT2Id": 136,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 46,
+      "pkT2Id": 20,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 46,
+      "pkT2Id": 24,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 46,
+      "pkT2Id": 25,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 46,
+      "pkT2Id": 50,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 46,
+      "pkT2Id": 51,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 46,
+      "pkT2Id": 76,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 46,
+      "pkT2Id": 79,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 46,
+      "pkT2Id": 85,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 46,
+      "pkT2Id": 90,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 46,
+      "pkT2Id": 118,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 46,
+      "pkT2Id": 119,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 46,
+      "pkT2Id": 120,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 46,
+      "pkT2Id": 121,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 46,
+      "pkT2Id": 122,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 46,
+      "pkT2Id": 132,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 46,
+      "pkT2Id": 166,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 46,
+      "pkT2Id": 168,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 46,
+      "pkT2Id": 170,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 47,
+      "pkT2Id": 17,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 47,
+      "pkT2Id": 18,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 47,
+      "pkT2Id": 21,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 47,
+      "pkT2Id": 76,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 47,
+      "pkT2Id": 80,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 47,
+      "pkT2Id": 82,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 47,
+      "pkT2Id": 83,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 47,
+      "pkT2Id": 85,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 47,
+      "pkT2Id": 87,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 47,
+      "pkT2Id": 90,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 47,
+      "pkT2Id": 93,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 47,
+      "pkT2Id": 112,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 47,
+      "pkT2Id": 137,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 47,
+      "pkT2Id": 139,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 47,
+      "pkT2Id": 141,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 47,
+      "pkT2Id": 151,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 47,
+      "pkT2Id": 165,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 47,
+      "pkT2Id": 166,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 48,
+      "pkT2Id": 9,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 48,
+      "pkT2Id": 17,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 48,
+      "pkT2Id": 19,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 48,
+      "pkT2Id": 20,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 48,
+      "pkT2Id": 21,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 48,
+      "pkT2Id": 23,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 48,
+      "pkT2Id": 24,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 48,
+      "pkT2Id": 25,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 48,
+      "pkT2Id": 26,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 48,
+      "pkT2Id": 42,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 48,
+      "pkT2Id": 55,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 48,
+      "pkT2Id": 61,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 48,
+      "pkT2Id": 76,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 48,
+      "pkT2Id": 79,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 48,
+      "pkT2Id": 80,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 48,
+      "pkT2Id": 83,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 48,
+      "pkT2Id": 85,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 48,
+      "pkT2Id": 90,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 48,
+      "pkT2Id": 93,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 48,
+      "pkT2Id": 112,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 48,
+      "pkT2Id": 150,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 48,
+      "pkT2Id": 166,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 48,
+      "pkT2Id": 170,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 49,
+      "pkT2Id": 7,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 49,
+      "pkT2Id": 9,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 49,
+      "pkT2Id": 25,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 49,
+      "pkT2Id": 27,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 49,
+      "pkT2Id": 39,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 49,
+      "pkT2Id": 42,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 49,
+      "pkT2Id": 53,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 49,
+      "pkT2Id": 59,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 49,
+      "pkT2Id": 61,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 49,
+      "pkT2Id": 98,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 49,
+      "pkT2Id": 100,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 49,
+      "pkT2Id": 103,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 49,
+      "pkT2Id": 113,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 49,
+      "pkT2Id": 147,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 49,
+      "pkT2Id": 148,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 49,
+      "pkT2Id": 150,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 49,
+      "pkT2Id": 164,
+      "tipe": "L"
+    },
+    {
+      "pkT1Id": 49,
+      "pkT2Id": 169,
+      "tipe": "P"
+    },
+    {
+      "pkT1Id": 49,
+      "pkT2Id": 174,
+      "tipe": "L"
+    }
+  ]
+}

@@ -3,11 +3,17 @@ import { GoogleGenAI, Type } from '@google/genai';
 import {
   KARAKTER_KRISTUS,
   KEMAMPUAN_UTAMA,
+  PARAMETER_PEMIMPIN,
   PERILAKU_KUNCI,
   PERTANYAAN_POKOK_BY_JALUR,
   PROFIL_PEMIMPIN,
 } from '../data/master-data.ts';
 import { findModul } from '../lib/modul-lookup.ts';
+import {
+  checkStep2To3MatrixAlignment,
+  getT2IndicatorsForSelection,
+  rankPkT1ForKarakters,
+} from '../lib/matrix-scoring.ts';
 import type { AiRecommendationItem, CrosscheckResult } from '../types/form.ts';
 import { logAiUsage } from './store.ts';
 
@@ -210,8 +216,12 @@ ${karakterText}`;
     )
       .map((k) => `- ${k.nama}: ${k.definisi}`)
       .join('\n');
-    const pkText = candidatePks
-      .map((pk) => `- ID ${pk.id} (Profil ${pk.profilId}): ${pk.deskripsi}`)
+    const ranked = rankPkT1ForKarakters(context.karakterIds ?? [], allowedProfilIds);
+    const pkText = ranked
+      .map(
+        (pk) =>
+          `- ID ${pk.pkT1Id} (Profil ${pk.profilId}, Matriks T1↔T2: ${pk.directCount} L, ${pk.supportCount} P, Skor Matriks ${pk.normalizedScore}): ${pk.deskripsi}`
+      )
       .join('\n');
 
     prompt = `Anda adalah ahli pembentukan kompetensi pemimpin GPIB (PKUPPG III).
@@ -223,7 +233,7 @@ ${selectedKu || '-'}
 - Karakter Kristus terpilih:
 ${selectedKarakter || '-'}
 
-Tugas: Dari daftar Perilaku Kunci berikut, pilih tepat 3 ID yang PALING NYATA dan terukur terlihat setelah peserta mengikuti materi ini. Pastikan ID hanya berasal dari daftar di bawah. Urutkan rank 1-3, beri skor 0-100 dan alasan singkat 1-2 kalimat dalam bahasa Indonesia.
+Tugas: Dari daftar Perilaku Kunci berikut (sudah dihitung keterhubungannya terhadap Karakter Kristus lewat matriks L=Langsung, P=Penunjang), pilih tepat 3 ID yang PALING NYATA dan terukur terlihat setelah peserta mengikuti materi ini. Prioritaskan yang memiliki tautan L (Langsung) tinggi. Pastikan ID hanya berasal dari daftar di bawah. Urutkan rank 1-3, beri skor 0-100 dan alasan singkat 1-2 kalimat dalam bahasa Indonesia.
 
 Daftar Perilaku Kunci:
 ${pkText}`;
@@ -310,6 +320,8 @@ export async function runAiCrosscheck(params: {
   formId?: string;
   namaMateri: string;
   jalur: string;
+  deskripsiSingkat?: string;
+  tujuanUmum?: string;
   kuIds: number[];
   karakterIds: number[];
   pkIds: number[];
@@ -318,6 +330,7 @@ export async function runAiCrosscheck(params: {
     sikapSosial: string;
     pengetahuan: string;
     keterampilan: string;
+    parameterPerRanah?: Record<string, string | undefined>;
   };
 }): Promise<CrosscheckResult> {
   const key = hashKey('crosscheck', params);
@@ -344,10 +357,21 @@ export async function runAiCrosscheck(params: {
   const pkSummary = PERILAKU_KUNCI.filter((p) => params.pkIds.includes(p.id))
     .map((p) => `PK #${p.id} (Profil ${p.profilId}): ${p.deskripsi}`)
     .join('\n');
+  const matrixAlign = checkStep2To3MatrixAlignment(params.karakterIds, params.pkIds);
+  const t2Summary = getT2IndicatorsForSelection(params.pkIds, params.karakterIds)
+    .slice(0, 8)
+    .map((t) => `[${t.tipe}] T2 #${t.t2.id} (${t.karakterNama}): ${t.t2.deskripsi}`)
+    .join('\n');
+  const extraCtx = [
+    params.deskripsiSingkat?.trim() ? `- Deskripsi Materi: ${params.deskripsiSingkat.trim()}` : '',
+    params.tujuanUmum?.trim() ? `- Tujuan Umum: ${params.tujuanUmum.trim()}` : '',
+  ]
+    .filter(Boolean)
+    .join('\n');
 
   const prompt = `Anda adalah auditor konsistensi kurikulum bina GPIB (PKUPPG III).
 Evaluasi konsistensi antara Langkah 1 s/d Langkah 4 untuk materi "${params.namaMateri}" (Jalur: ${params.jalur}):
-
+${extraCtx ? `\nKonteks Bagian 0:\n${extraCtx}\n` : ''}
 Langkah 1 (Kemampuan Utama):
 ${kuSummary || '(kosong)'}
 
@@ -357,16 +381,20 @@ ${karakterSummary || '(kosong)'}
 Langkah 3 (Perilaku Kunci):
 ${pkSummary || '(kosong)'}
 
+Hasil Matriks Resmi T1↔T2 (L=Langsung, P=Penunjang, T=Tidak Langsung):
+- Status Matriks: ${matrixAlign.status.toUpperCase()} — ${matrixAlign.message}
+${t2Summary ? `Indikator T2 Teramati:\n${t2Summary}` : ''}
+
 Langkah 4 (TIK):
-- Sikap Spiritual: ${params.step4.sikapSpiritual || '(kosong)'}
-- Sikap Sosial: ${params.step4.sikapSosial || '(kosong)'}
-- Pengetahuan: ${params.step4.pengetahuan || '(kosong)'}
-- Keterampilan: ${params.step4.keterampilan || '(kosong)'}
+- Sikap Spiritual${params.step4.parameterPerRanah?.sikapSpiritual ? ` (${params.step4.parameterPerRanah.sikapSpiritual})` : ''}: ${params.step4.sikapSpiritual || '(kosong)'}
+- Sikap Sosial${params.step4.parameterPerRanah?.sikapSosial ? ` (${params.step4.parameterPerRanah.sikapSosial})` : ''}: ${params.step4.sikapSosial || '(kosong)'}
+- Pengetahuan${params.step4.parameterPerRanah?.pengetahuan ? ` (${params.step4.parameterPerRanah.pengetahuan})` : ''}: ${params.step4.pengetahuan || '(kosong)'}
+- Keterampilan${params.step4.parameterPerRanah?.keterampilan ? ` (${params.step4.parameterPerRanah.keterampilan})` : ''}: ${params.step4.keterampilan || '(kosong)'}
 
 Periksa tepat 3 aspek:
 1. type: "pk_profil_match" — apakah semua PK berasal dari profil yang dipilih di Langkah 1?
-2. type: "karakter_ku_alignment" — apakah Karakter Kristus sinergis mendukung KU yang dipilih?
-3. type: "tik_reflection" — apakah keempat TIK mencerminkan pilihan Langkah 1–3?
+2. type: "karakter_ku_alignment" — apakah Karakter Kristus sinergis mendukung KU dan bertautan L/P ke PK pada matriks T1↔T2?
+3. type: "tik_reflection" — apakah keempat TIK mencerminkan pilihan Langkah 1–3 serta indikator T2?
 
 Berikan overallScore (0-100), status ("pass" | "warning" | "fail"), message singkat, dan suggestion konkret (atau string kosong jika pass) dalam bahasa Indonesia.`;
 
@@ -438,9 +466,13 @@ export async function generateTikWithAi(params: {
   formId?: string;
   namaMateri: string;
   jalur: string;
+  jenjangSasaran?: string[];
+  deskripsiSingkat?: string;
+  tujuanUmum?: string;
   kuIds: number[];
   karakterIds: number[];
   pkIds: number[];
+  parameterPerRanah?: Record<string, string | undefined>;
 }): Promise<{
   sikapSpiritual: string;
   sikapSosial: string;
@@ -478,10 +510,26 @@ export async function generateTikWithAi(params: {
   const pkSummary = PERILAKU_KUNCI.filter((p) => params.pkIds.includes(p.id))
     .map((p) => `- ${p.deskripsi}`)
     .join('\n');
+  const t2Indicators = getT2IndicatorsForSelection(params.pkIds, params.karakterIds)
+    .slice(0, 10)
+    .map((t) => `- [${t.tipe}] (${t.karakterNama}) ${t.t2.deskripsi}`)
+    .join('\n');
+  const paramMap = new Map(PARAMETER_PEMIMPIN.map((p) => [p.kode, p.nama]));
+  const paramEntries = Object.entries(params.parameterPerRanah ?? {})
+    .filter(([, v]) => Boolean(v))
+    .map(([ranah, kode]) => `- ${ranah}: ${kode} (${paramMap.get(kode!) ?? kode})`)
+    .join('\n');
+  const extraCtx = [
+    params.jenjangSasaran?.length ? `- Jenjang Sasaran: ${params.jenjangSasaran.join(', ')}` : '',
+    params.deskripsiSingkat?.trim() ? `- Deskripsi Materi: ${params.deskripsiSingkat.trim()}` : '',
+    params.tujuanUmum?.trim() ? `- Tujuan Umum: ${params.tujuanUmum.trim()}` : '',
+  ]
+    .filter(Boolean)
+    .join('\n');
 
   const prompt = `Anda adalah penyusun kurikulum GPIB yang ahli merumuskan Tujuan Instruksional Khusus (TIK) berbasis PKUPPG III.
 Materi: ${params.namaMateri || '-'} (Jalur: ${params.jalur || '-'})
-
+${extraCtx ? `${extraCtx}\n` : ''}
 Kemampuan Utama terpilih:
 ${kuSummary || '-'}
 
@@ -490,8 +538,8 @@ ${karakterSummary || '-'}
 
 Perilaku Kunci terpilih:
 ${pkSummary || '-'}
-
-Tugas: Rumuskan 4 TIK (masing-masing 1–2 kalimat yang jelas, operasional, maksimal 450 karakter) dalam bahasa Indonesia:
+${t2Indicators ? `\nIndikator Perilaku Teramati (PK T2 — Matriks L/P):\n${t2Indicators}\n` : ''}${paramEntries ? `\nParameter Pemimpin Perubahan per Ranah:\n${paramEntries}\n` : ''}
+Tugas: Rumuskan 4 TIK (masing-masing 1–2 kalimat yang jelas, operasional, mencerminkan indikator teramati PK T2 & Parameter terkait bila ada, maksimal 450 karakter) dalam bahasa Indonesia:
 1. sikapSpiritual: wajib dimulai dengan "Menghayati..."
 2. sikapSosial: wajib dimulai dengan "Melibatkan..."
 3. pengetahuan: wajib dimulai dengan "Memahami..."

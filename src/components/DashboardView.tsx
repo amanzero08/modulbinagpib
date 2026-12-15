@@ -80,15 +80,15 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
   return (
     <main className="mx-auto max-w-app px-4 py-8 sm:px-6 lg:px-8">
       {/* Institutional Hero Header */}
-      <section className="flex flex-col justify-between gap-6 border-b border-line pb-8 lg:flex-row lg:items-end">
+      <section className="flex flex-col justify-between gap-6 rounded-2xl border border-brand-line/70 bg-gradient-to-br from-surface via-surface to-brand-soft/70 p-6 shadow-xs sm:p-8 lg:flex-row lg:items-end">
         <div className="max-w-3xl">
-          <p className="text-xs font-medium tracking-wide text-faint">
+          <p className="inline-flex items-center gap-2 rounded-full border border-brand-line bg-surface px-3 py-1 text-micro font-semibold text-brand">
             Departemen PPSDI-PPK · Bidang IV Majelis Sinode GPIB · PKUPPG III (2026–2046)
           </p>
-          <h1 className="mt-2 font-display text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
+          <h1 className="mt-3 font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl">
             Lokakarya Kolaboratif Modul–Materi Bina GPIB
           </h1>
-          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted">
+          <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-body">
             Ruang kerja digital kelompok untuk merancang keterkaitan Kemampuan Utama, Karakter
             Kristus, Perilaku Kunci, Tujuan Instruksional Khusus (TIK), hingga usulan Tim Penulis
             secara real-time dengan dukungan Asisten AI dan penyimpanan Supabase Cloud.
@@ -109,32 +109,32 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
         </div>
       </section>
 
-      {/* 4-Column Flat KPI Strip */}
+      {/* 4-Column KPI Cards */}
       <section
         aria-label="Ringkasan progres lokakarya"
-        className="grid grid-cols-2 divide-y divide-line border-b border-line py-5 sm:grid-cols-4 sm:divide-x sm:divide-y-0"
+        className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4"
       >
-        <div className="px-4 py-2 first:pl-0">
+        <div className="card-panel p-4">
           <p className="text-xs font-medium text-faint">Total Materi Kelompok</p>
-          <p className="mt-1 font-mono text-2xl font-semibold text-ink tabular-nums">
+          <p className="mt-1.5 font-mono text-2xl font-bold text-ink tabular-nums">
             {stats.total}
           </p>
         </div>
-        <div className="px-4 py-2">
+        <div className="card-panel p-4">
           <p className="text-xs font-medium text-faint">Draft Aktif</p>
-          <p className="mt-1 font-mono text-2xl font-semibold text-ink tabular-nums">
+          <p className="mt-1.5 font-mono text-2xl font-bold text-warning-strong tabular-nums">
             {stats.draft}
           </p>
         </div>
-        <div className="px-4 py-2">
+        <div className="card-panel p-4">
           <p className="text-xs font-medium text-faint">Telah Disubmit</p>
-          <p className="mt-1 font-mono text-2xl font-semibold text-ink tabular-nums">
+          <p className="mt-1.5 font-mono text-2xl font-bold text-success-strong tabular-nums">
             {stats.submitted}
           </p>
         </div>
-        <div className="px-4 py-2">
+        <div className="card-panel p-4">
           <p className="text-xs font-medium text-faint">Rata-rata Konsistensi</p>
-          <p className="mt-1 font-mono text-2xl font-semibold text-ink tabular-nums">
+          <p className="mt-1.5 font-mono text-2xl font-bold text-brand tabular-nums">
             {stats.avgScore}%
           </p>
         </div>

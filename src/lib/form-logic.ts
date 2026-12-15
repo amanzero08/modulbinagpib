@@ -4,6 +4,10 @@ import {
   PERILAKU_KUNCI,
   PROFIL_PEMIMPIN,
 } from '../data/master-data.ts';
+import {
+  checkStep2To3MatrixAlignment,
+  getT2IndicatorsForSelection,
+} from './matrix-scoring.ts';
 import type {
   CrosscheckItem,
   CrosscheckResult,
@@ -59,6 +63,7 @@ export function createBlankForm(overrides?: Partial<WorkshopForm>): WorkshopForm
     limaArea: overrides?.limaArea ?? [],
     tanggalPengisian: overrides?.tanggalPengisian ?? todayDate,
     sesiLokakarya: overrides?.sesiLokakarya ?? '',
+    parameterTerkait: overrides?.parameterTerkait ?? [],
     step1: overrides?.step1 ?? { kuId1: null, kuId2: null, kuId3: null },
     step2: overrides?.step2 ?? { karakterId1: null, karakterId2: null, karakterId3: null },
     step3: overrides?.step3 ?? { pkId1: null, pkId2: null, pkId3: null },
@@ -68,6 +73,7 @@ export function createBlankForm(overrides?: Partial<WorkshopForm>): WorkshopForm
       pengetahuan: '',
       keterampilan: '',
       aiGenerated: false,
+      parameterPerRanah: {},
     },
     step5: overrides?.step5 ?? {
       timPenulis: [
@@ -235,7 +241,10 @@ export function validateStep3(step3: Step3Data, step1?: Step1Data): ValidationRe
 
 export function validateStep4(step4: Step4Data): ValidationResult {
   const errors: Array<{ field: string; message: string }> = [];
-  const fields: Array<{ key: keyof Omit<Step4Data, 'aiGenerated'>; label: string }> = [
+  const fields: Array<{
+    key: 'sikapSpiritual' | 'sikapSosial' | 'pengetahuan' | 'keterampilan';
+    label: string;
+  }> = [
     { key: 'sikapSpiritual', label: 'Sikap Spiritual' },
     { key: 'sikapSosial', label: 'Sikap Sosial' },
     { key: 'pengetahuan', label: 'Pengetahuan' },
@@ -358,7 +367,7 @@ export function runStructuralCrosscheck(form: WorkshopForm): CrosscheckResult {
     }
   }
 
-  // 2. Karakter-KU Alignment
+  // 2. Karakter-KU & Matriks L/P/T Alignment
   if (karakterIds.length === 0) {
     score -= 20;
     checks.push({
@@ -366,6 +375,16 @@ export function runStructuralCrosscheck(form: WorkshopForm): CrosscheckResult {
       status: 'warning',
       message: 'Belum ada Karakter Kristus yang dipilih pada Langkah 2.',
       suggestion: 'Pilih 1 hingga 3 Karakter Kristus yang menopang Kemampuan Utama terpilih.',
+    });
+  } else if (pkIds.length > 0) {
+    const matrixAlign = checkStep2To3MatrixAlignment(karakterIds, pkIds);
+    if (matrixAlign.status === 'fail') score -= 20;
+    else if (matrixAlign.status === 'warning') score -= 8;
+    checks.push({
+      type: 'karakter_ku_alignment',
+      status: matrixAlign.status,
+      message: matrixAlign.message,
+      suggestion: matrixAlign.suggestion,
     });
   } else {
     checks.push({
@@ -467,12 +486,20 @@ export function buildExportPayload(form: WorkshopForm) {
         deskripsi: pk?.deskripsi ?? '',
       };
     }),
+    langkah3_indikatorT2: getT2IndicatorsForSelection(pkIds, karakterIds).map((item) => ({
+      pkT1Id: item.pkT1Id,
+      pkT2Id: item.t2.id,
+      relasi: item.tipe,
+      karakter: item.karakterNama,
+      deskripsi: item.t2.deskripsi,
+    })),
     langkah4_tik: {
       sikapSpiritual: form.step4.sikapSpiritual,
       sikapSosial: form.step4.sikapSosial,
       pengetahuan: form.step4.pengetahuan,
       keterampilan: form.step4.keterampilan,
       aiGenerated: form.step4.aiGenerated,
+      parameterPerRanah: form.step4.parameterPerRanah ?? {},
     },
     langkah5_timPenulis: {
       timPenulis: form.step5.timPenulis.filter((t) => t.nama.trim() || t.asal.trim()),

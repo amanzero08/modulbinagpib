@@ -6,84 +6,96 @@
  * bg-brand, text-warning-strong, ...) instead of raw palette values
  * (slate-*, emerald-*, arbitrary hex/px). To rebrand the application,
  * edit this file only (plus the TS mirror in tokens.ts).
+ *
+ * Visual direction: "Editorial–Institutional".
+ * Warm paper neutrals, deep navy ink, and a brass accent used sparingly.
  */
 
 @theme {
   /* Typography ---------------------------------------------------------
-     Serif is reserved for document-like moments (page hero, brand
-     wordmark). All UI text uses the sans. */
+     Editorial serif for landmark headings (step titles, mastheads) paired
+     with Plus Jakarta Sans for UI controls and JetBrains Mono for codes. */
   --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --font-serif: "Fraunces", ui-serif, Georgia, Cambria, serif;
+  --font-serif: "Newsreader", ui-serif, Georgia, Cambria, "Times New Roman", serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  --text-micro: 0.6875rem; /* 11px — labels, pills, table meta */
-  --text-nano: 0.625rem; /* 10px — tiny source labels */
+  --text-micro: 0.75rem; /* 12px — labels, pills, table meta */
+  --text-nano: 0.6875rem; /* 11px — tiny source labels */
 
   /* Layout ------------------------------------------------------------- */
   --container-app: 90rem; /* 1440px application gutter width */
 
-  /* Corner radii ------------------------------------------------------- */
-  --radius-xs: 0.125rem;
-  --radius-sm: 0.25rem;
-  --radius-md: 0.375rem;
-  --radius-lg: 0.5rem;
-  --radius-xl: 0.75rem;
-  --radius-2xl: 1rem;
+  /* Corner radii — one restrained scale for the whole app --------------- */
+  --radius-xs: 0.25rem; /* 4px  — chips, tiny tags */
+  --radius-sm: 0.375rem; /* 6px  — compact controls */
+  --radius-md: 0.5rem; /* 8px  — inputs, small buttons */
+  --radius-lg: 0.75rem; /* 12px — buttons, inline panels */
+  --radius-xl: 0.875rem; /* 14px — cards, list containers */
+  --radius-2xl: 1.25rem; /* 20px — hero, modals, workspace sheet */
 
-  /* Elevation ---------------------------------------------------------- */
-  --shadow-xs: 0 1px 2px 0 rgb(15 23 42 / 0.04);
-  --shadow-sm: 0 1px 2px 0 rgb(15 23 42 / 0.05), 0 1px 3px 0 rgb(15 23 42 / 0.06);
-  --shadow-md: 0 4px 8px -2px rgb(15 23 42 / 0.08), 0 2px 4px -2px rgb(15 23 42 / 0.06);
-  --shadow-lg: 0 10px 20px -6px rgb(15 23 42 / 0.12), 0 4px 8px -4px rgb(15 23 42 / 0.08);
-  --shadow-xl: 0 20px 32px -12px rgb(15 23 42 / 0.18), 0 8px 16px -8px rgb(15 23 42 / 0.1);
+  /* Elevation — warm-tinted so shadows sit on paper, not cold grey ----- */
+  --shadow-xs: 0 1px 2px 0 rgb(26 34 48 / 0.04);
+  --shadow-sm: 0 1px 2px 0 rgb(26 34 48 / 0.05), 0 2px 4px -1px rgb(26 34 48 / 0.05);
+  --shadow-md: 0 4px 10px -3px rgb(26 34 48 / 0.08), 0 2px 4px -2px rgb(26 34 48 / 0.05);
+  --shadow-lg: 0 12px 24px -8px rgb(26 34 48 / 0.12), 0 4px 8px -4px rgb(26 34 48 / 0.07);
+  --shadow-xl: 0 24px 40px -16px rgb(26 34 48 / 0.18), 0 8px 16px -8px rgb(26 34 48 / 0.08);
+
+  /* Motion -------------------------------------------------------------- */
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --default-transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
 
   /* Brand identity ----------------------------------------------------- */
-  --color-brand: #1e3a8a;
-  --color-brand-deep: #172554;
-  --color-accent: #f59e0b;
+  --color-brand: #1e3a5f;
+  --color-brand-deep: #132840;
+  --color-brand-soft: #eef2f7;
+  --color-brand-line: #c7d3e1;
+  --color-accent: #b07d2b;
+  --color-accent-soft: #f7f0e2;
+  --color-accent-line: #e6d3ae;
 
-  /* Surfaces & lines --------------------------------------------------- */
+  /* Surfaces & lines — warm paper neutrals ------------------------------ */
   --color-surface: #ffffff;
-  --color-surface-muted: #f8fafc;
-  --color-surface-sunken: #f1f5f9;
-  --color-skeleton: #e2e8f0;
-  --color-overlay: rgb(2 6 23 / 0.5);
-  --color-line-soft: #f1f5f9;
-  --color-line: #e2e8f0;
-  --color-line-strong: #cbd5e1;
-  --color-line-stronger: #94a3b8;
+  --color-surface-muted: #f6f4ef;
+  --color-surface-sunken: #edeae3;
+  --color-ai-surface: #fbfaf6;
+  --color-skeleton: #e6e2da;
+  --color-overlay: rgb(19 26 36 / 0.52);
+  --color-line-soft: #f0ede7;
+  --color-line: #e4e0d8;
+  --color-line-strong: #cfc9be;
+  --color-line-stronger: #a8a093;
 
-  /* Text --------------------------------------------------------------- */
-  --color-ink: #0f172a;
-  --color-ink-soft: #1e293b;
-  --color-body: #334155;
-  --color-muted: #475569;
-  --color-faint: #64748b;
-  --color-subtle: #94a3b8;
+  /* Text — warm slate ink ------------------------------------------------ */
+  --color-ink: #1a2230;
+  --color-ink-soft: #263040;
+  --color-body: #394454;
+  --color-muted: #505c6b;
+  --color-faint: #68727f;
+  --color-subtle: #98a0aa;
 
   /* Semantic status — reserved for meaning, never decoration ----------- */
-  --color-success: #059669;
-  --color-success-strong: #047857;
-  --color-success-deep: #065f46;
-  --color-success-ink: #022c22;
-  --color-success-soft: #ecfdf5;
-  --color-success-line: #a7f3d0;
-  --color-success-line-strong: #6ee7b7;
+  --color-success: #0e7a5f;
+  --color-success-strong: #0a634d;
+  --color-success-deep: #084d3c;
+  --color-success-ink: #052e24;
+  --color-success-soft: #edf6f2;
+  --color-success-line: #bfe0d3;
+  --color-success-line-strong: #8fcab5;
 
-  --color-warning: #d97706;
-  --color-warning-strong: #b45309;
-  --color-warning-deep: #92400e;
-  --color-warning-ink: #78350f;
-  --color-warning-soft: #fffbeb;
-  --color-warning-line: #fde68a;
-  --color-warning-line-strong: #fcd34d;
-  --color-warning-fill: #f59e0b;
+  --color-warning: #b7791f;
+  --color-warning-strong: #96621a;
+  --color-warning-deep: #7a4e12;
+  --color-warning-ink: #5c3a0c;
+  --color-warning-soft: #fbf5ea;
+  --color-warning-line: #ebd6ae;
+  --color-warning-line-strong: #ddbb7a;
+  --color-warning-fill: #d9a441;
 
-  --color-danger: #dc2626;
-  --color-danger-strong: #b91c1c;
-  --color-danger-deep: #991b1b;
-  --color-danger-ink: #7f1d1d;
-  --color-danger-soft: #fef2f2;
-  --color-danger-line: #fecaca;
-  --color-danger-line-strong: #fca5a5;
+  --color-danger: #b83a32;
+  --color-danger-strong: #9a2e27;
+  --color-danger-deep: #7f2620;
+  --color-danger-ink: #5e1b17;
+  --color-danger-soft: #fbf1ef;
+  --color-danger-line: #eccfcb;
+  --color-danger-line-strong: #dda8a2;
 }

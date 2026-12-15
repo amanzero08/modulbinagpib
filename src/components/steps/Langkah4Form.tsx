@@ -1,5 +1,6 @@
 import React from 'react';
 import { Loader2, RefreshCw, Sparkles } from 'lucide-react';
+import { PARAMETER_PEMIMPIN } from '../../data/master-data.ts';
 import { MAX_TIK_LENGTH } from '../../lib/form-logic.ts';
 import type { Step4Data, WorkshopForm } from '../../types/form.ts';
 
@@ -11,8 +12,10 @@ interface Langkah4FormProps {
   onChange: (updater: (prev: WorkshopForm) => WorkshopForm) => void;
 }
 
+type TikDimensionKey = 'sikapSpiritual' | 'sikapSosial' | 'pengetahuan' | 'keterampilan';
+
 const TIK_FIELDS: Array<{
-  key: keyof Omit<Step4Data, 'aiGenerated'>;
+  key: TikDimensionKey;
   title: string;
   question: string;
   placeholder: string;
@@ -172,6 +175,38 @@ export const Langkah4Form: React.FC<Langkah4FormProps> = ({
                 placeholder={field.placeholder}
                 className="field leading-relaxed"
               />
+              <div className="flex flex-wrap items-center gap-2 pt-1">
+                <label
+                  htmlFor={`param-${field.key}`}
+                  className="text-xs font-medium text-faint"
+                >
+                  Parameter Pemimpin Perubahan (opsional):
+                </label>
+                <select
+                  id={`param-${field.key}`}
+                  value={form.step4.parameterPerRanah?.[field.key] ?? ''}
+                  onChange={(e) =>
+                    onChange((prev) => ({
+                      ...prev,
+                      step4: {
+                        ...prev.step4,
+                        parameterPerRanah: {
+                          ...(prev.step4.parameterPerRanah ?? {}),
+                          [field.key]: e.target.value,
+                        },
+                      },
+                    }))
+                  }
+                  className="rounded-lg border border-line bg-white px-2.5 py-1 text-xs text-ink focus:border-brand focus:outline-none"
+                >
+                  <option value="">— Pilih Parameter (P1–P7) —</option>
+                  {PARAMETER_PEMIMPIN.map((p) => (
+                    <option key={p.kode} value={p.kode}>
+                      {p.kode} — {p.nama}
+                    </option>
+                  ))}
+                </select>
+              </div>
             </div>
           );
         })}

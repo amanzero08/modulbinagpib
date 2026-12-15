@@ -11,6 +11,11 @@ export interface ProfilPemimpin {
   nama: string;
 }
 
+export interface KompetensiFundamental {
+  id: number;
+  nama: string;
+}
+
 export interface KemampuanUtama {
   id: number;
   profilId: number;
@@ -19,6 +24,7 @@ export interface KemampuanUtama {
 
 export interface KarakterKristus {
   id: number;
+  fundamentalId: number;
   nama: string;
   definisi: string;
 }
@@ -27,6 +33,35 @@ export interface PerilakuKunci {
   id: number;
   profilId: number;
   deskripsi: string;
+}
+
+export interface PerilakuKunciT2 {
+  id: number;
+  karakterId: number;
+  deskripsi: string;
+  potensiIrisan?: string | null;
+  catatan?: string | null;
+}
+
+export interface PerilakuKunciRelasi {
+  pkT1Id: number;
+  pkT2Id: number;
+  tipe: 'L' | 'P';
+}
+
+export interface ParameterPemimpin {
+  id: number;
+  kode: string;
+  nama: string;
+  definisi: string;
+  profilIds: number[];
+}
+
+export interface ParameterPerRanah {
+  sikapSpiritual?: string;
+  sikapSosial?: string;
+  pengetahuan?: string;
+  keterampilan?: string;
 }
 
 export interface AnggotaTim {
@@ -85,6 +120,7 @@ export interface Step4Data {
   pengetahuan: string;
   keterampilan: string;
   aiGenerated: boolean;
+  parameterPerRanah?: ParameterPerRanah;
 }
 
 export interface TimPenulisEntry {
@@ -146,6 +182,8 @@ export interface WorkshopForm {
   // Kelompok F: Identitas Kelompok Tambahan (opsional)
   tanggalPengisian?: string;
   sesiLokakarya?: SesiLokakarya | '';
+  // Parameter Pemimpin Perubahan (opsional, dari Dokumen Manusia-SDI-Keluarga)
+  parameterTerkait?: string[];
   step1: Step1Data;
   step2: Step2Data;
   step3: Step3Data;
@@ -162,8 +200,13 @@ export interface ValidationResult {
 }
 
 export interface MasterDataBundle {
+  version: string;
   profilPemimpin: ProfilPemimpin[];
   kemampuanUtama: KemampuanUtama[];
+  kompetensiFundamental: KompetensiFundamental[];
   karakterKristus: KarakterKristus[];
   perilakuKunci: PerilakuKunci[];
+  perilakuKunciT2: PerilakuKunciT2[];
+  perilakuKunciRelasi: PerilakuKunciRelasi[];
+  parameterPemimpin: ParameterPemimpin[];
 }

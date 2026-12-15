@@ -1,11 +1,70 @@
+import excelMaster from './excel-master.json';
 import type {
   KarakterKristus,
   KemampuanUtama,
+  KompetensiFundamental,
   MasterDataBundle,
+  ParameterPemimpin,
   PerilakuKunci,
+  PerilakuKunciRelasi,
+  PerilakuKunciT2,
   ProfilPemimpin,
   WorkshopForm,
 } from '../types/form.ts';
+
+export const MASTER_DATA_VERSION: string = excelMaster.version;
+
+export const PARAMETER_PEMIMPIN: ParameterPemimpin[] = [
+  {
+    id: 1,
+    kode: 'P1',
+    nama: 'Kepemimpinan Kenotis-Integritas Berbasis Kedaulatan Allah',
+    definisi: 'Model kepemimpinan yang berpusat pada Kristus melalui pengosongan ego (kenosis), penolakan hak istimewa, serta kepemimpinan diri yang transparan dan akuntabel.',
+    profilIds: [1],
+  },
+  {
+    id: 2,
+    kode: 'P2',
+    nama: 'Penatalayanan Kovenantal & Kesejahteraan Etis',
+    definisi: 'Komitmen kovenantal dalam integritas kata dan hati, ruang hangat keluarga, serta tata kelola kolektif-kolegial yang patuh pada Tata Gereja dan adil.',
+    profilIds: [2],
+  },
+  {
+    id: 3,
+    kode: 'P3',
+    nama: 'Kepemimpinan Transformatif, Adaptif & Pembelajar Kontekstual',
+    definisi: 'Kapasitas mengasah nalar, mengelola perubahan, menyambut inovasi dengan optimisme iman, dan mengembangkan pembelajaran kontekstual lintas generasi.',
+    profilIds: [3],
+  },
+  {
+    id: 4,
+    kode: 'P4',
+    nama: 'Orkestrasi Kolaboratif, Inklusif dan Guardian Kemajemukan',
+    definisi: 'Kapasitas kepemimpinan publik untuk meruntuhkan ego sektoral, membangun komunikasi dialogis yang setara, dan merajut kemitraan inklusif.',
+    profilIds: [4],
+  },
+  {
+    id: 5,
+    kode: 'P5',
+    nama: 'Kepemimpinan Tekno-Teologis dan Keadilan Ekologis-Sistemik',
+    definisi: 'Kepemimpinan inkarnasional yang mengintegrasikan IPTEK dan platform digital sebagai instrumen profetis-restoratif untuk merawat Oikos dan keadilan ekologis.',
+    profilIds: [5],
+  },
+  {
+    id: 6,
+    kode: 'P6',
+    nama: 'Kepemimpinan Resilien Berwawasan Warisan Eskatologis',
+    definisi: 'Ketangguhan mental yang digerakkan optimisme iman, berorientasi pada investasi karakter, estafet kepemimpinan lintas generasi, serta ketahanan finansial yang sehat.',
+    profilIds: [6],
+  },
+  {
+    id: 7,
+    kode: 'P7',
+    nama: 'Kepemimpinan Misioner, Ekumenis dan Diakonal-Profetis',
+    definisi: 'Kepemimpinan yang diutus untuk bersaksi (marturia), membangun kerja sama ekumenis dan lintas agama, serta menghidupi diakonia yang memberdayakan dan menyuarakan keadilan secara profetis.',
+    profilIds: [7],
+  },
+];
 
 export const PROFIL_PEMIMPIN: ProfilPemimpin[] = [
   { id: 1, nama: 'Pemimpin yang bergantung pada kedaulatan Allah' },
@@ -34,114 +93,28 @@ export const KEMAMPUAN_UTAMA: KemampuanUtama[] = [
   { id: 14, profilId: 7, nama: 'Menghidupi diakonia yang memberdayakan serta menyuarakan keadilan bagi yang tertindas secara profetis.' },
 ];
 
-export const KARAKTER_KRISTUS: KarakterKristus[] = [
-  { id: 1, nama: 'Spiritualitas', definisi: 'Mengaku imannya kepada Yesus Kristus dan menghidupi persekutuan doa serta Firman sebagai sumber daya utama kepemimpinan.' },
-  { id: 2, nama: 'Kebijaksanaan', definisi: 'Mengenali kehendak Allah dan mengambil keputusan dengan kejernihan nalar, kepekaan nurani, serta pertimbangan menyeluruh.' },
-  { id: 3, nama: 'Kerendahan Hati', definisi: 'Menempatkan diri sebagai hamba Kristus yang mau belajar, mendengarkan, dan tidak mencari kemuliaan diri sendiri.' },
-  { id: 4, nama: 'Integritas', definisi: 'Menunjukkan keselarasan antara iman, perkataan, dan perbuatan secara jujur dan konsisten di ruang pribadi maupun publik.' },
-  { id: 5, nama: 'Kasih', definisi: 'Menerima dan mengupayakan kebaikan sesama secara tulus tanpa membeda-bedakan latar belakang.' },
-  { id: 6, nama: 'Ketekunan', definisi: 'Setia menjalani panggilan pelayanan secara konsisten meskipun menghadapi tantangan, kelelahan, dan perubahan situasi.' },
-  { id: 7, nama: 'Ketaatan', definisi: 'Tunduk kepada kehendak Allah serta menghormati tatanan gerejawi yang dibangun di atas kebenaran Firman.' },
-  { id: 8, nama: 'Keadilan', definisi: 'Berpihak pada kebenaran, kesetaraan hak, dan pemulihan bagi pihak yang lemah atau terpinggirkan.' },
-  { id: 9, nama: 'Pengayoman', definisi: 'Melindungi, mendampingi, dan menciptakan rasa aman bagi warga jemaat dalam pertumbuhan iman dan kehidupan.' },
-  { id: 10, nama: 'Kejujuran', definisi: 'Menyampaikan fakta, pertanggungjawaban, dan sikap batin secara transparan serta dapat dipercaya.' },
-  { id: 11, nama: 'Belas Kasih', definisi: 'Peka merasakan penderitaan sesama dan tergerak mengambil langkah nyata untuk memulihkan dan menolong.' },
-  { id: 12, nama: 'Pengampunan', definisi: 'Melepaskan dendam dan membuka ruang rekonsiliasi demi keutuhan persekutuan tubuh Kristus.' },
-  { id: 13, nama: 'Kesabaran', definisi: 'Mampu menahan diri, menghargai proses pertumbuhan orang lain, dan tetap tenang menghadapi perbedaan.' },
-  { id: 14, nama: 'Keberanian Profetis', definisi: 'Berani menyuarakan kebenaran, keadilan, dan pembaruan secara santun namun tegas di tengah tekanan.' },
-  { id: 15, nama: 'Keterbukaan', definisi: 'Bersedia menerima masukan, kritik yang membangun, serta perspektif baru lintas generasi dan konteks.' },
-  { id: 16, nama: 'Inklusivitas', definisi: 'Menghadirkan ruang partisipasi yang setara bagi perempuan, anak, pemuda, lansia, dan penyandang disabilitas.' },
-  { id: 17, nama: 'Kolaboratif', definisi: 'Membangun kerja sama saling menopang antar-pelayan, kategorial, jemaat, dan mitra masyarakat.' },
-  { id: 18, nama: 'Akuntabilitas', definisi: 'Bertanggung jawab penuh atas mandat pelayanan, sumber daya gereja, dan dampak keputusan secara transparan.' },
-  { id: 19, nama: 'Adaptabilitas', definisi: 'Luwes menyesuaikan metode dan pendekatan pelayanan dengan perubahan zaman tanpa kehilangan esensi Injil.' },
-  { id: 20, nama: 'Kreativitas', definisi: 'Menghadirkan gagasan dan cara pembelajaran baru yang kontekstual, segar, dan memulihkan kehidupan.' },
-  { id: 21, nama: 'Kemandirian', definisi: 'Mampu berdiri teguh dalam tanggung jawab pelayanan serta memberdayakan jemaat agar tidak bergantung pasif.' },
-  { id: 22, nama: 'Resiliensi', definisi: 'Tangguh bangkit dari krisis, kegagalan, atau duka dengan pengharapan yang berakar pada kebangkitan Kristus.' },
-  { id: 23, nama: 'Visioner', definisi: 'Memiliki pandangan jangka panjang yang terarah pada misi Allah dan masa depan generasi gereja.' },
-  { id: 24, nama: 'Kedermawanan', definisi: 'Berbagi waktu, talenta, dan sumber daya dengan sukacita untuk menopang pekerjaan pelayanan dan diakonia.' },
-  { id: 25, nama: 'Kesederhanaan', definisi: 'Hidup secukupnya, tidak berlebihan, dan menjadi teladan penatalayanan yang bertanggung jawab.' },
-  { id: 26, nama: 'Kepedulian Ekologis', definisi: 'Menghormati seluruh ciptaan Allah dan mengambil langkah nyata menjaga kelestarian lingkungan hidup.' },
-  { id: 27, nama: 'Etika Digital', definisi: 'Menggunakan teknologi informasi secara bijak, kritis, santun, dan berorientasi pada pembangunan iman.' },
-  { id: 28, nama: 'Hormat kepada Sesama', definisi: 'Menghargai martabat setiap manusia sebagai gambar Allah dalam tutur kata, sikap, dan keputusan.' },
-  { id: 29, nama: 'Ketenangan Batin', definisi: 'Menjaga damai sejahtera Kristus sehingga mampu memimpin dengan jernih saat menghadapi konflik atau krisis.' },
-  { id: 30, nama: 'Empati', definisi: 'Mendengarkan secara mendalam pengalaman dan pergumulan orang lain sebelum memberi tanggapan atau arahan.' },
-  { id: 31, nama: 'Pelayanan (Diakonia)', definisi: 'Menjadikan kepemimpinan sebagai tindakan melayani yang memberdayakan dan memerdekakan sesama.' },
-  { id: 32, nama: 'Kesaksian (Marturia)', definisi: 'Menghadirkan nilai-nilai Kerajaan Allah secara nyata di keluarga, tempat kerja, dan ruang publik.' },
-  { id: 33, nama: 'Persekutuan (Koinonia)', definisi: 'Merawat persatuan, solidaritas, dan kehangatan relasi di dalam tubuh Kristus yang beragam.' },
-  { id: 34, nama: 'Semangat Ekumenis', definisi: 'Membangun persaudaraan dan kerja sama lintas denominasi gereja serta dialog lintas agama yang damai.' },
-  { id: 35, nama: 'Pengharapan', definisi: 'Menyalakan optimisme iman bahwa Allah berkarya memulihkan gereja, masyarakat, dan keutuhan ciptaan.' },
-];
+export const KOMPETENSI_FUNDAMENTAL: KompetensiFundamental[] =
+  excelMaster.kompetensiFundamental;
 
-export const PERILAKU_KUNCI: PerilakuKunci[] = [
-  // Profil 1 (1-7)
-  { id: 1, profilId: 1, deskripsi: 'Menyediakan waktu secara teratur untuk berdoa, membaca, dan merenungkan Firman Tuhan sebagai fondasi kepemimpinan.' },
-  { id: 2, profilId: 1, deskripsi: 'Mengandalkan kehendak dan kedaulatan Allah dalam mengambil keputusan strategis maupun pastoral.' },
-  { id: 3, profilId: 1, deskripsi: 'Mengakui keterbatasan diri secara rendah hati dan terbuka terhadap koreksi berdasarkan kebenaran Firman.' },
-  { id: 4, profilId: 1, deskripsi: 'Menjadikan teladan Kristus yang melayani sebagai tolok ukur sikap di ruang pribadi, keluarga, dan publik.' },
-  { id: 5, profilId: 1, deskripsi: 'Menolak praktik manipulatif dan menjaga kejujuran etis meskipun menghadapi kepentingan pribadi atau kelompok.' },
-  { id: 6, profilId: 1, deskripsi: 'Memelihara keselarasan antara spiritualitas ibadah dan tindakan nyata dalam tugas sehari-hari.' },
-  { id: 7, profilId: 1, deskripsi: 'Mendorong budaya refleksi teologis sebelum menetapkan arah program pembinaan atau pelayanan.' },
+export const KARAKTER_KRISTUS: KarakterKristus[] = excelMaster.karakterKristus;
 
-  // Profil 2 (8-14)
-  { id: 8, profilId: 2, deskripsi: 'Mendengarkan aspirasi warga jemaat dari berbagai kelompok usia secara adil, santun, dan tanpa diskriminasi.' },
-  { id: 9, profilId: 2, deskripsi: 'Menjalankan penatalayanan keuangan, aset, dan program gereja secara tertib, jujur, dan dapat dipertanggungjawabkan.' },
-  { id: 10, profilId: 2, deskripsi: 'Memberikan pendampingan pastoral yang mengayomi bagi warga jemaat yang mengalami pergumulan atau krisis.' },
-  { id: 11, profilId: 2, deskripsi: 'Menyelesaikan konflik di jemaat melalui pendekatan pemulihan, keadilan, dan kasih yang bermartabat.' },
-  { id: 12, profilId: 2, deskripsi: 'Menegakkan etika pelayanan gerejawi dan mencegah segala bentuk penyalahgunaan wewenang.' },
-  { id: 13, profilId: 2, deskripsi: 'Memastikan distribusi tanggung jawab dan manfaat pelayanan berlangsung adil dan setara.' },
-  { id: 14, profilId: 2, deskripsi: 'Mengevaluasi mutu pelayanan secara berkala demi peningkatan kesejahteraan etis warga jemaat.' },
+export const PERILAKU_KUNCI: PerilakuKunci[] = excelMaster.perilakuKunci;
 
-  // Profil 3 (15-21)
-  { id: 15, profilId: 3, deskripsi: 'Membaca dinamika sosial, budaya, dan kebutuhan aktual warga jemaat sebagai dasar pembaruan pelayanan.' },
-  { id: 16, profilId: 3, deskripsi: 'Merancang metode pembelajaran bina yang interaktif, kontekstual, dan relevan dengan realitas masa kini.' },
-  { id: 17, profilId: 3, deskripsi: 'Menyesuaikan pendekatan pelayanan bagi generasi muda tanpa kehilangan akar teologi GPIB.' },
-  { id: 18, profilId: 3, deskripsi: 'Mendorong uji coba program kreatif yang menghadirkan pemulihan nyata bagi keluarga dan jemaat.' },
-  { id: 19, profilId: 3, deskripsi: 'Bersedia meninggalkan pola kerja yang tidak lagi relevan dan mengadopsi praktik baik yang transformatif.' },
-  { id: 20, profilId: 3, deskripsi: 'Memfasilitasi ruang belajar lintas generasi agar wawasan jemaat terus bertumbuh.' },
-  { id: 21, profilId: 3, deskripsi: 'Mendokumentasikan pembelajaran dari setiap inovasi untuk perbaikan kurikulum bina berkelanjutan.' },
+export const PERILAKU_KUNCI_T2: PerilakuKunciT2[] = excelMaster.perilakuKunciT2;
 
-  // Profil 4 (22-28)
-  { id: 22, profilId: 4, deskripsi: 'Membangun struktur koordinasi dan pembagian peran tim pelayanan secara jelas dan transparan.' },
-  { id: 23, profilId: 4, deskripsi: 'Melibatkan perempuan, anak, pemuda, lansia, dan penyandang disabilitas secara aktif dalam pengambilan keputusan.' },
-  { id: 24, profilId: 4, deskripsi: 'Menciptakan ruang dialog yang aman dan setara sehingga setiap anggota tim berani menyampaikan gagasan.' },
-  { id: 25, profilId: 4, deskripsi: 'Membangun sinergi lintas unit misioner, komisi, dan jemaat dalam pelaksanaan program bersama.' },
-  { id: 26, profilId: 4, deskripsi: 'Menghargai kontribusi setiap pelayan dan merayakan keberhasilan sebagai hasil kerja kolaboratif.' },
-  { id: 27, profilId: 4, deskripsi: 'Menyediakan aksesibilitas sarana dan informasi bagi warga dengan kebutuhan khusus.' },
-  { id: 28, profilId: 4, deskripsi: 'Menyampaikan laporan perkembangan kerja secara terbuka kepada seluruh pemangku kepentingan jemaat.' },
-
-  // Profil 5 (29-35)
-  { id: 29, profilId: 5, deskripsi: 'Memanfaatkan perangkat digital secara bijak untuk memperluas jangkauan pembelajaran dan pelayanan jemaat.' },
-  { id: 30, profilId: 5, deskripsi: 'Mengintegrasikan refleksi teologis dalam menyikapi perkembangan AI, media sosial, dan budaya digital.' },
-  { id: 31, profilId: 5, deskripsi: 'Menghindari serta mengedukasi jemaat melawan hoaks, ujaran kebencian, dan penggunaan teknologi yang destruktif.' },
-  { id: 32, profilId: 5, deskripsi: 'Menerapkan tata kelola kegiatan gereja yang ramah lingkungan, hemat energi, dan minim sampah.' },
-  { id: 33, profilId: 5, deskripsi: 'Menggerakkan program keadilan ekologis bersama jemaat untuk merawat keutuhan ciptaan.' },
-  { id: 34, profilId: 5, deskripsi: 'Mengembangkan literasi digital dan ekologis secara terpadu dalam materi pembinaan warga.' },
-  { id: 35, profilId: 5, deskripsi: 'Memantau dampak sosial dan ekologis dari kebijakan serta sarana teknologi yang digunakan gereja.' },
-
-  // Profil 6 (36-42)
-  { id: 36, profilId: 6, deskripsi: 'Menanamkan nilai kepemimpinan Kristen dan keteladanan iman sejak lingkungan keluarga.' },
-  { id: 37, profilId: 6, deskripsi: 'Merancang program kaderisasi dan pendampingan berkelanjutan bagi calon pemimpin generasi muda.' },
-  { id: 38, profilId: 6, deskripsi: 'Menyusun peta jalan pelayanan jangka menengah dan panjang yang selaras dengan visi PKUPPG III.' },
-  { id: 39, profilId: 6, deskripsi: 'Menunjukkan ketangguhan dan ketenangan dalam memimpin tim melewati situasi krisis atau ketidakpastian.' },
-  { id: 40, profilId: 6, deskripsi: 'Membuka ruang regenerasi kepemimpinan dengan memberi kepercayaan dan pendelegasian nyata kepada kader muda.' },
-  { id: 41, profilId: 6, deskripsi: 'Mengembangkan kapasitas resiliensi warga jemaat agar siap menghadapi tantangan sosial-ekonomi masa depan.' },
-  { id: 42, profilId: 6, deskripsi: 'Menghubungkan visi pelayanan lokal jemaat dengan panggilan misioner dan ekumenis gereja secara luas.' },
-
-  // Profil 7 (43-49)
-  { id: 43, profilId: 7, deskripsi: 'Menghadirkan integritas dan etos kerja Kristen sebagai kesaksian iman di tempat kerja dan ruang publik.' },
-  { id: 44, profilId: 7, deskripsi: 'Membangun kerja sama ekumenis dengan gereja-gereja lain dalam pelayanan kemanusiaan dan kesaksian bersama.' },
-  { id: 45, profilId: 7, deskripsi: 'Menjalin dialog dan kolaborasi damai dengan tokoh serta komunitas lintas agama di masyarakat.' },
-  { id: 46, profilId: 7, deskripsi: 'Menginisiasi program diakonia transformatif yang memberdayakan kemandirian ekonomi dan sosial warga rentan.' },
-  { id: 47, profilId: 7, deskripsi: 'Menyuarakan keadilan secara profetis dan konstruktif bagi kelompok yang tertindas atau terpinggirkan.' },
-  { id: 48, profilId: 7, deskripsi: 'Menggerakkan partisipasi warga jemaat dalam aksi solidaritas kebangsaan dan kemanusiaan.' },
-  { id: 49, profilId: 7, deskripsi: 'Menjadi jembatan rekonsiliasi dan pembawa damai sejahtera di tengah keberagaman masyarakat Indonesia.' },
-];
+export const PERILAKU_KUNCI_RELASI: PerilakuKunciRelasi[] =
+  excelMaster.perilakuKunciRelasi as PerilakuKunciRelasi[];
 
 export const MASTER_DATA: MasterDataBundle = {
+  version: MASTER_DATA_VERSION,
   profilPemimpin: PROFIL_PEMIMPIN,
   kemampuanUtama: KEMAMPUAN_UTAMA,
+  kompetensiFundamental: KOMPETENSI_FUNDAMENTAL,
   karakterKristus: KARAKTER_KRISTUS,
   perilakuKunci: PERILAKU_KUNCI,
+  perilakuKunciT2: PERILAKU_KUNCI_T2,
+  perilakuKunciRelasi: PERILAKU_KUNCI_RELASI,
+  parameterPemimpin: PARAMETER_PEMIMPIN,
 };
 
 export const SEED_FORMS: WorkshopForm[] = [
@@ -188,8 +161,8 @@ export const SEED_FORMS: WorkshopForm[] = [
       karakterId3: 6,
     },
     step3: {
-      pkId1: 2,
-      pkId2: 8,
+      pkId1: 1,
+      pkId2: 41,
       pkId3: 40,
     },
     step4: {
@@ -269,9 +242,9 @@ export const SEED_FORMS: WorkshopForm[] = [
       kuId3: 6,
     },
     step2: {
-      karakterId1: 27,
-      karakterId2: 26,
-      karakterId3: 20,
+      karakterId1: 1,
+      karakterId2: 22,
+      karakterId3: 31,
     },
     step3: {
       pkId1: 30,
@@ -324,7 +297,7 @@ export const SEED_FORMS: WorkshopForm[] = [
         {
           type: 'karakter_ku_alignment',
           status: 'pass',
-          message: 'Karakter Etika Digital, Kepedulian Ekologis, dan Kreativitas sangat sinergis dengan KU terpilih.',
+          message: 'Karakter Spiritualitas, Bertanggung jawab, dan Adaptif sangat sinergis dengan KU terpilih.',
           suggestion: null,
         },
         {

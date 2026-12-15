@@ -234,7 +234,7 @@ export default function App() {
   );
 
   return (
-    <div className="min-h-screen bg-surface-muted text-ink">
+    <div className="min-h-screen text-ink">
       <Header
         activeView={activeForm ? 'form' : 'dashboard'}
         onGoDashboard={() => navigateTo('/', null)}
@@ -272,7 +272,7 @@ export default function App() {
           {toasts.map((toast) => (
             <div
               key={toast.id}
-              className={`flex items-start gap-2.5 rounded-md border px-4 py-3 text-xs font-medium shadow-md ${
+              className={`flex items-start gap-2.5 rounded-xl border px-4 py-3 text-xs font-medium shadow-lg ${
                 toast.variant === 'success'
                   ? 'border-success-line bg-success-soft text-success-ink'
                   : toast.variant === 'error'

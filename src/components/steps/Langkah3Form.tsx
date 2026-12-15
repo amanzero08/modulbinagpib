@@ -4,8 +4,13 @@ import { PERILAKU_KUNCI, PROFIL_PEMIMPIN } from '../../data/master-data.ts';
 import {
   deriveSelectedProfilIds,
   getFilteredPerilakuKunci,
+  getSelectedKarakterIds,
   getSelectedPkIds,
 } from '../../lib/form-logic.ts';
+import {
+  getT2IndicatorsForSelection,
+  rankPkT1ForKarakters,
+} from '../../lib/matrix-scoring.ts';
 import type { AiRecommendationItem, WorkshopForm } from '../../types/form.ts';
 
 interface Langkah3FormProps {
@@ -28,10 +33,15 @@ export const Langkah3Form: React.FC<Langkah3FormProps> = ({
   const [showAllProfils, setShowAllProfils] = useState(false);
 
   const selectedProfilIds = deriveSelectedProfilIds(form.step1);
+  const selectedKarakterIds = getSelectedKarakterIds(form.step2);
   const availablePks = getFilteredPerilakuKunci(form.step1, showAllProfils);
   const selectedPkIds = getSelectedPkIds(form.step3);
   const profilMap = new Map(PROFIL_PEMIMPIN.map((p) => [p.id, p.nama]));
   const recMap = new Map(recommendations.map((r) => [r.id, r]));
+  const matrixScoreMap = new Map(
+    rankPkT1ForKarakters(selectedKarakterIds).map((item) => [item.pkT1Id, item])
+  );
+  const t2Indicators = getT2IndicatorsForSelection(selectedPkIds, selectedKarakterIds);
 
   const visibleProfilGroups = showAllProfils || selectedProfilIds.length === 0
     ? PROFIL_PEMIMPIN
@@ -50,17 +60,17 @@ export const Langkah3Form: React.FC<Langkah3FormProps> = ({
 
   return (
     <div className="space-y-8">
-      <div className="border-b border-line pb-4">
-        <p className="text-xs font-medium text-faint">
+      <div className="space-y-3 border-b border-line pb-5">
+        <p className="eyebrow">
           Langkah 3 dari 5 · {availablePks.length} dari 49 Perilaku Kunci ditampilkan
         </p>
-        <h2 className="mt-1 text-xl tracking-tight font-semibold text-ink">
+        <h2 className="text-2xl font-bold tracking-tight text-ink">
           Perilaku Kunci (PK)
         </h2>
-        <p className="mt-1.5 text-sm text-muted">
+        <div className="prompt-callout">
           Pilih maksimal 3 Perilaku Kunci yang paling nyata dan terukur terlihat setelah peserta
           mengikuti materi bina ini.
-        </p>
+        </div>
       </div>
 
       {/* Contextual Tip Banner */}
@@ -132,9 +142,13 @@ export const Langkah3Form: React.FC<Langkah3FormProps> = ({
                       const usedElsewhere =
                         selectedPkIds.includes(pk.id) && currentValue !== pk.id;
                       const rec = recMap.get(pk.id);
+                      const mScore = selectedKarakterIds.length > 0 ? matrixScoreMap.get(pk.id) : undefined;
+                      const matrixTag = mScore
+                        ? ` [L:${mScore.directCount} P:${mScore.supportCount}]`
+                        : '';
                       return (
                         <option key={pk.id} value={pk.id} disabled={usedElsewhere}>
-                          {`PK #${pk.id}${rec ? ` [Saran AI #${rec.rank} · ${rec.score}%]` : ''} — ${pk.deskripsi}`}
+                          {`PK #${pk.id}${matrixTag}${rec ? ` [Saran AI #${rec.rank} · ${rec.score}%]` : ''} — ${pk.deskripsi}`}
                         </option>
                       );
                     })}
@@ -171,6 +185,63 @@ export const Langkah3Form: React.FC<Langkah3FormProps> = ({
           );
         })}
       </div>
+
+      {/* Indikator Perilaku Teramati (180 PK T2 — Matriks T1<->T2) */}
+      {selectedPkIds.length > 0 && selectedKarakterIds.length > 0 && (
+        <div className="rounded-xl border border-line bg-surface-muted p-4">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line pb-2.5">
+            <div>
+              <h3 className="text-sm font-semibold text-ink">
+                Indikator Perilaku Teramati (180 PK T2 — Matriks T1↔T2)
+              </h3>
+              <p className="text-xs text-muted">
+                Tanda-tanda perilaku terukur yang bertautan Langsung (L) atau Penunjang (P) dengan
+                Karakter Kristus di Langkah 2.
+              </p>
+            </div>
+            <span className="font-mono text-xs text-faint">
+              {t2Indicators.length} indikator terkait
+            </span>
+          </div>
+          {t2Indicators.length === 0 ? (
+            <p className="mt-3 text-xs text-warning-deep">
+              Belum ada tautan L atau P antara PK terpilih dan Karakter Kristus di Langkah 2 (status
+              matriks: T / Tidak Langsung).
+            </p>
+          ) : (
+            <ul className="mt-3 max-h-60 space-y-2 overflow-y-auto pr-1">
+              {t2Indicators.map((item) => (
+                <li
+                  key={`${item.pkT1Id}-${item.t2.id}`}
+                  className="rounded-lg border border-line bg-white p-2.5 text-xs"
+                >
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <span
+                      className={`rounded px-1.5 py-0.5 font-mono text-nano font-bold ${
+                        item.tipe === 'L'
+                          ? 'bg-success-soft text-success-deep'
+                          : 'bg-brand-soft text-brand'
+                      }`}
+                    >
+                      {item.tipe === 'L' ? 'L · Langsung' : 'P · Penunjang'}
+                    </span>
+                    <span className="font-mono text-[11px] text-faint">
+                      PK #{item.pkT1Id} → T2 #{item.t2.id}
+                    </span>
+                    <span className="text-brand font-medium">· {item.karakterNama}</span>
+                  </div>
+                  <p className="mt-1 text-body">{item.t2.deskripsi}</p>
+                  {item.t2.potensiIrisan && (
+                    <p className="mt-0.5 text-[11px] text-faint">
+                      Potensi irisan: {item.t2.potensiIrisan}
+                    </p>
+                  )}
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      )}
     </div>
   );
 };

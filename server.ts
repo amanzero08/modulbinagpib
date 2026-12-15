@@ -148,6 +148,7 @@ const updateFormSchema = createFormSchema.extend({
   limaArea: z.array(z.string().max(50)).optional(),
   tanggalPengisian: z.string().max(30).optional(),
   sesiLokakarya: z.enum(['Hari ke-1', 'Hari ke-2', 'Hari ke-3', '']).optional(),
+  parameterTerkait: z.array(z.string().max(20)).optional(),
   step1: z
     .object({
       kuId1: z.number().int().positive().nullable(),
@@ -182,6 +183,14 @@ const updateFormSchema = createFormSchema.extend({
       pengetahuan: z.string().max(500),
       keterampilan: z.string().max(500),
       aiGenerated: z.boolean(),
+      parameterPerRanah: z
+        .object({
+          sikapSpiritual: z.string().max(20).optional(),
+          sikapSosial: z.string().max(20).optional(),
+          pengetahuan: z.string().max(20).optional(),
+          keterampilan: z.string().max(20).optional(),
+        })
+        .optional(),
     })
     .partial()
     .optional(),
@@ -399,6 +408,8 @@ async function startServer() {
         formId: z.string().optional(),
         namaMateri: z.string().default(''),
         jalur: z.string().default(''),
+        deskripsiSingkat: z.string().max(500).optional(),
+        tujuanUmum: z.string().max(500).optional(),
         kuIds: z.array(z.number()).default([]),
         karakterIds: z.array(z.number()).default([]),
         pkIds: z.array(z.number()).default([]),
@@ -407,6 +418,7 @@ async function startServer() {
           sikapSosial: z.string().default(''),
           pengetahuan: z.string().default(''),
           keterampilan: z.string().default(''),
+          parameterPerRanah: z.record(z.string(), z.string().optional()).optional(),
         }),
       });
       const parsed = schema.safeParse(req.body);
@@ -433,9 +445,13 @@ async function startServer() {
         formId: z.string().optional(),
         namaMateri: z.string().default(''),
         jalur: z.string().default(''),
+        jenjangSasaran: z.array(z.string()).optional(),
+        deskripsiSingkat: z.string().max(500).optional(),
+        tujuanUmum: z.string().max(500).optional(),
         kuIds: z.array(z.number()).min(1, 'Pilih minimal 1 Kemampuan Utama terlebih dahulu.'),
         karakterIds: z.array(z.number()).default([]),
         pkIds: z.array(z.number()).default([]),
+        parameterPerRanah: z.record(z.string(), z.string().optional()).optional(),
       });
       const parsed = schema.safeParse(req.body);
       if (!parsed.success) {
@@ -644,7 +660,7 @@ async function startServer() {
   }
 
   httpServer.listen(PORT, '0.0.0.0', () => {
-    console.log(`Form Modul-Bina GPIB server listening on http://0.0.0.0:${PORT}`);
+    console.log(`Modul Bina GPIB server listening on http://0.0.0.0:${PORT}`);
   });
 }
 

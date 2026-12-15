@@ -146,6 +146,7 @@ function mapSupabaseRowToForm(row: Record<string, any>): WorkshopForm {
       ? String(row.tanggal_pengisian).slice(0, 10)
       : '',
     sesiLokakarya: row.sesi_lokakarya ?? '',
+    parameterTerkait: Array.isArray(row.parameter_terkait) ? row.parameter_terkait : [],
     step1: {
       kuId1: s1?.ku_id_1 ?? null,
       kuId2: s1?.ku_id_2 ?? null,
@@ -170,6 +171,10 @@ function mapSupabaseRowToForm(row: Record<string, any>): WorkshopForm {
       pengetahuan: s4?.pengetahuan ?? '',
       keterampilan: s4?.keterampilan ?? '',
       aiGenerated: Boolean(s4?.ai_generated),
+      parameterPerRanah:
+        s4?.parameter_per_ranah && typeof s4.parameter_per_ranah === 'object'
+          ? s4.parameter_per_ranah
+          : {},
     },
     step5: {
       timPenulis:
@@ -334,6 +339,7 @@ export async function saveForm(
           lima_area: merged.limaArea ?? [],
           tanggal_pengisian: merged.tanggalPengisian || null,
           sesi_lokakarya: merged.sesiLokakarya || null,
+          parameter_terkait: merged.parameterTerkait ?? [],
           updated_at: now,
         })
         .eq('id', id),
@@ -378,6 +384,7 @@ export async function saveForm(
           pengetahuan: merged.step4.pengetahuan,
           keterampilan: merged.step4.keterampilan,
           ai_generated: merged.step4.aiGenerated,
+          parameter_per_ranah: merged.step4.parameterPerRanah ?? {},
           updated_at: now,
         },
         { onConflict: 'form_id' }

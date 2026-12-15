@@ -77,15 +77,15 @@ export const Bagian0AiModal: React.FC<Bagian0AiModalProps> = ({
   };
 
   const tabs: Array<{ id: ModalTab; label: string; ready: boolean; hasError?: boolean }> = [
-    { id: 'B', label: 'Kelompok B', ready: Boolean(data?.kelompokB) },
     {
       id: 'C',
-      label: 'Kelompok C (AI)',
+      label: 'Deskripsi & Tujuan (AI)',
       ready: Boolean(data?.kelompokC),
       hasError: Boolean(data?.kelompokCError),
     },
-    { id: 'D', label: 'Kelompok D', ready: Boolean(data?.kelompokD) },
-    { id: 'E', label: 'Kelompok E', ready: Boolean(data?.kelompokE) },
+    { id: 'B', label: 'Konteks Sasaran', ready: Boolean(data?.kelompokB) },
+    { id: 'D', label: 'Rujukan & Mandat', ready: Boolean(data?.kelompokD) },
+    { id: 'E', label: 'Siklus Bina', ready: Boolean(data?.kelompokE) },
   ];
 
   return (
@@ -215,7 +215,7 @@ export const Bagian0AiModal: React.FC<Bagian0AiModalProps> = ({
                           className="inline-flex items-center gap-1.5 rounded-md bg-brand px-3.5 py-1.5 text-xs font-medium text-white hover:bg-brand-deep"
                         >
                           <Check className="h-3.5 w-3.5" aria-hidden="true" />
-                          {appliedTabs.B ? 'Diterapkan ke Kelompok B' : 'Terapkan Kelompok B'}
+                          {appliedTabs.B ? 'Diterapkan ke Konteks Sasaran' : 'Terapkan Konteks Sasaran'}
                         </button>
                       </div>
                     </>
@@ -285,7 +285,7 @@ export const Bagian0AiModal: React.FC<Bagian0AiModalProps> = ({
                           className="inline-flex items-center gap-1.5 rounded-md bg-brand px-3.5 py-1.5 text-xs font-medium text-white hover:bg-brand-deep"
                         >
                           <Check className="h-3.5 w-3.5" aria-hidden="true" />
-                          {appliedTabs.C ? 'Diterapkan ke Kelompok C' : 'Terapkan Kelompok C'}
+                          {appliedTabs.C ? 'Diterapkan ke Deskripsi & Tujuan' : 'Terapkan Deskripsi & Tujuan'}
                         </button>
                       </div>
                     </>
@@ -320,7 +320,7 @@ export const Bagian0AiModal: React.FC<Bagian0AiModalProps> = ({
                           className="inline-flex items-center gap-1.5 rounded-md bg-brand px-3.5 py-1.5 text-xs font-medium text-white hover:bg-brand-deep"
                         >
                           <Check className="h-3.5 w-3.5" aria-hidden="true" />
-                          {appliedTabs.D ? 'Diterapkan ke Kelompok D' : 'Terapkan Kelompok D'}
+                          {appliedTabs.D ? 'Diterapkan ke Rujukan & Mandat' : 'Terapkan Rujukan & Mandat'}
                         </button>
                       </div>
                     </>
@@ -361,7 +361,7 @@ export const Bagian0AiModal: React.FC<Bagian0AiModalProps> = ({
                           className="inline-flex items-center gap-1.5 rounded-md bg-brand px-3.5 py-1.5 text-xs font-medium text-white hover:bg-brand-deep"
                         >
                           <Check className="h-3.5 w-3.5" aria-hidden="true" />
-                          {appliedTabs.E ? 'Diterapkan ke Kelompok E' : 'Terapkan Kelompok E'}
+                          {appliedTabs.E ? 'Diterapkan ke Siklus Bina' : 'Terapkan Siklus Bina'}
                         </button>
                       </div>
                     </>

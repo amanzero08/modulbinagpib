@@ -13,6 +13,7 @@ import {
   getSelectedPkIds,
   runStructuralCrosscheck,
 } from './form-logic.ts';
+import { getT2IndicatorsForSelection } from './matrix-scoring.ts';
 import type { WorkshopForm } from '../types/form.ts';
 import { RGB } from '../design/tokens.ts';
 
@@ -107,7 +108,7 @@ export function downloadFormPdf(form: WorkshopForm): void {
     'Identitas Modul',
     `Kode Modul: ${form.kode || '-'}   |   Jalur: ${form.jalur}   |   Status Materi: ${form.status}   |   Status Form: ${
       form.step5.status === 'submitted' ? 'Submitted' : 'Draft'
-    }`
+    }${form.tanggalPengisian ? `   |   Tanggal Pengisian: ${form.tanggalPengisian}` : ''}`
   );
   addWrapped('Nama Materi', form.namaMateri || '-');
   if (form.status === 'Dihapus') {
@@ -124,32 +125,14 @@ export function downloadFormPdf(form: WorkshopForm): void {
     PERTANYAAN_POKOK_BY_JALUR[form.jalur] || '-'
   );
 
-  // Kelompok B: Konteks Sasaran
-  const hasKelompokB =
-    (form.jenjangSasaran?.length ?? 0) > 0 ||
-    Boolean(form.profilPeserta?.trim()) ||
-    typeof form.estimasiPeserta === 'number';
-  if (hasKelompokB) {
-    addSectionTitle('BAGIAN 0 · KELOMPOK B — KONTEKS SASARAN');
-    if ((form.jenjangSasaran?.length ?? 0) > 0) {
-      addWrapped('Jenjang Sasaran', form.jenjangSasaran!.join(', '));
-    }
-    if (form.profilPeserta?.trim()) {
-      addWrapped('Profil Peserta', form.profilPeserta.trim());
-    }
-    if (typeof form.estimasiPeserta === 'number') {
-      addWrapped('Estimasi Peserta per Sesi', `${form.estimasiPeserta} orang`);
-    }
-  }
-
-  // Kelompok C: Deskripsi & Tujuan
-  const hasKelompokC =
+  // Deskripsi & Tujuan Materi
+  const hasDeskripsiTujuan =
     Boolean(form.deskripsiSingkat?.trim()) ||
     Boolean(form.tujuanUmum?.trim()) ||
     Boolean(form.konteksKebutuhan?.trim()) ||
     Boolean(form.hasilDiharapkan?.trim());
-  if (hasKelompokC) {
-    addSectionTitle('BAGIAN 0 · KELOMPOK C — DESKRIPSI & TUJUAN');
+  if (hasDeskripsiTujuan) {
+    addSectionTitle('BAGIAN 0 · DESKRIPSI & TUJUAN MATERI');
     if (form.deskripsiSingkat?.trim()) {
       addWrapped('Deskripsi Singkat', form.deskripsiSingkat.trim());
     }
@@ -164,15 +147,33 @@ export function downloadFormPdf(form: WorkshopForm): void {
     }
   }
 
-  // Kelompok D: Rujukan & Mandat
-  const hasKelompokD =
+  // Konteks Sasaran
+  const hasKonteksSasaran =
+    (form.jenjangSasaran?.length ?? 0) > 0 ||
+    Boolean(form.profilPeserta?.trim()) ||
+    typeof form.estimasiPeserta === 'number';
+  if (hasKonteksSasaran) {
+    addSectionTitle('BAGIAN 0 · KONTEKS SASARAN');
+    if ((form.jenjangSasaran?.length ?? 0) > 0) {
+      addWrapped('Jenjang Sasaran', form.jenjangSasaran!.join(', '));
+    }
+    if (form.profilPeserta?.trim()) {
+      addWrapped('Profil Peserta', form.profilPeserta.trim());
+    }
+    if (typeof form.estimasiPeserta === 'number') {
+      addWrapped('Estimasi Peserta per Sesi', `${form.estimasiPeserta} orang`);
+    }
+  }
+
+  // Rujukan & Mandat
+  const hasRujukanMandat =
     (form.sumberRujukan?.length ?? 0) > 0 ||
     Boolean(form.kodeKatalog2021?.trim()) ||
     Boolean(form.mandat?.trim()) ||
     Boolean(form.gelombang) ||
     Boolean(form.outputGelombang);
-  if (hasKelompokD) {
-    addSectionTitle('BAGIAN 0 · KELOMPOK D — RUJUKAN & MANDAT');
+  if (hasRujukanMandat) {
+    addSectionTitle('BAGIAN 0 · RUJUKAN & MANDAT');
     if ((form.sumberRujukan?.length ?? 0) > 0) {
       addWrapped('Sumber Rujukan', form.sumberRujukan!.join(', '));
     }
@@ -190,14 +191,14 @@ export function downloadFormPdf(form: WorkshopForm): void {
     }
   }
 
-  // Kelompok E: Siklus Bina: Empat Rumah
-  const hasKelompokE =
+  // Siklus Bina: Empat Rumah & Lima Area
+  const hasSiklusBina =
     (form.rumahTerlibat?.length ?? 0) > 0 ||
     (form.bentukKegiatan?.length ?? 0) > 0 ||
     Boolean(form.durasi?.trim()) ||
     (form.limaArea?.length ?? 0) > 0;
-  if (hasKelompokE) {
-    addSectionTitle('BAGIAN 0 · KELOMPOK E — SIKLUS BINA: EMPAT RUMAH');
+  if (hasSiklusBina) {
+    addSectionTitle('BAGIAN 0 · SIKLUS BINA: EMPAT RUMAH & LIMA AREA');
     if ((form.rumahTerlibat?.length ?? 0) > 0) {
       addWrapped('Rumah Terlibat', form.rumahTerlibat!.join(', '));
     }
@@ -210,17 +211,6 @@ export function downloadFormPdf(form: WorkshopForm): void {
     if ((form.limaArea?.length ?? 0) > 0) {
       addWrapped('Lima Area Pelayanan', form.limaArea!.join(', '));
     }
-  }
-
-  // Kelompok F: Identitas Kelompok Tambahan
-  if (form.tanggalPengisian || form.sesiLokakarya) {
-    addSectionTitle('BAGIAN 0 · KELOMPOK F — IDENTITAS LOKAKARYA');
-    addWrapped(
-      'Waktu & Sesi',
-      `Tanggal Pengisian: ${form.tanggalPengisian || '-'}   |   Sesi Lokakarya: ${
-        form.sesiLokakarya || '-'
-      }`
-    );
   }
 
   if (form.status !== 'Dihapus') {
@@ -272,16 +262,38 @@ export function downloadFormPdf(form: WorkshopForm): void {
           );
         }
       });
+      const t2List = getT2IndicatorsForSelection(pkIds, karIds).slice(0, 12);
+      if (t2List.length > 0) {
+        addWrapped(
+          'Indikator Teramati (PK T2 — Matriks L/P)',
+          t2List
+            .map((t) => `[${t.tipe}] T2 #${t.t2.id} (${t.karakterNama}): ${t.t2.deskripsi}`)
+            .join('\n')
+        );
+      }
     }
 
     // Langkah 4
+    const ppr = form.step4.parameterPerRanah ?? {};
     addSectionTitle(
       `LANGKAH 4 · DIMENSI KOMPETENSI (TIK) ${form.step4.aiGenerated ? '· Draf AI' : '· Manual'}`
     );
-    addWrapped('1. Sikap Spiritual', form.step4.sikapSpiritual || '-');
-    addWrapped('2. Sikap Sosial', form.step4.sikapSosial || '-');
-    addWrapped('3. Pengetahuan', form.step4.pengetahuan || '-');
-    addWrapped('4. Keterampilan', form.step4.keterampilan || '-');
+    addWrapped(
+      `1. Sikap Spiritual${ppr.sikapSpiritual ? ` (${ppr.sikapSpiritual})` : ''}`,
+      form.step4.sikapSpiritual || '-'
+    );
+    addWrapped(
+      `2. Sikap Sosial${ppr.sikapSosial ? ` (${ppr.sikapSosial})` : ''}`,
+      form.step4.sikapSosial || '-'
+    );
+    addWrapped(
+      `3. Pengetahuan${ppr.pengetahuan ? ` (${ppr.pengetahuan})` : ''}`,
+      form.step4.pengetahuan || '-'
+    );
+    addWrapped(
+      `4. Keterampilan${ppr.keterampilan ? ` (${ppr.keterampilan})` : ''}`,
+      form.step4.keterampilan || '-'
+    );
 
     // Langkah 5
     addSectionTitle('LANGKAH 5 · USULAN TIM PENULIS & CHECKLIST');

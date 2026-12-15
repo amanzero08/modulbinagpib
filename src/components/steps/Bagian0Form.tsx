@@ -16,11 +16,9 @@ import {
   OUTPUT_GELOMBANG_OPTIONS,
   PERTANYAAN_POKOK_BY_JALUR,
   RUMAH_TERLIBAT_OPTIONS,
-  SESI_LOKAKARYA_OPTIONS,
   SUMBER_RUJUKAN_OPTIONS,
 } from '../../data/master-data.ts';
 import {
-  clearCachedSuggestion,
   getCachedSuggestion,
   setCachedSuggestion,
 } from '../../lib/ai-cache.ts';
@@ -28,7 +26,7 @@ import { MAX_ANGGOTA_TIM } from '../../lib/form-logic.ts';
 import { findModul } from '../../lib/modul-lookup.ts';
 import type { JalurMateri, StatusMateri, WorkshopForm } from '../../types/form.ts';
 import { AiSuggestionCard, type SuggestionFieldEntry } from '../AiSuggestionCard.tsx';
-import { Bagian0AiModal, type Bagian0SuggestResponse } from '../Bagian0AiModal.tsx';
+import type { Bagian0SuggestResponse } from '../Bagian0AiModal.tsx';
 
 interface Bagian0FormProps {
   form: WorkshopForm;
@@ -67,10 +65,6 @@ export const Bagian0Form: React.FC<Bagian0FormProps> = ({
     (form.jenjangSasaran?.length ?? 0) > 0,
     Boolean(form.profilPeserta?.trim()),
     typeof form.estimasiPeserta === 'number' && form.estimasiPeserta > 0,
-    Boolean(form.deskripsiSingkat?.trim()),
-    Boolean(form.tujuanUmum?.trim()),
-    Boolean(form.konteksKebutuhan?.trim()),
-    Boolean(form.hasilDiharapkan?.trim()),
     (form.sumberRujukan?.length ?? 0) > 0,
     Boolean(form.kodeKatalog2021?.trim()),
     Boolean(form.mandat?.trim()),
@@ -80,18 +74,11 @@ export const Bagian0Form: React.FC<Bagian0FormProps> = ({
     (form.bentukKegiatan?.length ?? 0) > 0,
     Boolean(form.durasi?.trim()),
     (form.limaArea?.length ?? 0) > 0,
-    Boolean(form.tanggalPengisian),
-    Boolean(form.sesiLokakarya),
   ].filter(Boolean).length;
 
   const jenjangOptions = JENJANG_SASARAN_BY_JALUR[form.jalur] ?? [];
   const pertanyaanPokok = PERTANYAAN_POKOK_BY_JALUR[form.jalur];
   const hasNamaMateri = form.namaMateri.trim().length > 0;
-
-  const [modalOpen, setModalOpen] = useState(false);
-  const [modalLoading, setModalLoading] = useState(false);
-  const [modalData, setModalData] = useState<Bagian0SuggestResponse | null>(null);
-  const [modalCachedHit, setModalCachedHit] = useState(false);
 
   const [previewB, setPreviewB] = useState<SuggestionFieldEntry[] | null>(null);
   const [previewBError, setPreviewBError] = useState<string | null>(null);
@@ -103,15 +90,15 @@ export const Bagian0Form: React.FC<Bagian0FormProps> = ({
   const [previewE, setPreviewE] = useState<SuggestionFieldEntry[] | null>(null);
   const [previewEError, setPreviewEError] = useState<string | null>(null);
 
-  const fetchSuggestBagian0 = async (mode: 'all' | 'C', bypassCache = false) => {
+  const fetchSuggestKelompokC = async (bypassCache = false) => {
     if (!bypassCache) {
       const cached = getCachedSuggestion<Bagian0SuggestResponse>(
         form.kode,
         form.namaMateri,
         form.jalur
       );
-      if (cached && !cached.partialSuccess) {
-        return { payload: cached, fromCache: true };
+      if (cached?.kelompokC) {
+        return cached;
       }
     }
 
@@ -125,72 +112,19 @@ export const Bagian0Form: React.FC<Bagian0FormProps> = ({
         jalur: form.jalur,
         status: form.status,
         jenjangSasaran: form.jenjangSasaran,
-        mode,
+        mode: 'C',
         bypassCache,
       }),
     });
     const json = await res.json();
     if (!res.ok || !json.success) {
-      throw new Error(json?.error?.message || 'Gagal mengambil saran Bagian 0.');
+      throw new Error(json?.error?.message || 'Gagal mengambil saran AI.');
     }
     const payload = json.data as Bagian0SuggestResponse;
-    if (mode === 'all' && !payload.partialSuccess) {
+    if (payload.kelompokC) {
       setCachedSuggestion(form.kode, form.namaMateri, form.jalur, payload);
     }
-    return { payload, fromCache: false };
-  };
-
-  const handleOpenMasterAi = async (bypassCache = false) => {
-    if (!hasNamaMateri) return;
-    setModalOpen(true);
-    setModalLoading(true);
-    if (bypassCache) {
-      clearCachedSuggestion(form.kode, form.namaMateri, form.jalur);
-    }
-    try {
-      const { payload, fromCache } = await fetchSuggestBagian0('all', bypassCache);
-      setModalData(payload);
-      setModalCachedHit(fromCache);
-    } catch (err) {
-      const modulRef = findModul(form.kode, form.namaMateri);
-      setModalData({
-        modulMatched: modulRef ? { kode: modulRef.kode, namaModul: modulRef.namaModul } : null,
-        kelompokB: modulRef
-          ? {
-              jenjangSasaran: modulRef.jenjangSasaran,
-              profilPeserta: null,
-              estimasiPeserta: null,
-              sumber: 'lookup',
-            }
-          : null,
-        kelompokC: null,
-        kelompokCError:
-          err instanceof Error ? err.message : 'AI sedang sibuk (503). Silakan coba lagi.',
-        kelompokD: modulRef
-          ? {
-              sumberRujukan: modulRef.sumberRujukan,
-              mandat: modulRef.mandat,
-              gelombang: modulRef.gelombang,
-              outputGelombang: modulRef.outputGelombang,
-              kodeKatalog2021: null,
-              sumber: 'lookup',
-            }
-          : null,
-        kelompokE: modulRef
-          ? {
-              rumahTerlibat: modulRef.rumahUtama,
-              bentukKegiatan: modulRef.bentukKegiatan,
-              limaArea: modulRef.limaArea,
-              durasi: `${Math.max(1, Math.ceil(modulRef.materiContoh.length / 4))} sesi @ 90 menit`,
-              sumber: 'lookup',
-            }
-          : null,
-        partialSuccess: true,
-      });
-      setModalCachedHit(false);
-    } finally {
-      setModalLoading(false);
-    }
+    return payload;
   };
 
   const handleSuggestLookupGroup = (group: 'B' | 'D' | 'E') => {
@@ -246,7 +180,7 @@ export const Bagian0Form: React.FC<Bagian0FormProps> = ({
     setLoadingC(true);
     setErrorC(null);
     try {
-      const { payload } = await fetchSuggestBagian0('C', bypassCache);
+      const payload = await fetchSuggestKelompokC(bypassCache);
       if (payload.kelompokC) {
         setPreviewC([
           {
@@ -278,45 +212,6 @@ export const Bagian0Form: React.FC<Bagian0FormProps> = ({
     }
   };
 
-  const applyModalGroup = (group: 'B' | 'C' | 'D' | 'E', sourceData?: Bagian0SuggestResponse | null) => {
-    const src = sourceData ?? modalData;
-    if (!src) return;
-    onChange((prev) => {
-      if (group === 'B' && src.kelompokB) {
-        const allowed = JENJANG_SASARAN_BY_JALUR[prev.jalur] ?? [];
-        const matched = src.kelompokB.jenjangSasaran.filter((j) => allowed.includes(j));
-        return { ...prev, jenjangSasaran: matched.length > 0 ? matched : src.kelompokB.jenjangSasaran };
-      }
-      if (group === 'C' && src.kelompokC) {
-        return {
-          ...prev,
-          deskripsiSingkat: src.kelompokC.deskripsiSingkat,
-          tujuanUmum: src.kelompokC.tujuanUmum,
-          konteksKebutuhan: src.kelompokC.konteksKebutuhan,
-          hasilDiharapkan: src.kelompokC.hasilDiharapkan,
-        };
-      }
-      if (group === 'D' && src.kelompokD) {
-        return {
-          ...prev,
-          sumberRujukan: src.kelompokD.sumberRujukan,
-          mandat: src.kelompokD.mandat,
-          gelombang: src.kelompokD.gelombang,
-          outputGelombang: src.kelompokD.outputGelombang,
-        };
-      }
-      if (group === 'E' && src.kelompokE) {
-        return {
-          ...prev,
-          rumahTerlibat: src.kelompokE.rumahTerlibat,
-          bentukKegiatan: src.kelompokE.bentukKegiatan,
-          limaArea: src.kelompokE.limaArea,
-          durasi: src.kelompokE.durasi,
-        };
-      }
-      return prev;
-    });
-  };
   const handleMemberChange = (idx: number, key: 'nama' | 'jemaat', value: string) => {
     onChange((prev) => {
       const next = [...prev.anggotaTim];
@@ -343,35 +238,23 @@ export const Bagian0Form: React.FC<Bagian0FormProps> = ({
 
   return (
     <div className="space-y-8">
-      <div className="flex flex-wrap items-start justify-between gap-3 border-b border-line pb-4">
-        <div>
-          <p className="text-xs font-medium text-faint">Bagian 0 dari 5</p>
-          <h2 className="mt-1 text-xl tracking-tight font-semibold text-ink">
-            Identitas Kelompok & Data Materi
-          </h2>
-          <p className="mt-1.5 text-sm text-muted">
-            Isi daftar anggota tim kerja lokakarya dan informasi dasar materi bina sebelum menyusun
-            kompetensi.
-          </p>
-        </div>
-
-        <button
-          type="button"
-          disabled={!hasNamaMateri}
-          title={!hasNamaMateri ? 'Isi Nama Materi dulu di bawah' : 'Isi Kelompok B–E dengan AI & Lookup'}
-          onClick={() => void handleOpenMasterAi(false)}
-          className="btn-secondary px-3.5 py-2 text-xs font-semibold"
-        >
-          <Sparkles className="h-3.5 w-3.5 text-subtle" aria-hidden="true" />
-          Isi Semua dengan AI
-        </button>
+      <div className="space-y-2 border-b border-line pb-5">
+        <p className="eyebrow">Bagian 0 dari 5</p>
+        <h2 className="text-2xl font-bold tracking-tight text-ink">
+          Identitas Kelompok & Data Materi
+        </h2>
+        <p className="text-sm text-muted">
+          Isi daftar anggota tim kerja lokakarya dan informasi dasar materi bina sebelum menyusun
+          kompetensi.
+        </p>
       </div>
 
       {/* Anggota Tim Kerja */}
       <section aria-labelledby="anggota-tim-heading" className="space-y-4">
         <div className="flex items-baseline justify-between gap-4">
           <div>
-            <h3 id="anggota-tim-heading" className="text-base font-semibold text-ink">
+            <h3 id="anggota-tim-heading" className="flex items-center gap-2 text-base font-semibold text-ink">
+              <span className="section-num">01</span>
               Anggota Tim Kerja
             </h3>
             <p className="text-xs text-faint">
@@ -454,7 +337,8 @@ export const Bagian0Form: React.FC<Bagian0FormProps> = ({
 
       {/* Data Materi */}
       <section aria-labelledby="data-materi-heading" className="space-y-6">
-        <h3 id="data-materi-heading" className="text-base font-semibold text-ink">
+        <h3 id="data-materi-heading" className="flex items-center gap-2 text-base font-semibold text-ink">
+          <span className="section-num">02</span>
           Data Modul & Materi Bina
         </h3>
 
@@ -639,9 +523,176 @@ export const Bagian0Form: React.FC<Bagian0FormProps> = ({
             )}
           </div>
         )}
+
+        {/* Tanggal Pengisian + Deskripsi & Tujuan Materi (langsung tampil, opsional) */}
+        <div className="grid grid-cols-1 gap-4 border-t border-line pt-4 sm:grid-cols-12 sm:items-end">
+          <div className="sm:col-span-4">
+            <label htmlFor="tanggal-pengisian" className="block text-xs font-medium text-body">
+              Tanggal Pengisian <span className="font-normal text-subtle">· opsional</span>
+            </label>
+            <input
+              id="tanggal-pengisian"
+              type="date"
+              value={form.tanggalPengisian ?? ''}
+              onChange={(e) =>
+                onChange((prev) => ({ ...prev, tanggalPengisian: e.target.value }))
+              }
+              className="field mt-1"
+            />
+          </div>
+          <p className="text-xs text-faint sm:col-span-8">
+            Tanggal penyusunan atau pembaruan draft materi ini.
+          </p>
+        </div>
+
+        {form.status !== 'Dihapus' && (
+          <div className="space-y-4 border-t border-line pt-5">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <div className="flex items-center gap-2">
+                  <h4 className="flex items-center gap-2 text-sm font-semibold text-ink">
+                    <span className="section-num">03</span>
+                    Deskripsi & Tujuan Materi
+                  </h4>
+                  <span className="rounded-full bg-surface-sunken px-2 py-0.5 text-micro font-medium text-faint">
+                    opsional · memperkaya saran AI
+                  </span>
+                </div>
+                <p className="mt-0.5 text-xs text-faint">
+                  Mengisi deskripsi dan tujuan membantu AI memberi rekomendasi lebih presisi pada
+                  Langkah 1–3.
+                </p>
+              </div>
+              <button
+                type="button"
+                disabled={!hasNamaMateri || loadingC}
+                title={
+                  !hasNamaMateri
+                    ? 'Isi Nama Materi dulu di atas'
+                    : 'Generate 4 rumusan Deskripsi & Tujuan dengan Gemini AI'
+                }
+                onClick={() => void handleSuggestKelompokC(false)}
+                className="inline-flex items-center gap-1.5 rounded-md border border-line-strong bg-surface px-3 py-1.5 text-xs font-medium text-body transition-colors hover:border-brand hover:text-brand disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                <Sparkles className="h-3.5 w-3.5 text-warning" aria-hidden="true" />
+                ✨ Saran AI
+              </button>
+            </div>
+
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div>
+                <label htmlFor="deskripsi-singkat" className="block text-xs font-medium text-body">
+                  Deskripsi Singkat <span className="font-normal text-subtle">· opsional</span>
+                </label>
+                <textarea
+                  id="deskripsi-singkat"
+                  rows={3}
+                  maxLength={500}
+                  value={form.deskripsiSingkat ?? ''}
+                  onChange={(e) =>
+                    onChange((prev) => ({ ...prev, deskripsiSingkat: e.target.value }))
+                  }
+                  placeholder="Apa isi materi ini? 2-3 kalimat."
+                  className="field mt-1"
+                />
+                <p className="mt-1 text-xs text-faint">
+                  Ikhtisar materi; memperkaya rekomendasi AI. (maks. 500 karakter)
+                </p>
+              </div>
+
+              <div>
+                <label htmlFor="tujuan-umum" className="block text-xs font-medium text-body">
+                  Tujuan Umum <span className="font-normal text-subtle">· opsional</span>
+                </label>
+                <textarea
+                  id="tujuan-umum"
+                  rows={3}
+                  maxLength={500}
+                  value={form.tujuanUmum ?? ''}
+                  onChange={(e) =>
+                    onChange((prev) => ({ ...prev, tujuanUmum: e.target.value }))
+                  }
+                  placeholder="Apa yang ingin dicapai peserta setelah mengikuti materi ini?"
+                  className="field mt-1"
+                />
+                <p className="mt-1 text-xs text-faint">
+                  Arah capaian utama pembinaan; memperkaya rekomendasi AI. (maks. 500 karakter)
+                </p>
+              </div>
+
+              <div>
+                <label htmlFor="konteks-kebutuhan" className="block text-xs font-medium text-body">
+                  Konteks Kebutuhan <span className="font-normal text-subtle">· opsional</span>
+                </label>
+                <textarea
+                  id="konteks-kebutuhan"
+                  rows={2}
+                  maxLength={500}
+                  value={form.konteksKebutuhan ?? ''}
+                  onChange={(e) =>
+                    onChange((prev) => ({ ...prev, konteksKebutuhan: e.target.value }))
+                  }
+                  placeholder="Mengapa materi ini diperlukan sekarang? (opsional)"
+                  className="field mt-1"
+                />
+                <p className="mt-1 text-xs text-faint">Latar belakang urgensi materi saat ini.</p>
+              </div>
+
+              <div>
+                <label htmlFor="hasil-diharapkan" className="block text-xs font-medium text-body">
+                  Hasil Diharapkan <span className="font-normal text-subtle">· opsional</span>
+                </label>
+                <textarea
+                  id="hasil-diharapkan"
+                  rows={2}
+                  maxLength={500}
+                  value={form.hasilDiharapkan ?? ''}
+                  onChange={(e) =>
+                    onChange((prev) => ({ ...prev, hasilDiharapkan: e.target.value }))
+                  }
+                  placeholder="Perubahan nyata apa yang diharapkan pada peserta? (opsional)"
+                  className="field mt-1"
+                />
+                <p className="mt-1 text-xs text-faint">Dampak konkret pasca-pembinaan.</p>
+              </div>
+            </div>
+
+            {(loadingC || previewC || errorC) && (
+              <AiSuggestionCard
+                title="Saran AI untuk Deskripsi & Tujuan"
+                sourceLabel="Gemini AI"
+                fields={previewC ?? []}
+                loading={loadingC}
+                error={errorC}
+                onRetry={() => void handleSuggestKelompokC(true)}
+                onApplyField={(key, value) => {
+                  if (typeof value !== 'string') return;
+                  onChange((prev) => ({ ...prev, [key]: value }));
+                }}
+                onApplyAll={() => {
+                  if (!previewC) return;
+                  onChange((prev) => {
+                    const next = { ...prev };
+                    for (const item of previewC) {
+                      if (typeof item.value === 'string') {
+                        (next as Record<string, unknown>)[item.key] = item.value;
+                      }
+                    }
+                    return next;
+                  });
+                  setPreviewC(null);
+                }}
+                onDismiss={() => {
+                  setPreviewC(null);
+                  setErrorC(null);
+                }}
+              />
+            )}
+          </div>
+        )}
       </section>
 
-      {/* Kelompok B–F: Konteks Materi Tambahan (Opsional, Default Collapsed) */}
+      {/* Konteks Materi Tambahan (Opsional, Default Collapsed) */}
       <section aria-labelledby="konteks-opsional-heading" className="border-t border-line pt-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
@@ -654,13 +705,13 @@ export const Bagian0Form: React.FC<Bagian0FormProps> = ({
               </span>
             </div>
             <p className="mt-0.5 text-xs text-faint">
-              Kelompok B–F tidak wajib diisi dan tidak menghalangi langkah selanjutnya.
+              Bagian ini tidak wajib diisi dan tidak menghalangi langkah selanjutnya.
             </p>
           </div>
 
           <div className="flex items-center gap-2.5">
             <span className="font-mono text-xs text-faint tabular-nums">
-              {filledOptionalCount}/18 field opsional terisi
+              {filledOptionalCount}/12 field tambahan terisi
             </span>
             <button
               type="button"
@@ -688,7 +739,7 @@ export const Bagian0Form: React.FC<Bagian0FormProps> = ({
             {/* Kelompok B - Konteks Sasaran */}
             <details open className="group rounded-lg border border-line bg-surface-muted/40 p-4">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-2 text-sm font-semibold text-ink">
-                <span>Kelompok B · Konteks Sasaran</span>
+                <span>1. Konteks Sasaran</span>
                 <div className="flex items-center gap-2">
                   <button
                     type="button"
@@ -821,143 +872,10 @@ export const Bagian0Form: React.FC<Bagian0FormProps> = ({
               </div>
             </details>
 
-            {/* Kelompok C - Deskripsi & Tujuan */}
-            <details open={loadingC || Boolean(previewC) || Boolean(errorC)} className="group rounded-lg border border-line bg-surface-muted/40 p-4">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-2 text-sm font-semibold text-ink">
-                <span>Kelompok C · Deskripsi & Tujuan</span>
-                <div className="flex items-center gap-2">
-                  <button
-                    type="button"
-                    disabled={!hasNamaMateri || loadingC}
-                    title={!hasNamaMateri ? 'Isi Nama Materi dulu di atas' : 'Generate 4 field Kelompok C dengan Gemini AI'}
-                    onClick={(e) => {
-                      e.preventDefault();
-                      e.stopPropagation();
-                      void handleSuggestKelompokC(false);
-                    }}
-                    className="inline-flex items-center gap-1 rounded-md border border-line-strong bg-surface px-2 py-0.5 text-micro font-medium text-body transition-colors hover:border-brand hover:text-brand disabled:cursor-not-allowed disabled:opacity-50"
-                  >
-                    Saran AI
-                  </button>
-                  <span className="rounded-full bg-surface px-2 py-0.5 text-micro font-medium text-faint border border-line">
-                    opsional
-                  </span>
-                </div>
-              </summary>
-              <div className="mt-4 grid grid-cols-1 gap-4 border-t border-line pt-4 sm:grid-cols-2">
-                <div>
-                  <label htmlFor="deskripsi-singkat" className="block text-xs font-medium text-body">
-                    Deskripsi Singkat <span className="font-normal text-subtle">· opsional</span>
-                  </label>
-                  <textarea
-                    id="deskripsi-singkat"
-                    rows={3}
-                    maxLength={500}
-                    value={form.deskripsiSingkat ?? ''}
-                    onChange={(e) =>
-                      onChange((prev) => ({ ...prev, deskripsiSingkat: e.target.value }))
-                    }
-                    placeholder="Apa isi materi ini? 2-3 kalimat."
-                    className="field mt-1"
-                  />
-                  <p className="mt-1 text-xs text-faint">
-                    Ikhtisar materi; juga memperkaya rekomendasi AI. (maks. 500 karakter)
-                  </p>
-                </div>
-
-                <div>
-                  <label htmlFor="tujuan-umum" className="block text-xs font-medium text-body">
-                    Tujuan Umum <span className="font-normal text-subtle">· opsional</span>
-                  </label>
-                  <textarea
-                    id="tujuan-umum"
-                    rows={3}
-                    maxLength={500}
-                    value={form.tujuanUmum ?? ''}
-                    onChange={(e) =>
-                      onChange((prev) => ({ ...prev, tujuanUmum: e.target.value }))
-                    }
-                    placeholder="Apa yang ingin dicapai peserta setelah mengikuti materi ini?"
-                    className="field mt-1"
-                  />
-                  <p className="mt-1 text-xs text-faint">
-                    Arah capaian utama pembinaan; memperkaya rekomendasi AI. (maks. 500 karakter)
-                  </p>
-                </div>
-
-                <div>
-                  <label htmlFor="konteks-kebutuhan" className="block text-xs font-medium text-body">
-                    Konteks Kebutuhan <span className="font-normal text-subtle">· opsional</span>
-                  </label>
-                  <textarea
-                    id="konteks-kebutuhan"
-                    rows={2}
-                    maxLength={500}
-                    value={form.konteksKebutuhan ?? ''}
-                    onChange={(e) =>
-                      onChange((prev) => ({ ...prev, konteksKebutuhan: e.target.value }))
-                    }
-                    placeholder="Mengapa materi ini diperlukan sekarang? (opsional)"
-                    className="field mt-1"
-                  />
-                  <p className="mt-1 text-xs text-faint">Latar belakang urgensi materi saat ini.</p>
-                </div>
-
-                <div>
-                  <label htmlFor="hasil-diharapkan" className="block text-xs font-medium text-body">
-                    Hasil Diharapkan <span className="font-normal text-subtle">· opsional</span>
-                  </label>
-                  <textarea
-                    id="hasil-diharapkan"
-                    rows={2}
-                    maxLength={500}
-                    value={form.hasilDiharapkan ?? ''}
-                    onChange={(e) =>
-                      onChange((prev) => ({ ...prev, hasilDiharapkan: e.target.value }))
-                    }
-                    placeholder="Perubahan nyata apa yang diharapkan pada peserta? (opsional)"
-                    className="field mt-1"
-                  />
-                  <p className="mt-1 text-xs text-faint">Dampak konkret pasca-pembinaan.</p>
-                </div>
-              </div>
-              {(loadingC || previewC || errorC) && (
-                <AiSuggestionCard
-                  title="Saran AI untuk Kelompok C"
-                  sourceLabel="Gemini AI"
-                  fields={previewC ?? []}
-                  loading={loadingC}
-                  error={errorC}
-                  onRetry={() => void handleSuggestKelompokC(true)}
-                  onApplyField={(key, value) => {
-                    if (typeof value !== 'string') return;
-                    onChange((prev) => ({ ...prev, [key]: value }));
-                  }}
-                  onApplyAll={() => {
-                    if (!previewC) return;
-                    onChange((prev) => {
-                      const next = { ...prev };
-                      for (const item of previewC) {
-                        if (typeof item.value === 'string') {
-                          (next as Record<string, unknown>)[item.key] = item.value;
-                        }
-                      }
-                      return next;
-                    });
-                    setPreviewC(null);
-                  }}
-                  onDismiss={() => {
-                    setPreviewC(null);
-                    setErrorC(null);
-                  }}
-                />
-              )}
-            </details>
-
-            {/* Kelompok D - Rujukan & Mandat */}
+            {/* 2. Rujukan & Mandat */}
             <details open={Boolean(previewD) || Boolean(previewDError)} className="group rounded-lg border border-line bg-surface-muted/40 p-4">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-2 text-sm font-semibold text-ink">
-                <span>Kelompok D · Rujukan & Mandat</span>
+                <span>2. Rujukan & Mandat</span>
                 <div className="flex items-center gap-2">
                   <button
                     type="button"
@@ -1136,7 +1054,7 @@ export const Bagian0Form: React.FC<Bagian0FormProps> = ({
             {/* Kelompok E - Siklus Bina: Empat Rumah */}
             <details open={Boolean(previewE) || Boolean(previewEError)} className="group rounded-lg border border-line bg-surface-muted/40 p-4">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-2 text-sm font-semibold text-ink">
-                <span>Kelompok E · Siklus Bina: Empat Rumah</span>
+                <span>3. Siklus Bina: Empat Rumah & Lima Area</span>
                 <div className="flex items-center gap-2">
                   <button
                     type="button"
@@ -1304,80 +1222,9 @@ export const Bagian0Form: React.FC<Bagian0FormProps> = ({
                 )}
               </div>
             </details>
-
-            {/* Kelompok F - Identitas Kelompok Tambahan */}
-            <details className="group rounded-lg border border-line bg-surface-muted/40 p-4">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-2 text-sm font-semibold text-ink">
-                <span>Kelompok F · Identitas Kelompok (Tambahan)</span>
-                <span className="rounded-full bg-surface px-2 py-0.5 text-micro font-medium text-faint border border-line">
-                  opsional
-                </span>
-              </summary>
-              <div className="mt-4 grid grid-cols-1 gap-4 border-t border-line pt-4 sm:grid-cols-2">
-                <div>
-                  <label htmlFor="tanggal-pengisian" className="block text-xs font-medium text-body">
-                    Tanggal Pengisian <span className="font-normal text-subtle">· opsional</span>
-                  </label>
-                  <input
-                    id="tanggal-pengisian"
-                    type="date"
-                    value={form.tanggalPengisian ?? ''}
-                    onChange={(e) =>
-                      onChange((prev) => ({ ...prev, tanggalPengisian: e.target.value }))
-                    }
-                    className="field mt-1"
-                  />
-                  <p className="mt-1 text-xs text-faint">Tanggal penyusunan draft di lokakarya.</p>
-                </div>
-
-                <fieldset>
-                  <legend className="text-xs font-medium text-body">
-                    Sesi Lokakarya <span className="font-normal text-subtle">· opsional</span>
-                  </legend>
-                  <div className="mt-2 flex flex-wrap gap-2">
-                    {SESI_LOKAKARYA_OPTIONS.map((opt) => (
-                      <label
-                        key={opt}
-                        className="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-line bg-surface px-3 py-2 text-xs text-body hover:border-line-strong"
-                      >
-                        <input
-                          type="radio"
-                          name="sesi-lokakarya"
-                          value={opt}
-                          checked={form.sesiLokakarya === opt}
-                          onChange={() =>
-                            onChange((prev) => ({ ...prev, sesiLokakarya: opt }))
-                          }
-                          className="h-3.5 w-3.5 accent-brand"
-                        />
-                        <span>{opt}</span>
-                      </label>
-                    ))}
-                  </div>
-                </fieldset>
-              </div>
-            </details>
           </div>
         )}
       </section>
-
-      <Bagian0AiModal
-        open={modalOpen}
-        loading={modalLoading}
-        data={modalData}
-        cachedHit={modalCachedHit}
-        onClose={() => setModalOpen(false)}
-        onRefresh={() => void handleOpenMasterAi(true)}
-        onRetryC={() => void handleOpenMasterAi(true)}
-        onApplyGroup={(group) => applyModalGroup(group)}
-        onApplyAllAvailable={() => {
-          if (modalData?.kelompokB) applyModalGroup('B');
-          if (modalData?.kelompokC) applyModalGroup('C');
-          if (modalData?.kelompokD) applyModalGroup('D');
-          if (modalData?.kelompokE) applyModalGroup('E');
-          setShowOptionalContext(true);
-        }}
-      />
     </div>
   );
 };

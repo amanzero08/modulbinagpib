@@ -5,6 +5,7 @@ import {
   Loader2,
   RefreshCw,
   ShieldCheck,
+  Sparkles,
   XCircle,
 } from 'lucide-react';
 import {
@@ -82,11 +83,14 @@ export const AiAssistantPanel: React.FC<AiAssistantPanelProps> = ({
       className="space-y-6 lg:sticky lg:top-24"
     >
       {/* Recommendations Card */}
-      <section className="rounded-lg border border-line bg-surface p-5">
-        <div className="flex items-start justify-between gap-3 border-b border-line pb-3.5">
+      <section className="ai-panel p-5">
+        <div className="flex items-start justify-between gap-3 border-b border-brand-line/70 pb-3.5">
           <div>
-            <p className="text-xs font-medium text-faint">Asisten AI Gemini</p>
-            <h2 className="mt-0.5 text-lg font-semibold text-ink">
+            <p className="inline-flex items-center gap-1.5 text-micro font-semibold uppercase tracking-wider text-brand">
+              <Sparkles className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
+              Asisten AI Gemini
+            </p>
+            <h2 className="mt-1 text-lg font-semibold text-ink">
               {supportsRecommend
                 ? STEP_RECOMMENDATION_TITLES[currentStep]
                 : 'Panduan Tahap Ini'}
@@ -97,11 +101,13 @@ export const AiAssistantPanel: React.FC<AiAssistantPanelProps> = ({
               type="button"
               disabled={loadingRecommendations}
               onClick={onFetchRecommendations}
-              className="btn-secondary px-3 py-1.5 text-xs"
+              className="btn-secondary border-brand-line px-3 py-1.5 text-xs font-semibold text-brand hover:border-brand hover:bg-surface"
             >
               {loadingRecommendations ? (
                 <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
-              ) : null}
+              ) : (
+                <Sparkles className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
+              )}
               {recommendations.length > 0 ? 'Perbarui' : 'Minta Saran AI'}
             </button>
           )}
@@ -109,12 +115,12 @@ export const AiAssistantPanel: React.FC<AiAssistantPanelProps> = ({
 
         <div className="mt-4">
           {supportsRecommend && hasEnrichedContext && (
-            <div className="mb-3 inline-flex items-center gap-1.5 rounded-full border border-line bg-surface-muted px-2.5 py-1 text-micro font-medium text-muted">
-              <span>Rekomendasi diperkaya dengan deskripsi materi</span>
+            <div className="mb-3 inline-flex items-center gap-1.5 rounded-full border border-warning-line bg-warning-soft px-2.5 py-1 text-micro font-medium text-warning-deep">
+              <span>✨ Rekomendasi diperkaya dengan deskripsi materi</span>
             </div>
           )}
           {!supportsRecommend ? (
-            <div className="space-y-2 text-xs leading-relaxed text-muted">
+            <div className="space-y-2 text-[13px] leading-relaxed text-body">
               {currentStep === 0 && (
                 <p>
                   Lengkapi Kode Modul, Jalur, dan Nama Materi di Bagian 0 terlebih dahulu. Konteks

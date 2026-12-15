@@ -13,24 +13,44 @@
 
   body {
     background-color: var(--color-surface-muted);
+    background-image: radial-gradient(
+      1100px 320px at 50% -140px,
+      color-mix(in srgb, var(--color-brand) 6%, transparent),
+      transparent 72%
+    );
+    background-repeat: no-repeat;
     color: var(--color-ink);
   }
 
-  /* Serif identity type: page hero + brand wordmark only. */
+  /* Editorial serif for landmark headings; UI copy stays in the sans. */
   h1,
+  h2,
   .font-display {
     font-family: var(--font-serif);
+    letter-spacing: -0.015em;
     text-wrap: balance;
   }
 
+  p,
+  li {
+    line-height: 1.65;
+  }
+
   ::selection {
-    background-color: color-mix(in srgb, var(--color-brand) 18%, transparent);
+    background-color: color-mix(in srgb, var(--color-accent) 24%, transparent);
   }
 
   /* Quiet, thin scrollbars for internal scroll regions */
   * {
     scrollbar-width: thin;
     scrollbar-color: var(--color-line-strong) transparent;
+  }
+
+  input,
+  select,
+  textarea,
+  button {
+    transition-timing-function: var(--ease-soft);
   }
 }
 

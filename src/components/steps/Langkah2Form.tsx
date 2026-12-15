@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { BookOpen, Search } from 'lucide-react';
-import { KARAKTER_KRISTUS } from '../../data/master-data.ts';
+import { KARAKTER_KRISTUS, KOMPETENSI_FUNDAMENTAL } from '../../data/master-data.ts';
 import { getSelectedKarakterIds } from '../../lib/form-logic.ts';
 import type { AiRecommendationItem, WorkshopForm } from '../../types/form.ts';
 
@@ -74,16 +74,16 @@ export const Langkah2Form: React.FC<Langkah2FormProps> = ({
 
   return (
     <div className="space-y-8">
-      <div className="border-b border-line pb-4">
-        <p className="text-xs font-medium text-faint">Langkah 2 dari 5 · 35 Karakter Kristus</p>
-        <h2 className="mt-1 text-xl tracking-tight font-semibold text-ink">
+      <div className="space-y-3 border-b border-line pb-5">
+        <p className="eyebrow">Langkah 2 dari 5 · 9 Fundamental · 35 Karakter Kristus</p>
+        <h2 className="text-2xl font-bold tracking-tight text-ink">
           Karakter Kristus (Kompetensi Inti)
         </h2>
-        <p className="mt-1.5 text-sm text-muted">
+        <div className="prompt-callout">
           Pilih maksimal 3 Karakter Kristus yang paling mendukung tumbuhnya Kemampuan Utama dari
           Langkah 1. Arahkan kursor atau pilih item pada Kamus di bawah untuk membaca definisi
-          lengkapnya.
-        </p>
+          resminya.
+        </div>
       </div>
 
       <div className="divide-y divide-line">
@@ -116,16 +116,20 @@ export const Langkah2Form: React.FC<Langkah2FormProps> = ({
                 className="field"
               >
                 <option value="">— Pilih Karakter Kristus —</option>
-                {KARAKTER_KRISTUS.map((k) => {
-                  const usedElsewhere =
-                    selectedIds.includes(k.id) && currentValue !== k.id;
-                  const rec = recMap.get(k.id);
-                  return (
-                    <option key={k.id} value={k.id} disabled={usedElsewhere}>
-                      {`#${k.id} ${k.nama}${rec ? ` [Saran AI #${rec.rank} · ${rec.score}%]` : ''}`}
-                    </option>
-                  );
-                })}
+                {KOMPETENSI_FUNDAMENTAL.map((fund) => (
+                  <optgroup key={fund.id} label={`${fund.id}. ${fund.nama}`}>
+                    {KARAKTER_KRISTUS.filter((k) => k.fundamentalId === fund.id).map((k) => {
+                      const usedElsewhere =
+                        selectedIds.includes(k.id) && currentValue !== k.id;
+                      const rec = recMap.get(k.id);
+                      return (
+                        <option key={k.id} value={k.id} disabled={usedElsewhere}>
+                          {`#${k.id} ${k.nama}${rec ? ` [Saran AI #${rec.rank} · ${rec.score}%]` : ''}`}
+                        </option>
+                      );
+                    })}
+                  </optgroup>
+                ))}
               </select>
 
               {chosen && (
