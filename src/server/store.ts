@@ -51,19 +51,28 @@ async function isSupabaseAvailable(): Promise<boolean> {
       return supabaseHealthCache.healthy;
     }
   }
-  try {
+  // Cloud REST can spike past a tight timeout on cold connections (DNS/TLS);
+  // allow 5s per attempt and retry once before falling back to local JSON,
+  // which would silently diverge writes from the cloud database.
+  const tryOnce = async (timeoutMs: number): Promise<boolean> => {
     const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 1500);
-    const { error } = await client
-      .from('form_groups')
-      .select('id')
-      .limit(1)
-      .abortSignal(controller.signal);
-    clearTimeout(timer);
-    supabaseHealthCache = { healthy: !error, checkedAt: Date.now() };
-  } catch {
-    supabaseHealthCache = { healthy: false, checkedAt: Date.now() };
-  }
+    const timer = setTimeout(() => controller.abort(), timeoutMs);
+    try {
+      const { error } = await client
+        .from('form_groups')
+        .select('id')
+        .limit(1)
+        .abortSignal(controller.signal);
+      return !error;
+    } catch {
+      return false;
+    } finally {
+      clearTimeout(timer);
+    }
+  };
+
+  const healthy = (await tryOnce(5000)) || (await tryOnce(5000));
+  supabaseHealthCache = { healthy, checkedAt: Date.now() };
   return supabaseHealthCache.healthy;
 }
 
