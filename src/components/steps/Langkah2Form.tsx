@@ -76,7 +76,7 @@ export const Langkah2Form: React.FC<Langkah2FormProps> = ({
     <div className="space-y-8">
       <div className="border-b border-slate-200 pb-4">
         <p className="text-xs font-medium text-slate-500">Langkah 2 dari 5 · 35 Karakter Kristus</p>
-        <h2 className="mt-1 font-display text-2xl font-semibold text-slate-900">
+        <h2 className="mt-1 text-xl tracking-tight font-semibold text-slate-900">
           Karakter Kristus (Kompetensi Inti)
         </h2>
         <p className="mt-1.5 text-sm text-slate-600">
@@ -113,7 +113,7 @@ export const Langkah2Form: React.FC<Langkah2FormProps> = ({
                 id={`select-${key}`}
                 value={currentValue ?? ''}
                 onChange={(e) => handleSelect(key, e.target.value)}
-                className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 focus:border-[#1E3A8A] focus:outline-none focus:ring-2 focus:ring-blue-900/15"
+                className="field"
               >
                 <option value="">— Pilih Karakter Kristus —</option>
                 {KARAKTER_KRISTUS.map((k) => {
@@ -141,11 +141,11 @@ export const Langkah2Form: React.FC<Langkah2FormProps> = ({
       {/* Interactive Kamus Karakter Kristus Browser (Hover / Click Preview) */}
       <section
         aria-labelledby="kamus-karakter-heading"
-        className="rounded-xl border border-slate-200 bg-slate-50 p-5 space-y-4"
+        className="rounded-lg border border-slate-200 bg-slate-50 p-5 space-y-4"
       >
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-2">
-            <BookOpen className="h-4 w-4 text-[#1E3A8A]" aria-hidden="true" />
+            <BookOpen className="h-4 w-4 text-gpib-blue" aria-hidden="true" />
             <h3 id="kamus-karakter-heading" className="text-sm font-semibold text-slate-900">
               Kamus 35 Karakter Kristus (Hover untuk Definisi)
             </h3>
@@ -161,16 +161,16 @@ export const Langkah2Form: React.FC<Langkah2FormProps> = ({
               value={kamusQuery}
               onChange={(e) => setKamusQuery(e.target.value)}
               placeholder="Cari karakter..."
-              className="w-full rounded-lg border border-slate-300 bg-white py-1.5 pl-8 pr-2.5 text-xs text-slate-900 focus:border-[#1E3A8A] focus:outline-none"
+              className="field py-1.5 pl-8 pr-2.5 text-xs"
             />
           </div>
         </div>
 
         {/* Active Definition Preview */}
         {activePreview && (
-          <div className="rounded-lg border border-slate-200 bg-white p-4">
+          <div className="rounded-md border border-slate-200 bg-white p-4">
             <div className="flex items-baseline justify-between gap-3">
-              <p className="text-sm font-semibold text-[#1E3A8A]">
+              <p className="text-sm font-semibold text-gpib-blue">
                 #{activePreview.id} · {activePreview.nama}
               </p>
               <button
@@ -179,7 +179,7 @@ export const Langkah2Form: React.FC<Langkah2FormProps> = ({
                   selectedIds.includes(activePreview.id) || selectedIds.length >= 3
                 }
                 onClick={() => assignToNextSlot(activePreview.id)}
-                className="text-xs font-medium text-[#1E3A8A] hover:underline disabled:text-slate-400 disabled:no-underline"
+                className="text-xs font-medium text-gpib-blue hover:underline disabled:text-slate-400 disabled:no-underline"
               >
                 {selectedIds.includes(activePreview.id)
                   ? 'Sudah dipilih'
@@ -210,9 +210,9 @@ export const Langkah2Form: React.FC<Langkah2FormProps> = ({
                     assignToNextSlot(k.id);
                   }
                 }}
-                className={`rounded-lg border px-2.5 py-2 text-left text-xs transition-colors ${
+                className={`rounded-md border px-2.5 py-2 text-left text-xs transition-colors ${
                   isPicked
-                    ? 'border-[#1E3A8A] bg-blue-950/5 font-semibold text-[#1E3A8A]'
+                    ? 'border-gpib-blue bg-gpib-blue-dark/5 font-semibold text-gpib-blue'
                     : isFocused
                     ? 'border-slate-400 bg-white text-slate-900'
                     : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300'

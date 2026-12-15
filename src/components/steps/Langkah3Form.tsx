@@ -54,7 +54,7 @@ export const Langkah3Form: React.FC<Langkah3FormProps> = ({
         <p className="text-xs font-medium text-slate-500">
           Langkah 3 dari 5 · {availablePks.length} dari 49 Perilaku Kunci ditampilkan
         </p>
-        <h2 className="mt-1 font-display text-2xl font-semibold text-slate-900">
+        <h2 className="mt-1 text-xl tracking-tight font-semibold text-slate-900">
           Perilaku Kunci (PK)
         </h2>
         <p className="mt-1.5 text-sm text-slate-600">
@@ -64,9 +64,9 @@ export const Langkah3Form: React.FC<Langkah3FormProps> = ({
       </div>
 
       {/* Contextual Tip Banner */}
-      <div className="flex flex-col justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50 p-4 sm:flex-row sm:items-center">
+      <div className="flex flex-col justify-between gap-3 rounded-lg border border-slate-200 bg-slate-50 p-4 sm:flex-row sm:items-center">
         <div className="flex items-start gap-2.5 text-xs text-slate-700">
-          <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#1E3A8A]" aria-hidden="true" />
+          <Info className="mt-0.5 h-4 w-4 shrink-0 text-gpib-blue" aria-hidden="true" />
           <div>
             <p className="font-semibold text-slate-900">
               Tips: Mulailah dari profil yang kelompok pilih di Langkah 1.
@@ -84,7 +84,7 @@ export const Langkah3Form: React.FC<Langkah3FormProps> = ({
               type="checkbox"
               checked={showAllProfils}
               onChange={(e) => setShowAllProfils(e.target.checked)}
-              className="h-4 w-4 accent-[#1E3A8A]"
+              className="h-4 w-4 accent-gpib-blue"
             />
             Tampilkan semua 49 PK
           </label>
@@ -123,7 +123,7 @@ export const Langkah3Form: React.FC<Langkah3FormProps> = ({
                 id={`select-${key}`}
                 value={currentValue ?? ''}
                 onChange={(e) => handleSelect(key, e.target.value)}
-                className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 focus:border-[#1E3A8A] focus:outline-none focus:ring-2 focus:ring-blue-900/15"
+                className="field"
               >
                 <option value="">— Pilih Perilaku Kunci —</option>
                 {visibleProfilGroups.map((profil) => (
@@ -153,7 +153,7 @@ export const Langkah3Form: React.FC<Langkah3FormProps> = ({
               {chosenPk && (
                 <div className="border-t border-slate-100 pt-2.5 text-xs">
                   <p className="text-slate-600">
-                    <span className="font-semibold text-[#1E3A8A]">
+                    <span className="font-semibold text-gpib-blue">
                       Profil {chosenPk.profilId}:
                     </span>{' '}
                     {profilMap.get(chosenPk.profilId)}

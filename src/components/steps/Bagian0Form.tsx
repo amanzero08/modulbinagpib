@@ -346,7 +346,7 @@ export const Bagian0Form: React.FC<Bagian0FormProps> = ({
       <div className="flex flex-wrap items-start justify-between gap-3 border-b border-slate-200 pb-4">
         <div>
           <p className="text-xs font-medium text-slate-500">Bagian 0 dari 5</p>
-          <h2 className="mt-1 font-display text-2xl font-semibold text-slate-900">
+          <h2 className="mt-1 text-xl tracking-tight font-semibold text-slate-900">
             Identitas Kelompok & Data Materi
           </h2>
           <p className="mt-1.5 text-sm text-slate-600">
@@ -360,10 +360,10 @@ export const Bagian0Form: React.FC<Bagian0FormProps> = ({
           disabled={!hasNamaMateri}
           title={!hasNamaMateri ? 'Isi Nama Materi dulu di bawah' : 'Isi Kelompok B–E dengan AI & Lookup'}
           onClick={() => void handleOpenMasterAi(false)}
-          className="inline-flex items-center gap-1.5 rounded-lg border border-amber-300 bg-amber-50 px-3.5 py-2 text-xs font-semibold text-amber-900 transition-colors hover:bg-amber-100 disabled:cursor-not-allowed disabled:opacity-50"
+          className="btn-secondary px-3.5 py-2 text-xs font-semibold"
         >
-          <Sparkles className="h-3.5 w-3.5 text-amber-600" aria-hidden="true" />
-          ✨ Isi Semua dengan AI
+          <Sparkles className="h-3.5 w-3.5 text-slate-400" aria-hidden="true" />
+          Isi Semua dengan AI
         </button>
       </div>
 
@@ -403,7 +403,7 @@ export const Bagian0Form: React.FC<Bagian0FormProps> = ({
                   value={member.nama}
                   onChange={(e) => handleMemberChange(idx, 'nama', e.target.value)}
                   placeholder="Contoh: Pdt. Nitis Harsono"
-                  className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#1E3A8A] focus:outline-none focus:ring-2 focus:ring-blue-900/15"
+                  className="field mt-1"
                 />
               </div>
 
@@ -420,7 +420,7 @@ export const Bagian0Form: React.FC<Bagian0FormProps> = ({
                   value={member.jemaat}
                   onChange={(e) => handleMemberChange(idx, 'jemaat', e.target.value)}
                   placeholder="Contoh: GPIB Paulus Jakarta / MS XXII"
-                  className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#1E3A8A] focus:outline-none focus:ring-2 focus:ring-blue-900/15"
+                  className="field mt-1"
                 />
               </div>
 
@@ -430,7 +430,7 @@ export const Bagian0Form: React.FC<Bagian0FormProps> = ({
                   disabled={form.anggotaTim.length <= 1}
                   aria-label={`Hapus anggota ${idx + 1}`}
                   onClick={() => handleRemoveMember(idx)}
-                  className="rounded-lg border border-slate-200 p-2 text-slate-500 transition-colors hover:border-red-200 hover:bg-red-50 hover:text-red-700 disabled:cursor-not-allowed disabled:opacity-35"
+                  className="rounded-md border border-slate-200 p-2 text-slate-500 transition-colors hover:border-red-200 hover:bg-red-50 hover:text-red-700 disabled:cursor-not-allowed disabled:opacity-35"
                 >
                   <Trash2 className="h-4 w-4" />
                 </button>
@@ -443,7 +443,7 @@ export const Bagian0Form: React.FC<Bagian0FormProps> = ({
           type="button"
           disabled={form.anggotaTim.length >= MAX_ANGGOTA_TIM}
           onClick={handleAddMember}
-          className="inline-flex items-center gap-1.5 rounded-lg border border-dashed border-slate-300 px-3.5 py-2 text-xs font-medium text-slate-700 transition-colors hover:border-[#1E3A8A] hover:text-[#1E3A8A] disabled:cursor-not-allowed disabled:opacity-40"
+          className="inline-flex items-center gap-1.5 rounded-md border border-dashed border-slate-300 px-3.5 py-2 text-xs font-medium text-slate-700 transition-colors hover:border-gpib-blue hover:text-gpib-blue disabled:cursor-not-allowed disabled:opacity-40"
         >
           <Plus className="h-3.5 w-3.5" aria-hidden="true" />
           Tambah Anggota Tim
@@ -472,7 +472,7 @@ export const Bagian0Form: React.FC<Bagian0FormProps> = ({
                 onChange((prev) => ({ ...prev, kode: e.target.value.toUpperCase() }))
               }
               placeholder="Contoh: F4"
-              className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 font-mono text-sm font-medium uppercase text-slate-900 placeholder:font-sans placeholder:normal-case placeholder:text-slate-400 focus:border-[#1E3A8A] focus:outline-none focus:ring-2 focus:ring-blue-900/15"
+              className="field mt-1 font-mono font-medium uppercase placeholder:font-sans placeholder:normal-case"
             />
           </div>
 
@@ -489,7 +489,7 @@ export const Bagian0Form: React.FC<Bagian0FormProps> = ({
                 onChange((prev) => ({ ...prev, namaMateri: e.target.value }))
               }
               placeholder="Contoh: Pemendetaan"
-              className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#1E3A8A] focus:outline-none focus:ring-2 focus:ring-blue-900/15"
+              className="field mt-1"
             />
           </div>
         </div>
@@ -505,9 +505,9 @@ export const Bagian0Form: React.FC<Bagian0FormProps> = ({
               return (
                 <label
                   key={opt.value}
-                  className={`flex cursor-pointer items-start gap-3 rounded-lg border p-3.5 transition-colors ${
+                  className={`flex cursor-pointer items-start gap-3 rounded-md border p-3.5 transition-colors ${
                     checked
-                      ? 'border-[#1E3A8A] bg-blue-950/[0.03]'
+                      ? 'border-gpib-blue bg-gpib-blue-dark/[0.03]'
                       : 'border-slate-200 bg-white hover:border-slate-300'
                   }`}
                 >
@@ -525,7 +525,7 @@ export const Bagian0Form: React.FC<Bagian0FormProps> = ({
                         ),
                       }))
                     }
-                    className="mt-0.5 h-4 w-4 accent-[#1E3A8A]"
+                    className="mt-0.5 h-4 w-4 accent-gpib-blue"
                   />
                   <div>
                     <span className="block text-sm font-semibold text-slate-900">
@@ -543,9 +543,9 @@ export const Bagian0Form: React.FC<Bagian0FormProps> = ({
         <div
           role="status"
           aria-live="polite"
-          className="flex items-start gap-2.5 rounded-lg border border-blue-200 bg-blue-50/70 px-4 py-3 text-xs text-blue-950"
+          className="flex items-start gap-2.5 rounded-md border border-slate-200 bg-slate-50 px-4 py-3 text-xs text-slate-700"
         >
-          <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#1E3A8A]" aria-hidden="true" />
+          <Info className="mt-0.5 h-4 w-4 shrink-0 text-gpib-blue" aria-hidden="true" />
           <div>
             <span className="font-semibold">Pertanyaan Pokok Jalur {form.jalur}:</span>{' '}
             <span>{pertanyaanPokok}</span>
@@ -563,11 +563,11 @@ export const Bagian0Form: React.FC<Bagian0FormProps> = ({
               return (
                 <label
                   key={opt.value}
-                  className={`flex cursor-pointer items-start gap-2.5 rounded-lg border p-3.5 transition-colors ${
+                  className={`flex cursor-pointer items-start gap-2.5 rounded-md border p-3.5 transition-colors ${
                     checked
                       ? opt.value === 'Dihapus'
                         ? 'border-red-600 bg-red-50/50'
-                        : 'border-[#1E3A8A] bg-blue-950/[0.03]'
+                        : 'border-gpib-blue bg-gpib-blue-dark/[0.03]'
                       : 'border-slate-200 bg-white hover:border-slate-300'
                   }`}
                 >
@@ -577,7 +577,7 @@ export const Bagian0Form: React.FC<Bagian0FormProps> = ({
                     value={opt.value}
                     checked={checked}
                     onChange={() => onChange((prev) => ({ ...prev, status: opt.value }))}
-                    className="mt-0.5 h-4 w-4 accent-[#1E3A8A]"
+                    className="mt-0.5 h-4 w-4 accent-gpib-blue"
                   />
                   <div>
                     <span className="block text-sm font-semibold text-slate-900">
@@ -593,22 +593,9 @@ export const Bagian0Form: React.FC<Bagian0FormProps> = ({
           </div>
         </fieldset>
 
-        {/* Auto-display Pertanyaan Pokok Jalur (Read-only) */}
-        <div
-          role="status"
-          aria-live="polite"
-          className="flex items-start gap-2.5 rounded-lg border border-blue-200 bg-blue-50/70 px-4 py-3 text-xs text-blue-950"
-        >
-          <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#1E3A8A]" aria-hidden="true" />
-          <div>
-            <span className="font-semibold">Pertanyaan Pokok Jalur {form.jalur}:</span>{' '}
-            <span>{pertanyaanPokok}</span>
-          </div>
-        </div>
-
         {/* Conditional Alasan Hapus */}
         {form.status === 'Dihapus' && (
-          <div className="space-y-4 rounded-xl border border-red-200 bg-red-50/60 p-5">
+          <div className="space-y-4 rounded-lg border border-red-200 bg-red-50/60 p-5">
             <div className="flex items-start gap-2.5 text-red-900">
               <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-red-700" aria-hidden="true" />
               <div className="text-xs leading-relaxed">
@@ -635,7 +622,7 @@ export const Bagian0Form: React.FC<Bagian0FormProps> = ({
                   onChange((prev) => ({ ...prev, alasanHapus: e.target.value }))
                 }
                 placeholder="Jelaskan alasan penghapusan atau penggabungan materi ini..."
-                className="mt-1 w-full rounded-lg border border-red-300 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-red-600 focus:outline-none focus:ring-2 focus:ring-red-600/15"
+                className="field mt-1 border-red-300 focus:border-red-600 focus:ring-red-600/15"
               />
             </div>
 
@@ -644,7 +631,7 @@ export const Bagian0Form: React.FC<Bagian0FormProps> = ({
                 <button
                   type="button"
                   onClick={onArchiveDeleted}
-                  className="rounded-lg bg-red-700 px-4 py-2 text-sm font-medium text-white hover:bg-red-800"
+                  className="rounded-md bg-red-700 px-4 py-2 text-sm font-medium text-white hover:bg-red-800"
                 >
                   Simpan & Finalisasi Usulan Penghapusan
                 </button>
@@ -679,7 +666,7 @@ export const Bagian0Form: React.FC<Bagian0FormProps> = ({
               type="button"
               onClick={() => setShowOptionalContext((prev) => !prev)}
               aria-expanded={showOptionalContext}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 transition-colors hover:border-[#1E3A8A] hover:text-[#1E3A8A]"
+              className="inline-flex items-center gap-1.5 rounded-md border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 transition-colors hover:border-gpib-blue hover:text-gpib-blue"
             >
               {showOptionalContext ? (
                 <>
@@ -699,7 +686,7 @@ export const Bagian0Form: React.FC<Bagian0FormProps> = ({
         {showOptionalContext && (
           <div className="mt-4 space-y-3">
             {/* Kelompok B - Konteks Sasaran */}
-            <details open className="group rounded-xl border border-slate-200 bg-slate-50/40 p-4">
+            <details open className="group rounded-lg border border-slate-200 bg-slate-50/40 p-4">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-2 text-sm font-semibold text-slate-900">
                 <span>Kelompok B · Konteks Sasaran</span>
                 <div className="flex items-center gap-2">
@@ -712,9 +699,9 @@ export const Bagian0Form: React.FC<Bagian0FormProps> = ({
                       e.stopPropagation();
                       handleSuggestLookupGroup('B');
                     }}
-                    className="inline-flex items-center gap-1 rounded-md border border-amber-300 bg-amber-50 px-2 py-0.5 text-[11px] font-medium text-amber-900 hover:bg-amber-100 disabled:cursor-not-allowed disabled:opacity-50"
+                    className="inline-flex items-center gap-1 rounded-md border border-slate-300 bg-white px-2 py-0.5 text-[11px] font-medium text-slate-700 transition-colors hover:border-gpib-blue hover:text-gpib-blue disabled:cursor-not-allowed disabled:opacity-50"
                   >
-                    ✨ Saran AI
+                    Saran AI
                   </button>
                   <span className="rounded-full bg-white px-2 py-0.5 text-[11px] font-medium text-slate-500 border border-slate-200">
                     opsional
@@ -736,9 +723,9 @@ export const Bagian0Form: React.FC<Bagian0FormProps> = ({
                       return (
                         <label
                           key={opt}
-                          className={`flex cursor-pointer items-center gap-2 rounded-lg border px-3 py-2 text-xs transition-colors ${
+                          className={`flex cursor-pointer items-center gap-2 rounded-md border px-3 py-2 text-xs transition-colors ${
                             checked
-                              ? 'border-[#1E3A8A] bg-blue-950/[0.04] text-slate-900 font-medium'
+                              ? 'border-gpib-blue bg-gpib-blue-dark/[0.04] text-slate-900 font-medium'
                               : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300'
                           }`}
                         >
@@ -751,7 +738,7 @@ export const Bagian0Form: React.FC<Bagian0FormProps> = ({
                                 jenjangSasaran: toggleArrayItem(prev.jenjangSasaran, opt),
                               }))
                             }
-                            className="h-3.5 w-3.5 accent-[#1E3A8A]"
+                            className="h-3.5 w-3.5 accent-gpib-blue"
                           />
                           <span>{opt}</span>
                         </label>
@@ -774,7 +761,7 @@ export const Bagian0Form: React.FC<Bagian0FormProps> = ({
                         onChange((prev) => ({ ...prev, profilPeserta: e.target.value }))
                       }
                       placeholder="Contoh: Mahasiswa teologi tingkat akhir, usia 22-28 tahun..."
-                      className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#1E3A8A] focus:outline-none focus:ring-2 focus:ring-blue-900/15"
+                      className="field mt-1"
                     />
                     <p className="mt-1 text-xs text-slate-500">
                       Deskripsikan siapa persisnya peserta yang dibina. (maks. 300 karakter)
@@ -801,7 +788,7 @@ export const Bagian0Form: React.FC<Bagian0FormProps> = ({
                         }));
                       }}
                       placeholder="25"
-                      className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#1E3A8A] focus:outline-none focus:ring-2 focus:ring-blue-900/15"
+                      className="field mt-1"
                     />
                     <p className="mt-1 text-xs text-slate-500">Perkiraan jumlah peserta per sesi (1–500).</p>
                   </div>
@@ -835,7 +822,7 @@ export const Bagian0Form: React.FC<Bagian0FormProps> = ({
             </details>
 
             {/* Kelompok C - Deskripsi & Tujuan */}
-            <details open={loadingC || Boolean(previewC) || Boolean(errorC)} className="group rounded-xl border border-slate-200 bg-slate-50/40 p-4">
+            <details open={loadingC || Boolean(previewC) || Boolean(errorC)} className="group rounded-lg border border-slate-200 bg-slate-50/40 p-4">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-2 text-sm font-semibold text-slate-900">
                 <span>Kelompok C · Deskripsi & Tujuan</span>
                 <div className="flex items-center gap-2">
@@ -848,9 +835,9 @@ export const Bagian0Form: React.FC<Bagian0FormProps> = ({
                       e.stopPropagation();
                       void handleSuggestKelompokC(false);
                     }}
-                    className="inline-flex items-center gap-1 rounded-md border border-amber-300 bg-amber-50 px-2 py-0.5 text-[11px] font-medium text-amber-900 hover:bg-amber-100 disabled:cursor-not-allowed disabled:opacity-50"
+                    className="inline-flex items-center gap-1 rounded-md border border-slate-300 bg-white px-2 py-0.5 text-[11px] font-medium text-slate-700 transition-colors hover:border-gpib-blue hover:text-gpib-blue disabled:cursor-not-allowed disabled:opacity-50"
                   >
-                    ✨ Saran AI
+                    Saran AI
                   </button>
                   <span className="rounded-full bg-white px-2 py-0.5 text-[11px] font-medium text-slate-500 border border-slate-200">
                     opsional
@@ -871,7 +858,7 @@ export const Bagian0Form: React.FC<Bagian0FormProps> = ({
                       onChange((prev) => ({ ...prev, deskripsiSingkat: e.target.value }))
                     }
                     placeholder="Apa isi materi ini? 2-3 kalimat."
-                    className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#1E3A8A] focus:outline-none focus:ring-2 focus:ring-blue-900/15"
+                    className="field mt-1"
                   />
                   <p className="mt-1 text-xs text-slate-500">
                     Ikhtisar materi; juga memperkaya rekomendasi AI. (maks. 500 karakter)
@@ -891,7 +878,7 @@ export const Bagian0Form: React.FC<Bagian0FormProps> = ({
                       onChange((prev) => ({ ...prev, tujuanUmum: e.target.value }))
                     }
                     placeholder="Apa yang ingin dicapai peserta setelah mengikuti materi ini?"
-                    className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#1E3A8A] focus:outline-none focus:ring-2 focus:ring-blue-900/15"
+                    className="field mt-1"
                   />
                   <p className="mt-1 text-xs text-slate-500">
                     Arah capaian utama pembinaan; memperkaya rekomendasi AI. (maks. 500 karakter)
@@ -911,7 +898,7 @@ export const Bagian0Form: React.FC<Bagian0FormProps> = ({
                       onChange((prev) => ({ ...prev, konteksKebutuhan: e.target.value }))
                     }
                     placeholder="Mengapa materi ini diperlukan sekarang? (opsional)"
-                    className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#1E3A8A] focus:outline-none focus:ring-2 focus:ring-blue-900/15"
+                    className="field mt-1"
                   />
                   <p className="mt-1 text-xs text-slate-500">Latar belakang urgensi materi saat ini.</p>
                 </div>
@@ -929,7 +916,7 @@ export const Bagian0Form: React.FC<Bagian0FormProps> = ({
                       onChange((prev) => ({ ...prev, hasilDiharapkan: e.target.value }))
                     }
                     placeholder="Perubahan nyata apa yang diharapkan pada peserta? (opsional)"
-                    className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#1E3A8A] focus:outline-none focus:ring-2 focus:ring-blue-900/15"
+                    className="field mt-1"
                   />
                   <p className="mt-1 text-xs text-slate-500">Dampak konkret pasca-pembinaan.</p>
                 </div>
@@ -968,7 +955,7 @@ export const Bagian0Form: React.FC<Bagian0FormProps> = ({
             </details>
 
             {/* Kelompok D - Rujukan & Mandat */}
-            <details open={Boolean(previewD) || Boolean(previewDError)} className="group rounded-xl border border-slate-200 bg-slate-50/40 p-4">
+            <details open={Boolean(previewD) || Boolean(previewDError)} className="group rounded-lg border border-slate-200 bg-slate-50/40 p-4">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-2 text-sm font-semibold text-slate-900">
                 <span>Kelompok D · Rujukan & Mandat</span>
                 <div className="flex items-center gap-2">
@@ -981,9 +968,9 @@ export const Bagian0Form: React.FC<Bagian0FormProps> = ({
                       e.stopPropagation();
                       handleSuggestLookupGroup('D');
                     }}
-                    className="inline-flex items-center gap-1 rounded-md border border-amber-300 bg-amber-50 px-2 py-0.5 text-[11px] font-medium text-amber-900 hover:bg-amber-100 disabled:cursor-not-allowed disabled:opacity-50"
+                    className="inline-flex items-center gap-1 rounded-md border border-slate-300 bg-white px-2 py-0.5 text-[11px] font-medium text-slate-700 transition-colors hover:border-gpib-blue hover:text-gpib-blue disabled:cursor-not-allowed disabled:opacity-50"
                   >
-                    ✨ Saran AI
+                    Saran AI
                   </button>
                   <span className="rounded-full bg-white px-2 py-0.5 text-[11px] font-medium text-slate-500 border border-slate-200">
                     opsional
@@ -1004,9 +991,9 @@ export const Bagian0Form: React.FC<Bagian0FormProps> = ({
                       return (
                         <label
                           key={opt}
-                          className={`inline-flex cursor-pointer items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs transition-colors ${
+                          className={`inline-flex cursor-pointer items-center gap-1.5 rounded-md border px-3 py-1.5 text-xs transition-colors ${
                             checked
-                              ? 'border-[#1E3A8A] bg-blue-950/[0.04] font-semibold text-slate-900'
+                              ? 'border-gpib-blue bg-gpib-blue-dark/[0.04] font-semibold text-slate-900'
                               : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300'
                           }`}
                         >
@@ -1019,7 +1006,7 @@ export const Bagian0Form: React.FC<Bagian0FormProps> = ({
                                 sumberRujukan: toggleArrayItem(prev.sumberRujukan, opt),
                               }))
                             }
-                            className="h-3.5 w-3.5 accent-[#1E3A8A]"
+                            className="h-3.5 w-3.5 accent-gpib-blue"
                           />
                           <span>{opt}</span>
                         </label>
@@ -1042,7 +1029,7 @@ export const Bagian0Form: React.FC<Bagian0FormProps> = ({
                         onChange((prev) => ({ ...prev, kodeKatalog2021: e.target.value }))
                       }
                       placeholder="Contoh: K21-F4"
-                      className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#1E3A8A] focus:outline-none focus:ring-2 focus:ring-blue-900/15"
+                      className="field mt-1"
                     />
                     <p className="mt-1 text-xs text-slate-500">Kode pada Katalog 2021 bila ada.</p>
                   </div>
@@ -1058,7 +1045,7 @@ export const Bagian0Form: React.FC<Bagian0FormProps> = ({
                       value={form.mandat ?? ''}
                       onChange={(e) => onChange((prev) => ({ ...prev, mandat: e.target.value }))}
                       placeholder="Contoh: Arahan MS 28 Okt 2026"
-                      className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#1E3A8A] focus:outline-none focus:ring-2 focus:ring-blue-900/15"
+                      className="field mt-1"
                     />
                     <p className="mt-1 text-xs text-slate-500">Dasar penugasan atau keputusan sidang.</p>
                   </div>
@@ -1073,7 +1060,7 @@ export const Bagian0Form: React.FC<Bagian0FormProps> = ({
                       {GELOMBANG_OPTIONS.map((opt) => (
                         <label
                           key={opt.value}
-                          className="flex cursor-pointer items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs text-slate-700 hover:border-slate-300"
+                          className="flex cursor-pointer items-center gap-2 rounded-md border border-slate-200 bg-white px-3 py-2 text-xs text-slate-700 hover:border-slate-300"
                         >
                           <input
                             type="radio"
@@ -1083,7 +1070,7 @@ export const Bagian0Form: React.FC<Bagian0FormProps> = ({
                             onChange={() =>
                               onChange((prev) => ({ ...prev, gelombang: opt.value }))
                             }
-                            className="h-3.5 w-3.5 accent-[#1E3A8A]"
+                            className="h-3.5 w-3.5 accent-gpib-blue"
                           />
                           <span>{opt.label}</span>
                         </label>
@@ -1099,7 +1086,7 @@ export const Bagian0Form: React.FC<Bagian0FormProps> = ({
                       {OUTPUT_GELOMBANG_OPTIONS.map((opt) => (
                         <label
                           key={opt}
-                          className="flex cursor-pointer items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs text-slate-700 hover:border-slate-300"
+                          className="flex cursor-pointer items-center gap-2 rounded-md border border-slate-200 bg-white px-3 py-2 text-xs text-slate-700 hover:border-slate-300"
                         >
                           <input
                             type="radio"
@@ -1109,7 +1096,7 @@ export const Bagian0Form: React.FC<Bagian0FormProps> = ({
                             onChange={() =>
                               onChange((prev) => ({ ...prev, outputGelombang: opt }))
                             }
-                            className="h-3.5 w-3.5 accent-[#1E3A8A]"
+                            className="h-3.5 w-3.5 accent-gpib-blue"
                           />
                           <span>{opt}</span>
                         </label>
@@ -1147,7 +1134,7 @@ export const Bagian0Form: React.FC<Bagian0FormProps> = ({
             </details>
 
             {/* Kelompok E - Siklus Bina: Empat Rumah */}
-            <details open={Boolean(previewE) || Boolean(previewEError)} className="group rounded-xl border border-slate-200 bg-slate-50/40 p-4">
+            <details open={Boolean(previewE) || Boolean(previewEError)} className="group rounded-lg border border-slate-200 bg-slate-50/40 p-4">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-2 text-sm font-semibold text-slate-900">
                 <span>Kelompok E · Siklus Bina: Empat Rumah</span>
                 <div className="flex items-center gap-2">
@@ -1160,9 +1147,9 @@ export const Bagian0Form: React.FC<Bagian0FormProps> = ({
                       e.stopPropagation();
                       handleSuggestLookupGroup('E');
                     }}
-                    className="inline-flex items-center gap-1 rounded-md border border-amber-300 bg-amber-50 px-2 py-0.5 text-[11px] font-medium text-amber-900 hover:bg-amber-100 disabled:cursor-not-allowed disabled:opacity-50"
+                    className="inline-flex items-center gap-1 rounded-md border border-slate-300 bg-white px-2 py-0.5 text-[11px] font-medium text-slate-700 transition-colors hover:border-gpib-blue hover:text-gpib-blue disabled:cursor-not-allowed disabled:opacity-50"
                   >
-                    ✨ Saran AI
+                    Saran AI
                   </button>
                   <span className="rounded-full bg-white px-2 py-0.5 text-[11px] font-medium text-slate-500 border border-slate-200">
                     opsional
@@ -1180,9 +1167,9 @@ export const Bagian0Form: React.FC<Bagian0FormProps> = ({
                       return (
                         <label
                           key={opt}
-                          className={`flex cursor-pointer items-center gap-2 rounded-lg border px-3 py-2 text-xs transition-colors ${
+                          className={`flex cursor-pointer items-center gap-2 rounded-md border px-3 py-2 text-xs transition-colors ${
                             checked
-                              ? 'border-[#1E3A8A] bg-blue-950/[0.04] font-medium text-slate-900'
+                              ? 'border-gpib-blue bg-gpib-blue-dark/[0.04] font-medium text-slate-900'
                               : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300'
                           }`}
                         >
@@ -1195,7 +1182,7 @@ export const Bagian0Form: React.FC<Bagian0FormProps> = ({
                                 rumahTerlibat: toggleArrayItem(prev.rumahTerlibat, opt),
                               }))
                             }
-                            className="h-3.5 w-3.5 accent-[#1E3A8A]"
+                            className="h-3.5 w-3.5 accent-gpib-blue"
                           />
                           <span>{opt}</span>
                         </label>
@@ -1215,9 +1202,9 @@ export const Bagian0Form: React.FC<Bagian0FormProps> = ({
                         return (
                           <label
                             key={opt}
-                            className={`inline-flex cursor-pointer items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs transition-colors ${
+                            className={`inline-flex cursor-pointer items-center gap-1.5 rounded-md border px-3 py-1.5 text-xs transition-colors ${
                               checked
-                                ? 'border-[#1E3A8A] bg-blue-950/[0.04] font-medium text-slate-900'
+                                ? 'border-gpib-blue bg-gpib-blue-dark/[0.04] font-medium text-slate-900'
                                 : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300'
                             }`}
                           >
@@ -1230,7 +1217,7 @@ export const Bagian0Form: React.FC<Bagian0FormProps> = ({
                                   bentukKegiatan: toggleArrayItem(prev.bentukKegiatan, opt),
                                 }))
                               }
-                              className="h-3.5 w-3.5 accent-[#1E3A8A]"
+                              className="h-3.5 w-3.5 accent-gpib-blue"
                             />
                             <span>{opt}</span>
                           </label>
@@ -1250,7 +1237,7 @@ export const Bagian0Form: React.FC<Bagian0FormProps> = ({
                       value={form.durasi ?? ''}
                       onChange={(e) => onChange((prev) => ({ ...prev, durasi: e.target.value }))}
                       placeholder="Contoh: 4 sesi @ 90 menit + 1 proyek refleksi"
-                      className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#1E3A8A] focus:outline-none focus:ring-2 focus:ring-blue-900/15"
+                      className="field mt-1"
                     />
                     <p className="mt-1 text-xs text-slate-500">Perkiraan durasi dan pola sesi.</p>
                   </div>
@@ -1266,9 +1253,9 @@ export const Bagian0Form: React.FC<Bagian0FormProps> = ({
                       return (
                         <label
                           key={opt}
-                          className={`inline-flex cursor-pointer items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs transition-colors ${
+                          className={`inline-flex cursor-pointer items-center gap-1.5 rounded-md border px-3 py-1.5 text-xs transition-colors ${
                             checked
-                              ? 'border-[#1E3A8A] bg-blue-950/[0.04] font-medium text-slate-900'
+                              ? 'border-gpib-blue bg-gpib-blue-dark/[0.04] font-medium text-slate-900'
                               : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300'
                           }`}
                         >
@@ -1281,7 +1268,7 @@ export const Bagian0Form: React.FC<Bagian0FormProps> = ({
                                 limaArea: toggleArrayItem(prev.limaArea, opt),
                               }))
                             }
-                            className="h-3.5 w-3.5 accent-[#1E3A8A]"
+                            className="h-3.5 w-3.5 accent-gpib-blue"
                           />
                           <span>{opt}</span>
                         </label>
@@ -1319,7 +1306,7 @@ export const Bagian0Form: React.FC<Bagian0FormProps> = ({
             </details>
 
             {/* Kelompok F - Identitas Kelompok Tambahan */}
-            <details className="group rounded-xl border border-slate-200 bg-slate-50/40 p-4">
+            <details className="group rounded-lg border border-slate-200 bg-slate-50/40 p-4">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-2 text-sm font-semibold text-slate-900">
                 <span>Kelompok F · Identitas Kelompok (Tambahan)</span>
                 <span className="rounded-full bg-white px-2 py-0.5 text-[11px] font-medium text-slate-500 border border-slate-200">
@@ -1338,7 +1325,7 @@ export const Bagian0Form: React.FC<Bagian0FormProps> = ({
                     onChange={(e) =>
                       onChange((prev) => ({ ...prev, tanggalPengisian: e.target.value }))
                     }
-                    className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-[#1E3A8A] focus:outline-none focus:ring-2 focus:ring-blue-900/15"
+                    className="field mt-1"
                   />
                   <p className="mt-1 text-xs text-slate-500">Tanggal penyusunan draft di lokakarya.</p>
                 </div>
@@ -1351,7 +1338,7 @@ export const Bagian0Form: React.FC<Bagian0FormProps> = ({
                     {SESI_LOKAKARYA_OPTIONS.map((opt) => (
                       <label
                         key={opt}
-                        className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs text-slate-700 hover:border-slate-300"
+                        className="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-slate-200 bg-white px-3 py-2 text-xs text-slate-700 hover:border-slate-300"
                       >
                         <input
                           type="radio"
@@ -1361,7 +1348,7 @@ export const Bagian0Form: React.FC<Bagian0FormProps> = ({
                           onChange={() =>
                             onChange((prev) => ({ ...prev, sesiLokakarya: opt }))
                           }
-                          className="h-3.5 w-3.5 accent-[#1E3A8A]"
+                          className="h-3.5 w-3.5 accent-gpib-blue"
                         />
                         <span>{opt}</span>
                       </label>

@@ -118,8 +118,8 @@ export const Langkah5Form: React.FC<Langkah5FormProps> = ({
     <div className="space-y-8">
       <div className="border-b border-slate-200 pb-4">
         <p className="text-xs font-medium text-slate-500">Langkah 5 dari 5 · Usulan & Finalisasi</p>
-        <h2 className="mt-1 font-display text-2xl font-semibold text-slate-900">
-          Tim Penulis & Pengajuan Form
+        <h2 className="mt-1 text-xl tracking-tight font-semibold text-slate-900">
+          Tim Penulis & Pengajuan Materi
         </h2>
         <p className="mt-1.5 text-sm text-slate-600">
           Usulkan maksimal 3 orang Tim Penulis (minimal 1 orang) beserta narasumber pendamping
@@ -130,7 +130,7 @@ export const Langkah5Form: React.FC<Langkah5FormProps> = ({
       {isSubmitted && (
         <div
           role="status"
-          className="flex flex-col justify-between gap-4 rounded-xl border border-emerald-200 bg-emerald-50 p-5 sm:flex-row sm:items-center"
+          className="flex flex-col justify-between gap-4 rounded-lg border border-emerald-200 bg-emerald-50 p-5 sm:flex-row sm:items-center"
         >
           <div className="flex items-start gap-3">
             <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-700" aria-hidden="true" />
@@ -150,7 +150,7 @@ export const Langkah5Form: React.FC<Langkah5FormProps> = ({
             <button
               type="button"
               onClick={() => downloadFormPdf(form)}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-800 px-3.5 py-2 text-xs font-medium text-white hover:bg-emerald-900 whitespace-nowrap"
+              className="btn-primary px-3.5 py-2 text-xs"
             >
               <FileDown className="h-3.5 w-3.5" aria-hidden="true" />
               Unduh PDF
@@ -158,7 +158,7 @@ export const Langkah5Form: React.FC<Langkah5FormProps> = ({
             <button
               type="button"
               onClick={() => downloadFormJson(form)}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-300 bg-white px-3.5 py-2 text-xs font-medium text-emerald-900 hover:bg-emerald-100/50 whitespace-nowrap"
+              className="btn-secondary px-3.5 py-2 text-xs"
             >
               <Download className="h-3.5 w-3.5" aria-hidden="true" />
               Ekspor JSON
@@ -199,7 +199,7 @@ export const Langkah5Form: React.FC<Langkah5FormProps> = ({
                         handleWriterChange(role.peran, 'nama', e.target.value)
                       }
                       placeholder="Nama calon penulis"
-                      className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-[#1E3A8A] focus:outline-none focus:ring-2 focus:ring-blue-900/15"
+                      className="field mt-1"
                     />
                   </div>
                   <div>
@@ -217,7 +217,7 @@ export const Langkah5Form: React.FC<Langkah5FormProps> = ({
                         handleWriterChange(role.peran, 'asal', e.target.value)
                       }
                       placeholder="Contoh: GPIB Immanuel Jakarta"
-                      className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-[#1E3A8A] focus:outline-none focus:ring-2 focus:ring-blue-900/15"
+                      className="field mt-1"
                     />
                   </div>
                 </div>
@@ -255,7 +255,7 @@ export const Langkah5Form: React.FC<Langkah5FormProps> = ({
               value={form.step5.narasumber.keahlian}
               onChange={(e) => handleNarasumberChange('keahlian', e.target.value)}
               placeholder="Contoh: Teologi Pastoral"
-              className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-[#1E3A8A] focus:outline-none focus:ring-2 focus:ring-blue-900/15"
+              className="field mt-1"
             />
           </div>
           <div>
@@ -271,7 +271,7 @@ export const Langkah5Form: React.FC<Langkah5FormProps> = ({
               value={form.step5.narasumber.nama}
               onChange={(e) => handleNarasumberChange('nama', e.target.value)}
               placeholder="Nama lengkap"
-              className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-[#1E3A8A] focus:outline-none focus:ring-2 focus:ring-blue-900/15"
+              className="field mt-1"
             />
           </div>
           <div>
@@ -287,7 +287,7 @@ export const Langkah5Form: React.FC<Langkah5FormProps> = ({
               value={form.step5.narasumber.asal}
               onChange={(e) => handleNarasumberChange('asal', e.target.value)}
               placeholder="Jemaat / Lembaga"
-              className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-[#1E3A8A] focus:outline-none focus:ring-2 focus:ring-blue-900/15"
+              className="field mt-1"
             />
           </div>
         </div>
@@ -296,7 +296,7 @@ export const Langkah5Form: React.FC<Langkah5FormProps> = ({
       {/* Checklist Komposisi Tim */}
       <section
         aria-labelledby="checklist-heading"
-        className="rounded-xl border border-slate-200 bg-slate-50 p-5 space-y-3"
+        className="rounded-lg border border-slate-200 bg-slate-50 p-5 space-y-3"
       >
         <h3 id="checklist-heading" className="text-sm font-semibold text-slate-900">
           Checklist Keseimbangan Tim Penulis
@@ -305,13 +305,13 @@ export const Langkah5Form: React.FC<Langkah5FormProps> = ({
           {CHECKLIST_ITEMS.map((item) => (
             <label
               key={item.key}
-              className="flex cursor-pointer items-center gap-2.5 rounded-lg border border-slate-200 bg-white px-3.5 py-2.5 text-xs font-medium text-slate-800 hover:border-slate-300"
+              className="flex cursor-pointer items-center gap-2.5 rounded-md border border-slate-200 bg-white px-3.5 py-2.5 text-xs font-medium text-slate-800 hover:border-slate-300"
             >
               <input
                 type="checkbox"
                 checked={Boolean(form.step5.checklist[item.key])}
                 onChange={() => handleChecklistToggle(item.key)}
-                className="h-4 w-4 accent-[#1E3A8A]"
+                className="h-4 w-4 accent-gpib-blue"
               />
               <span>{item.label}</span>
             </label>
@@ -320,10 +320,10 @@ export const Langkah5Form: React.FC<Langkah5FormProps> = ({
       </section>
 
       {/* Final Submit & Export Bar */}
-      <section className="flex flex-col justify-between gap-4 rounded-xl border border-slate-200 bg-white p-5 sm:flex-row sm:items-center">
+      <section className="flex flex-col justify-between gap-4 rounded-lg border border-slate-200 bg-white p-5 sm:flex-row sm:items-center">
         <div>
           <p className="text-sm font-semibold text-slate-900">
-            Siap mengajukan form hasil kerja kelompok?
+            Siap mengajukan materi hasil kerja kelompok?
           </p>
           <p className="mt-0.5 text-xs text-slate-500">
             Sistem akan memvalidasi Bagian 0 s/d Langkah 5, mengubah status ke Submitted, dan Anda
@@ -335,7 +335,7 @@ export const Langkah5Form: React.FC<Langkah5FormProps> = ({
           <button
             type="button"
             onClick={() => downloadFormPdf(form)}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-xs font-medium text-slate-800 hover:bg-slate-50 whitespace-nowrap"
+            className="btn-secondary px-3.5 py-2.5 text-sm"
           >
             <FileDown className="h-4 w-4 text-slate-600" aria-hidden="true" />
             Pratinjau PDF
@@ -344,14 +344,14 @@ export const Langkah5Form: React.FC<Langkah5FormProps> = ({
             type="button"
             disabled={submitting}
             onClick={onSubmitForm}
-            className="inline-flex items-center gap-2 rounded-lg bg-[#1E3A8A] px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#172554] disabled:opacity-50 whitespace-nowrap"
+            className="btn-primary px-5 py-2.5"
           >
             <Send className="h-4 w-4" aria-hidden="true" />
             {submitting
               ? 'Mengajukan...'
               : isSubmitted
-              ? 'Perbarui & Submit Ulang'
-              : 'Submit Form'}
+              ? 'Perbarui Pengajuan'
+              : 'Ajukan Materi'}
           </button>
         </div>
       </section>

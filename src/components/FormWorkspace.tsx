@@ -450,7 +450,7 @@ export const FormWorkspace: React.FC<FormWorkspaceProps> = ({
       };
       setForm(finalized);
       await persistForm(finalized, true);
-      onNotify('Form Kerja Kelompok berhasil disubmit dan siap diekspor ke PDF/JSON.', 'success');
+      onNotify('Materi berhasil diajukan dan siap diekspor ke PDF/JSON.', 'success');
     } finally {
       setSubmitting(false);
     }
@@ -493,7 +493,7 @@ export const FormWorkspace: React.FC<FormWorkspaceProps> = ({
             <button
               type="button"
               onClick={onBackToDashboard}
-              className="inline-flex items-center gap-1 font-medium text-slate-700 hover:text-[#1E3A8A]"
+              className="inline-flex items-center gap-1 font-medium text-slate-700 hover:text-gpib-blue"
             >
               <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
               Kembali ke Daftar
@@ -501,7 +501,7 @@ export const FormWorkspace: React.FC<FormWorkspaceProps> = ({
             <span aria-hidden="true" className="text-slate-300">
               /
             </span>
-            <span className="font-mono font-semibold text-[#1E3A8A]">
+            <span className="font-mono font-semibold text-gpib-blue">
               {form.kode || 'BARU'}
             </span>
             <span aria-hidden="true" className="text-slate-300">
@@ -537,7 +537,7 @@ export const FormWorkspace: React.FC<FormWorkspaceProps> = ({
             <span className="inline-flex items-center gap-1.5 text-slate-500">
               {saveState === 'saving' && (
                 <>
-                  <Loader2 className="h-3.5 w-3.5 animate-spin text-[#1E3A8A]" />
+                  <Loader2 className="h-3.5 w-3.5 animate-spin text-gpib-blue" />
                   Menyimpan...
                 </>
               )}
@@ -576,7 +576,7 @@ export const FormWorkspace: React.FC<FormWorkspaceProps> = ({
         {validationErrors.length > 0 && (
           <div
             role="alert"
-            className="mb-6 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-950"
+            className="mb-6 rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-950"
           >
             <div className="flex items-start gap-2.5">
               <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-red-700" aria-hidden="true" />
@@ -595,7 +595,7 @@ export const FormWorkspace: React.FC<FormWorkspaceProps> = ({
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
           {/* Form Area: 65% (8 of 12 cols) */}
           <div className="lg:col-span-8">
-            <div className="rounded-xl border border-slate-200 bg-white p-6 sm:p-8">
+            <div className="rounded-lg border border-slate-200 bg-white p-6 sm:p-8">
               {currentStep === 0 && (
                 <Bagian0Form
                   form={form}
@@ -673,7 +673,7 @@ export const FormWorkspace: React.FC<FormWorkspaceProps> = ({
             type="button"
             disabled={currentStep === 0}
             onClick={() => void goToStep(currentStep - 1)}
-            className="inline-flex items-center gap-1 rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-xs font-medium text-slate-800 transition-colors hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40 whitespace-nowrap shrink-0 sm:gap-1.5 sm:px-3.5 sm:text-sm"
+            className="btn-secondary px-2.5 py-2 text-xs sm:px-3.5 sm:text-sm"
           >
             <ArrowLeft className="h-3.5 w-3.5 sm:h-4 sm:w-4" aria-hidden="true" />
             Sebelumnya
@@ -683,7 +683,7 @@ export const FormWorkspace: React.FC<FormWorkspaceProps> = ({
             <button
               type="button"
               onClick={() => void persistForm(form, false)}
-              className="inline-flex items-center gap-1 rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-xs font-medium text-slate-800 transition-colors hover:bg-slate-50 whitespace-nowrap shrink-0 sm:gap-1.5 sm:px-3.5 sm:text-sm"
+              className="btn-secondary px-2.5 py-2 text-xs sm:px-3.5 sm:text-sm"
             >
               <Save className="h-3.5 w-3.5 text-slate-600 sm:h-4 sm:w-4" aria-hidden="true" />
               <span className="hidden sm:inline">Simpan Draft</span>
@@ -694,7 +694,7 @@ export const FormWorkspace: React.FC<FormWorkspaceProps> = ({
               <button
                 type="button"
                 onClick={() => void goToStep(currentStep + 1)}
-                className="inline-flex items-center gap-1 rounded-lg bg-[#1E3A8A] px-3 py-2 text-xs font-medium text-white transition-colors hover:bg-[#172554] whitespace-nowrap shrink-0 sm:gap-1.5 sm:px-4 sm:text-sm"
+                className="btn-primary px-3 py-2 text-xs sm:px-4 sm:text-sm"
               >
                 Selanjutnya
                 <ArrowRight className="h-3.5 w-3.5 sm:h-4 sm:w-4" aria-hidden="true" />

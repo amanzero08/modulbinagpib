@@ -272,7 +272,7 @@ export default function App() {
           {toasts.map((toast) => (
             <div
               key={toast.id}
-              className={`flex items-start gap-2.5 rounded-lg border px-4 py-3 text-xs font-medium shadow-md ${
+              className={`flex items-start gap-2.5 rounded-md border px-4 py-3 text-xs font-medium shadow-md ${
                 toast.variant === 'success'
                   ? 'border-emerald-200 bg-emerald-50 text-emerald-950'
                   : toast.variant === 'error'
@@ -285,7 +285,7 @@ export default function App() {
               ) : toast.variant === 'error' ? (
                 <XCircle className="mt-0.5 h-4 w-4 shrink-0 text-red-700" />
               ) : (
-                <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#1E3A8A]" />
+                <Info className="mt-0.5 h-4 w-4 shrink-0 text-gpib-blue" />
               )}
               <span className="flex-1 leading-relaxed">{toast.text}</span>
               <button

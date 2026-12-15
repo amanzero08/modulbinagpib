@@ -5,7 +5,6 @@ import {
   Loader2,
   RefreshCw,
   ShieldCheck,
-  Sparkles,
   XCircle,
 } from 'lucide-react';
 import {
@@ -83,11 +82,11 @@ export const AiAssistantPanel: React.FC<AiAssistantPanelProps> = ({
       className="space-y-6 lg:sticky lg:top-24"
     >
       {/* Recommendations Card */}
-      <section className="rounded-xl border border-slate-200 bg-white p-5">
+      <section className="rounded-lg border border-slate-200 bg-white p-5">
         <div className="flex items-start justify-between gap-3 border-b border-slate-200 pb-3.5">
           <div>
             <p className="text-xs font-medium text-slate-500">Asisten AI Gemini</p>
-            <h2 className="mt-0.5 font-display text-lg font-semibold text-slate-900">
+            <h2 className="mt-0.5 text-lg font-semibold text-slate-900">
               {supportsRecommend
                 ? STEP_RECOMMENDATION_TITLES[currentStep]
                 : 'Panduan Tahap Ini'}
@@ -98,13 +97,11 @@ export const AiAssistantPanel: React.FC<AiAssistantPanelProps> = ({
               type="button"
               disabled={loadingRecommendations}
               onClick={onFetchRecommendations}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-800 transition-colors hover:border-[#1E3A8A] hover:text-[#1E3A8A] disabled:opacity-50 whitespace-nowrap shrink-0"
+              className="btn-secondary px-3 py-1.5 text-xs"
             >
               {loadingRecommendations ? (
                 <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
-              ) : (
-                <Sparkles className="h-3.5 w-3.5 text-amber-600" aria-hidden="true" />
-              )}
+              ) : null}
               {recommendations.length > 0 ? 'Perbarui' : 'Minta Saran AI'}
             </button>
           )}
@@ -112,8 +109,8 @@ export const AiAssistantPanel: React.FC<AiAssistantPanelProps> = ({
 
         <div className="mt-4">
           {supportsRecommend && hasEnrichedContext && (
-            <div className="mb-3 inline-flex items-center gap-1.5 rounded-full border border-amber-200 bg-amber-50 px-2.5 py-1 text-[11px] font-medium text-amber-800">
-              <span>✨ Rekomendasi diperkaya dengan deskripsi materi</span>
+            <div className="mb-3 inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1 text-[11px] font-medium text-slate-600">
+              <span>Rekomendasi diperkaya dengan deskripsi materi</span>
             </div>
           )}
           {!supportsRecommend ? (
@@ -151,7 +148,7 @@ export const AiAssistantPanel: React.FC<AiAssistantPanelProps> = ({
           ) : recommendationError ? (
             <div
               role="alert"
-              className="rounded-lg border border-amber-200 bg-amber-50 p-3.5 text-xs text-amber-950"
+              className="rounded-md border border-amber-200 bg-amber-50 p-3.5 text-xs text-amber-950"
             >
               <p className="font-semibold">AI Sedang Tidak Tersedia</p>
               <p className="mt-1 leading-relaxed text-amber-900">{recommendationError}</p>
@@ -178,7 +175,7 @@ export const AiAssistantPanel: React.FC<AiAssistantPanelProps> = ({
                         <p className="text-xs font-medium text-slate-500">
                           #{rec.rank} · {resolved.codeLabel}
                           {resolved.profilId ? ` · Profil ${resolved.profilId}` : ''} ·{' '}
-                          <span className="font-mono font-semibold text-[#1E3A8A] tabular-nums">
+                          <span className="font-mono font-semibold text-gpib-blue tabular-nums">
                             {rec.score}%
                           </span>
                         </p>
@@ -196,7 +193,7 @@ export const AiAssistantPanel: React.FC<AiAssistantPanelProps> = ({
                         className={`rounded-md px-2.5 py-1.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
                           alreadyPicked
                             ? 'bg-emerald-50 text-emerald-800'
-                            : 'border border-slate-300 bg-white text-slate-800 hover:border-[#1E3A8A] hover:text-[#1E3A8A] disabled:opacity-40'
+                            : 'border border-slate-300 bg-white text-slate-800 hover:border-gpib-blue hover:text-gpib-blue disabled:opacity-40'
                         }`}
                       >
                         {alreadyPicked ? 'Terpilih' : 'Pilih'}
@@ -211,13 +208,13 @@ export const AiAssistantPanel: React.FC<AiAssistantPanelProps> = ({
       </section>
 
       {/* Crosscheck Konsistensi Card */}
-      <section className="rounded-xl border border-slate-200 bg-white p-5">
+      <section className="rounded-lg border border-slate-200 bg-white p-5">
         <div className="flex items-start justify-between gap-3 border-b border-slate-200 pb-3.5">
           <div>
             <p className="text-xs font-medium text-slate-500">
               {crosscheck.source === 'ai' ? 'Audit AI Gemini' : 'Validasi Struktural Langsung'}
             </p>
-            <h2 className="mt-0.5 font-display text-lg font-semibold text-slate-900">
+            <h2 className="mt-0.5 text-lg font-semibold text-slate-900">
               Crosscheck Konsistensi
             </h2>
           </div>
@@ -225,7 +222,7 @@ export const AiAssistantPanel: React.FC<AiAssistantPanelProps> = ({
             type="button"
             disabled={loadingCrosscheck}
             onClick={onRunAiCrosscheck}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-800 transition-colors hover:border-[#1E3A8A] hover:text-[#1E3A8A] disabled:opacity-50 whitespace-nowrap shrink-0"
+            className="btn-secondary px-3 py-1.5 text-xs"
           >
             {loadingCrosscheck ? (
               <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
@@ -237,11 +234,6 @@ export const AiAssistantPanel: React.FC<AiAssistantPanelProps> = ({
         </div>
 
         <div className="mt-4">
-          {supportsRecommend && hasEnrichedContext && (
-            <div className="mb-3 inline-flex items-center gap-1.5 rounded-full border border-amber-200 bg-amber-50 px-2.5 py-1 text-[11px] font-medium text-amber-800">
-              <span>✨ Rekomendasi diperkaya dengan deskripsi materi</span>
-            </div>
-          )}
           <div className="flex items-baseline justify-between">
             <span className="text-xs font-medium text-slate-600">Skor Keseluruhan</span>
             <span
@@ -270,7 +262,7 @@ export const AiAssistantPanel: React.FC<AiAssistantPanelProps> = ({
           </div>
 
           {crosscheckError && (
-            <p className="mt-3 rounded-lg border border-amber-200 bg-amber-50 p-2.5 text-xs text-amber-900">
+            <p className="mt-3 rounded-md border border-amber-200 bg-amber-50 p-2.5 text-xs text-amber-900">
               {crosscheckError}
             </p>
           )}

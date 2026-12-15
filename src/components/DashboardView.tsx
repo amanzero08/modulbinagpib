@@ -100,9 +100,9 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
             <button
               type="button"
               onClick={() => void install()}
-              className="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-medium text-slate-800 transition-colors hover:bg-slate-50 whitespace-nowrap shrink-0"
+              className="btn-secondary px-4 py-2.5"
             >
-              <Download className="h-4 w-4 text-[#1E3A8A]" aria-hidden="true" />
+              <Download className="h-4 w-4 text-gpib-blue" aria-hidden="true" />
               Pasang Aplikasi Desktop
             </button>
           )}
@@ -122,19 +122,19 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
         </div>
         <div className="px-4 py-2">
           <p className="text-xs font-medium text-slate-500">Draft Aktif</p>
-          <p className="mt-1 font-mono text-2xl font-semibold text-amber-700 tabular-nums">
+          <p className="mt-1 font-mono text-2xl font-semibold text-slate-900 tabular-nums">
             {stats.draft}
           </p>
         </div>
         <div className="px-4 py-2">
           <p className="text-xs font-medium text-slate-500">Telah Disubmit</p>
-          <p className="mt-1 font-mono text-2xl font-semibold text-emerald-700 tabular-nums">
+          <p className="mt-1 font-mono text-2xl font-semibold text-slate-900 tabular-nums">
             {stats.submitted}
           </p>
         </div>
         <div className="px-4 py-2">
           <p className="text-xs font-medium text-slate-500">Rata-rata Konsistensi</p>
-          <p className="mt-1 font-mono text-2xl font-semibold text-[#1E3A8A] tabular-nums">
+          <p className="mt-1 font-mono text-2xl font-semibold text-slate-900 tabular-nums">
             {stats.avgScore}%
           </p>
         </div>
@@ -153,7 +153,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Cari kode modul (F4), nama materi, atau anggota tim..."
-            className="w-full rounded-lg border border-slate-300 bg-white py-2 pl-9 pr-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#1E3A8A] focus:outline-none focus:ring-2 focus:ring-blue-900/15"
+            className="field py-2 pl-9 pr-3"
           />
         </div>
 
@@ -161,7 +161,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
           <div
             role="group"
             aria-label="Filter jalur materi"
-            className="flex items-center gap-1 rounded-lg bg-slate-100 p-1"
+            className="flex items-center gap-1 rounded-md bg-slate-100 p-1"
           >
             {JALUR_OPTIONS.map((jalur) => (
               <button
@@ -182,7 +182,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
           <div
             role="group"
             aria-label="Filter status pengajuan"
-            className="flex items-center gap-1 rounded-lg bg-slate-100 p-1"
+            className="flex items-center gap-1 rounded-md bg-slate-100 p-1"
           >
             {(
               [
@@ -209,7 +209,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
       </section>
 
       {/* Form List Table (Desktop-First High Density) */}
-      <section className="mt-6 overflow-hidden rounded-xl border border-slate-200 bg-white">
+      <section className="mt-6 overflow-hidden rounded-lg border border-slate-200 bg-white">
         {loading ? (
           <div className="divide-y divide-slate-200 p-6">
             {[1, 2, 3].map((row) => (
@@ -225,7 +225,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
         ) : filteredForms.length === 0 ? (
           <div className="flex flex-col items-center justify-center px-6 py-16 text-center">
             <FileText className="h-10 w-10 text-slate-300" aria-hidden="true" />
-            <h2 className="mt-4 font-display text-lg font-semibold text-slate-900">
+            <h2 className="mt-4 text-lg font-semibold text-slate-900">
               Belum ada materi yang cocok
             </h2>
             <p className="mt-1 max-w-md text-sm text-slate-500">
@@ -235,7 +235,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
             <button
               type="button"
               onClick={onCreateNew}
-              className="mt-5 inline-flex items-center gap-2 rounded-lg bg-[#1E3A8A] px-4 py-2 text-sm font-medium text-white hover:bg-[#172554]"
+              className="btn-primary mt-5"
             >
               <Plus className="h-4 w-4" aria-hidden="true" />
               Buat Materi Pertama
@@ -245,7 +245,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
           <div className="overflow-x-auto">
             <table className="w-full border-collapse text-left text-sm">
               <thead>
-                <tr className="border-b border-slate-200 bg-slate-50 text-xs font-semibold text-slate-600">
+                <tr className="border-b border-slate-200 bg-slate-50 text-[11px] font-semibold tracking-wider text-slate-500 uppercase">
                   <th className="px-5 py-3.5">Kode & Materi</th>
                   <th className="px-4 py-3.5">Jalur & Status Materi</th>
                   <th className="px-4 py-3.5">Kelompok</th>
@@ -272,13 +272,13 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                         <button
                           type="button"
                           onClick={() => onOpenForm(form.id)}
-                          className="group text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-900"
+                          className="group text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gpib-blue"
                         >
                           <div className="flex items-baseline gap-2.5">
-                            <span className="font-mono text-xs font-semibold text-[#1E3A8A]">
+                            <span className="font-mono text-xs font-semibold text-gpib-blue">
                               {form.kode || 'TANPA KODE'}
                             </span>
-                            <span className="font-semibold text-slate-900 group-hover:text-[#1E3A8A] group-hover:underline">
+                            <span className="font-semibold text-slate-900 group-hover:text-gpib-blue group-hover:underline">
                               {form.namaMateri || 'Materi Belum Diberi Nama'}
                             </span>
                           </div>
@@ -345,8 +345,10 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
 
                       <td className="px-4 py-4 align-top text-xs">
                         <span
-                          className={`font-medium ${
-                            isSubmitted ? 'text-emerald-700' : 'text-amber-700'
+                          className={`inline-flex items-center rounded-full border px-2 py-0.5 text-[11px] font-medium ${
+                            isSubmitted
+                              ? 'border-emerald-200 bg-emerald-50 text-emerald-800'
+                              : 'border-amber-200 bg-amber-50 text-amber-800'
                           }`}
                         >
                           {isSubmitted ? 'Submitted' : 'Draft'}
@@ -358,7 +360,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                           <button
                             type="button"
                             onClick={() => onOpenForm(form.id)}
-                            className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-800 hover:border-blue-900 hover:text-[#1E3A8A] whitespace-nowrap shrink-0"
+                            className="btn-secondary px-2.5 py-1.5 text-xs"
                           >
                             Buka
                             <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />

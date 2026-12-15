@@ -77,7 +77,7 @@ export const Langkah4Form: React.FC<Langkah4FormProps> = ({
           <p className="text-xs font-medium text-slate-500">
             Langkah 4 dari 5 · Maksimal {MAX_TIK_LENGTH} karakter per dimensi
           </p>
-          <h2 className="mt-1 font-display text-2xl font-semibold text-slate-900">
+          <h2 className="mt-1 text-xl tracking-tight font-semibold text-slate-900">
             Dimensi Kompetensi (TIK)
           </h2>
           <p className="mt-1.5 text-sm text-slate-600">
@@ -89,14 +89,14 @@ export const Langkah4Form: React.FC<Langkah4FormProps> = ({
           type="button"
           disabled={generatingTik}
           onClick={onGenerateTik}
-          className="inline-flex items-center gap-2 rounded-lg bg-[#1E3A8A] px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#172554] disabled:opacity-50 whitespace-nowrap shrink-0"
+          className="btn-primary"
         >
           {generatingTik ? (
             <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
           ) : hasAnyContent ? (
             <RefreshCw className="h-4 w-4" aria-hidden="true" />
           ) : (
-            <Sparkles className="h-4 w-4 text-amber-300" aria-hidden="true" />
+            <Sparkles className="h-4 w-4 text-white/70" aria-hidden="true" />
           )}
           {generatingTik
             ? 'Menyusun TIK...'
@@ -109,7 +109,7 @@ export const Langkah4Form: React.FC<Langkah4FormProps> = ({
       {tikError && (
         <div
           role="alert"
-          className="rounded-lg border border-amber-200 bg-amber-50 p-4 text-xs text-amber-950"
+          className="rounded-md border border-amber-200 bg-amber-50 p-4 text-xs text-amber-950"
         >
           <p className="font-semibold">Gagal menyusun draf TIK dengan AI</p>
           <p className="mt-1">{tikError}</p>
@@ -170,7 +170,7 @@ export const Langkah4Form: React.FC<Langkah4FormProps> = ({
                 value={val}
                 onChange={(e) => handleFieldChange(field.key, e.target.value)}
                 placeholder={field.placeholder}
-                className="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm leading-relaxed text-slate-900 placeholder:text-slate-400 focus:border-[#1E3A8A] focus:outline-none focus:ring-2 focus:ring-blue-900/15"
+                className="field leading-relaxed"
               />
             </div>
           );

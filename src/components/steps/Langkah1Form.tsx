@@ -40,7 +40,7 @@ export const Langkah1Form: React.FC<Langkah1FormProps> = ({
     <div className="space-y-8">
       <div className="border-b border-slate-200 pb-4">
         <p className="text-xs font-medium text-slate-500">Langkah 1 dari 5 · 14 Kemampuan Utama</p>
-        <h2 className="mt-1 font-display text-2xl font-semibold text-slate-900">
+        <h2 className="mt-1 text-xl tracking-tight font-semibold text-slate-900">
           Kemampuan Utama (KU)
         </h2>
         <p className="mt-1.5 text-sm text-slate-600">
@@ -79,7 +79,7 @@ export const Langkah1Form: React.FC<Langkah1FormProps> = ({
                 id={`select-${key}`}
                 value={currentValue ?? ''}
                 onChange={(e) => handleSelect(key, e.target.value)}
-                className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 focus:border-[#1E3A8A] focus:outline-none focus:ring-2 focus:ring-blue-900/15"
+                className="field"
               >
                 <option value="">— Pilih Kemampuan Utama —</option>
                 {PROFIL_PEMIMPIN.map((profil) => (
@@ -101,7 +101,7 @@ export const Langkah1Form: React.FC<Langkah1FormProps> = ({
               {chosenKu && (
                 <div className="border-t border-slate-100 pt-3 text-xs text-slate-600">
                   <p>
-                    <span className="font-semibold text-[#1E3A8A]">
+                    <span className="font-semibold text-gpib-blue">
                       Profil Pemimpin {chosenKu.profilId}:
                     </span>{' '}
                     {profilMap.get(chosenKu.profilId)}
@@ -123,7 +123,7 @@ export const Langkah1Form: React.FC<Langkah1FormProps> = ({
       </div>
 
       {/* Derived Profil Summary */}
-      <section className="rounded-xl border border-slate-200 bg-slate-50 p-5">
+      <section className="rounded-lg border border-slate-200 bg-slate-50 p-5">
         <h3 className="text-xs font-semibold text-slate-700">
           Profil Pemimpin Terkait (Otomatis dari Pilihan Langkah 1)
         </h3>
@@ -136,7 +136,7 @@ export const Langkah1Form: React.FC<Langkah1FormProps> = ({
           <ul className="mt-2.5 space-y-1.5 text-sm text-slate-800">
             {derivedProfils.map((pid) => (
               <li key={pid} className="flex items-baseline gap-2">
-                <span className="font-mono text-xs font-semibold text-[#1E3A8A]">
+                <span className="font-mono text-xs font-semibold text-gpib-blue">
                   Profil {pid}
                 </span>
                 <span>{profilMap.get(pid)}</span>

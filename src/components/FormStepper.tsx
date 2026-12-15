@@ -49,18 +49,18 @@ export const FormStepper: React.FC<FormStepperProps> = ({
                     disabled={disabled}
                     aria-current={isCurrent ? 'step' : undefined}
                     onClick={() => onSelectStep(step.index)}
-                    className={`group flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-900 ${
+                    className={`group flex w-full items-center gap-2.5 rounded-md px-2.5 py-2 text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gpib-blue ${
                       disabled
                         ? 'cursor-not-allowed opacity-40'
                         : isCurrent
-                        ? 'bg-blue-950/5 text-[#1E3A8A]'
+                        ? 'bg-gpib-blue-dark/5 text-gpib-blue'
                         : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'
                     }`}
                   >
                     <span
                       className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full border font-mono text-xs font-semibold transition-colors ${
                         isCurrent
-                          ? 'border-[#1E3A8A] bg-[#1E3A8A] text-white'
+                          ? 'border-gpib-blue bg-gpib-blue text-white'
                           : isCompleted
                           ? 'border-emerald-700 bg-emerald-700 text-white'
                           : 'border-slate-300 bg-white text-slate-500'
@@ -78,7 +78,7 @@ export const FormStepper: React.FC<FormStepperProps> = ({
                       </span>
                       <span
                         className={`block text-xs font-semibold whitespace-nowrap ${
-                          isCurrent ? 'text-[#1E3A8A]' : 'text-slate-800'
+                          isCurrent ? 'text-gpib-blue' : 'text-slate-800'
                         }`}
                       >
                         {step.title}
