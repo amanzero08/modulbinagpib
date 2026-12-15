@@ -106,14 +106,6 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
               Pasang Aplikasi Desktop
             </button>
           )}
-          <button
-            type="button"
-            onClick={onCreateNew}
-            className="inline-flex items-center gap-2 rounded-lg bg-[#1E3A8A] px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#172554] whitespace-nowrap shrink-0"
-          >
-            <Plus className="h-4 w-4" aria-hidden="true" />
-            Tambah Materi
-          </button>
         </div>
       </section>
 
