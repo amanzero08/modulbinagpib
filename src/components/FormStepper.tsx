@@ -32,9 +32,9 @@ export const FormStepper: React.FC<FormStepperProps> = ({
   return (
     <nav
       aria-label="Tahapan pengisian form"
-      className="border-b border-slate-200 bg-white"
+      className="border-b border-line bg-surface"
     >
-      <div className="mx-auto max-w-[1440px] overflow-x-auto px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-app overflow-x-auto px-4 sm:px-6 lg:px-8">
         <ol className="flex min-w-max items-center justify-between gap-2 py-3">
           {FORM_STEPS.map((step, idx) => {
             const isCurrent = currentStep === step.index;
@@ -49,21 +49,21 @@ export const FormStepper: React.FC<FormStepperProps> = ({
                     disabled={disabled}
                     aria-current={isCurrent ? 'step' : undefined}
                     onClick={() => onSelectStep(step.index)}
-                    className={`group flex w-full items-center gap-2.5 rounded-md px-2.5 py-2 text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gpib-blue ${
+                    className={`group flex w-full items-center gap-2.5 rounded-md px-2.5 py-2 text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand ${
                       disabled
                         ? 'cursor-not-allowed opacity-40'
                         : isCurrent
-                        ? 'bg-gpib-blue-dark/5 text-gpib-blue'
-                        : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'
+                        ? 'bg-brand-deep/5 text-brand'
+                        : 'text-muted hover:bg-surface-muted hover:text-ink'
                     }`}
                   >
                     <span
                       className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full border font-mono text-xs font-semibold transition-colors ${
                         isCurrent
-                          ? 'border-gpib-blue bg-gpib-blue text-white'
+                          ? 'border-brand bg-brand text-white'
                           : isCompleted
-                          ? 'border-emerald-700 bg-emerald-700 text-white'
-                          : 'border-slate-300 bg-white text-slate-500'
+                          ? 'border-success-strong bg-success-strong text-white'
+                          : 'border-line-strong bg-surface text-faint'
                       }`}
                     >
                       {isCompleted && !isCurrent ? (
@@ -73,12 +73,12 @@ export const FormStepper: React.FC<FormStepperProps> = ({
                       )}
                     </span>
                     <span className="min-w-0">
-                      <span className="block text-[11px] font-medium text-slate-500 whitespace-nowrap">
+                      <span className="block text-micro font-medium text-faint whitespace-nowrap">
                         {step.shortLabel}
                       </span>
                       <span
                         className={`block text-xs font-semibold whitespace-nowrap ${
-                          isCurrent ? 'text-gpib-blue' : 'text-slate-800'
+                          isCurrent ? 'text-brand' : 'text-ink-soft'
                         }`}
                       >
                         {step.title}
@@ -87,7 +87,7 @@ export const FormStepper: React.FC<FormStepperProps> = ({
                   </button>
                 </li>
                 {idx < FORM_STEPS.length - 1 && (
-                  <li aria-hidden="true" className="hidden h-px w-5 shrink-0 bg-slate-200 xl:block" />
+                  <li aria-hidden="true" className="hidden h-px w-5 shrink-0 bg-skeleton xl:block" />
                 )}
               </React.Fragment>
             );

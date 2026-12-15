@@ -234,7 +234,7 @@ export default function App() {
   );
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900">
+    <div className="min-h-screen bg-surface-muted text-ink">
       <Header
         activeView={activeForm ? 'form' : 'dashboard'}
         onGoDashboard={() => navigateTo('/', null)}
@@ -274,18 +274,18 @@ export default function App() {
               key={toast.id}
               className={`flex items-start gap-2.5 rounded-md border px-4 py-3 text-xs font-medium shadow-md ${
                 toast.variant === 'success'
-                  ? 'border-emerald-200 bg-emerald-50 text-emerald-950'
+                  ? 'border-success-line bg-success-soft text-success-ink'
                   : toast.variant === 'error'
-                  ? 'border-red-200 bg-red-50 text-red-950'
-                  : 'border-slate-200 bg-white text-slate-900'
+                  ? 'border-danger-line bg-danger-soft text-danger-ink'
+                  : 'border-line bg-surface text-ink'
               }`}
             >
               {toast.variant === 'success' ? (
-                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-700" />
+                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-success-strong" />
               ) : toast.variant === 'error' ? (
-                <XCircle className="mt-0.5 h-4 w-4 shrink-0 text-red-700" />
+                <XCircle className="mt-0.5 h-4 w-4 shrink-0 text-danger-strong" />
               ) : (
-                <Info className="mt-0.5 h-4 w-4 shrink-0 text-gpib-blue" />
+                <Info className="mt-0.5 h-4 w-4 shrink-0 text-brand" />
               )}
               <span className="flex-1 leading-relaxed">{toast.text}</span>
               <button
@@ -294,7 +294,7 @@ export default function App() {
                 onClick={() =>
                   setToasts((prev) => prev.filter((item) => item.id !== toast.id))
                 }
-                className="text-slate-400 hover:text-slate-700"
+                className="text-subtle hover:text-body"
               >
                 <X className="h-3.5 w-3.5" />
               </button>

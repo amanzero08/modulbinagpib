@@ -31,12 +31,12 @@ export const AiSuggestionCard: React.FC<AiSuggestionCardProps> = ({
   onDismiss,
 }) => {
   return (
-    <div className="mt-4 rounded-lg border border-slate-200 bg-slate-50 p-4">
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-2.5">
+    <div className="mt-4 rounded-lg border border-line bg-surface-muted p-4">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line pb-2.5">
         <div className="flex items-center gap-2">
-          <span className="text-xs font-semibold text-slate-900">{title}</span>
+          <span className="text-xs font-semibold text-ink">{title}</span>
           {sourceLabel && (
-            <span className="rounded-full bg-white px-2 py-0.5 text-[10px] font-medium text-slate-600 border border-slate-200">
+            <span className="rounded-full bg-surface px-2 py-0.5 text-nano font-medium text-muted border border-line">
               {sourceLabel}
             </span>
           )}
@@ -45,7 +45,7 @@ export const AiSuggestionCard: React.FC<AiSuggestionCardProps> = ({
           type="button"
           onClick={onDismiss}
           aria-label="Tutup saran"
-          className="rounded p-1 text-slate-500 hover:bg-slate-200 hover:text-slate-800"
+          className="rounded p-1 text-faint hover:bg-skeleton hover:text-ink-soft"
         >
           <X className="h-3.5 w-3.5" aria-hidden="true" />
         </button>
@@ -53,23 +53,23 @@ export const AiSuggestionCard: React.FC<AiSuggestionCardProps> = ({
 
       {loading && (
         <div className="mt-3 space-y-2.5" aria-busy="true">
-          <div className="h-4 w-1/3 animate-pulse rounded bg-slate-200" />
-          <div className="h-14 w-full animate-pulse rounded-md bg-slate-100" />
-          <div className="h-14 w-full animate-pulse rounded-md bg-slate-100" />
+          <div className="h-4 w-1/3 animate-pulse rounded bg-skeleton" />
+          <div className="h-14 w-full animate-pulse rounded-md bg-surface-sunken" />
+          <div className="h-14 w-full animate-pulse rounded-md bg-surface-sunken" />
         </div>
       )}
 
       {!loading && error && (
-        <div className="mt-3 flex flex-wrap items-center justify-between gap-3 rounded-md border border-red-200 bg-white p-3 text-xs text-red-800">
+        <div className="mt-3 flex flex-wrap items-center justify-between gap-3 rounded-md border border-danger-line bg-surface p-3 text-xs text-danger-deep">
           <div className="flex items-start gap-2">
-            <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-red-600" aria-hidden="true" />
+            <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-danger" aria-hidden="true" />
             <span>{error}</span>
           </div>
           {onRetry && (
             <button
               type="button"
               onClick={onRetry}
-              className="inline-flex items-center gap-1 rounded-md border border-red-200 bg-red-50 px-2.5 py-1 text-xs font-medium text-red-800 hover:bg-red-100"
+              className="inline-flex items-center gap-1 rounded-md border border-danger-line bg-danger-soft px-2.5 py-1 text-xs font-medium text-danger-deep hover:bg-danger-soft"
             >
               <RefreshCw className="h-3 w-3" aria-hidden="true" />
               Coba Lagi
@@ -88,23 +88,23 @@ export const AiSuggestionCard: React.FC<AiSuggestionCardProps> = ({
               return (
                 <div
                   key={field.key}
-                  className="rounded-md border border-slate-200 bg-white p-3"
+                  className="rounded-md border border-line bg-surface p-3"
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-[11px] font-semibold text-slate-700">
+                    <span className="text-micro font-semibold text-body">
                       {field.label}
                     </span>
                     {onApplyField && (
                       <button
                         type="button"
                         onClick={() => onApplyField(field.key, field.value)}
-                        className="rounded border border-slate-200 bg-slate-50 px-2 py-0.5 text-[11px] font-medium text-gpib-blue hover:border-gpib-blue hover:bg-slate-50"
+                        className="rounded border border-line bg-surface-muted px-2 py-0.5 text-micro font-medium text-brand hover:border-brand hover:bg-surface-muted"
                       >
                         Terapkan
                       </button>
                     )}
                   </div>
-                  <p className="mt-1 text-xs leading-relaxed text-slate-800">{display || '-'}</p>
+                  <p className="mt-1 text-xs leading-relaxed text-ink-soft">{display || '-'}</p>
                 </div>
               );
             })}

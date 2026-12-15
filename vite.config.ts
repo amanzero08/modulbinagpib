@@ -4,6 +4,7 @@ import fs from 'fs';
 import path from 'path';
 import { defineConfig } from 'vite';
 import { VitePWA } from 'vite-plugin-pwa';
+import { COLORS } from './src/design/tokens.ts';
 
 export default defineConfig(() => {
   return {
@@ -18,8 +19,8 @@ export default defineConfig(() => {
           name: 'Form Modul-Bina GPIB — Lokakarya Kolaboratif',
           short_name: 'Form GPIB',
           description: 'Aplikasi PWA Desktop-First Form Kerja Kelompok Modul–Materi Bina GPIB berbasis PKUPPG III.',
-          theme_color: '#1E3A8A',
-          background_color: '#F8FAFC',
+          theme_color: COLORS.brand,
+          background_color: COLORS.surfaceMuted,
           display: 'standalone',
           start_url: '/',
           scope: '/',

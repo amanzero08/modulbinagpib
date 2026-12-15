@@ -82,11 +82,11 @@ export const AiAssistantPanel: React.FC<AiAssistantPanelProps> = ({
       className="space-y-6 lg:sticky lg:top-24"
     >
       {/* Recommendations Card */}
-      <section className="rounded-lg border border-slate-200 bg-white p-5">
-        <div className="flex items-start justify-between gap-3 border-b border-slate-200 pb-3.5">
+      <section className="rounded-lg border border-line bg-surface p-5">
+        <div className="flex items-start justify-between gap-3 border-b border-line pb-3.5">
           <div>
-            <p className="text-xs font-medium text-slate-500">Asisten AI Gemini</p>
-            <h2 className="mt-0.5 text-lg font-semibold text-slate-900">
+            <p className="text-xs font-medium text-faint">Asisten AI Gemini</p>
+            <h2 className="mt-0.5 text-lg font-semibold text-ink">
               {supportsRecommend
                 ? STEP_RECOMMENDATION_TITLES[currentStep]
                 : 'Panduan Tahap Ini'}
@@ -109,12 +109,12 @@ export const AiAssistantPanel: React.FC<AiAssistantPanelProps> = ({
 
         <div className="mt-4">
           {supportsRecommend && hasEnrichedContext && (
-            <div className="mb-3 inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1 text-[11px] font-medium text-slate-600">
+            <div className="mb-3 inline-flex items-center gap-1.5 rounded-full border border-line bg-surface-muted px-2.5 py-1 text-micro font-medium text-muted">
               <span>Rekomendasi diperkaya dengan deskripsi materi</span>
             </div>
           )}
           {!supportsRecommend ? (
-            <div className="space-y-2 text-xs leading-relaxed text-slate-600">
+            <div className="space-y-2 text-xs leading-relaxed text-muted">
               {currentStep === 0 && (
                 <p>
                   Lengkapi Kode Modul, Jalur, dan Nama Materi di Bagian 0 terlebih dahulu. Konteks
@@ -138,33 +138,33 @@ export const AiAssistantPanel: React.FC<AiAssistantPanelProps> = ({
           ) : loadingRecommendations ? (
             <div className="space-y-3" aria-busy="true" aria-label="Memuat rekomendasi AI">
               {[1, 2, 3].map((i) => (
-                <div key={i} className="space-y-2 border-b border-slate-100 pb-3 last:border-b-0 animate-pulse">
-                  <div className="h-3.5 w-2/3 rounded bg-slate-200" />
-                  <div className="h-3 w-full rounded bg-slate-100" />
-                  <div className="h-3 w-4/5 rounded bg-slate-100" />
+                <div key={i} className="space-y-2 border-b border-line-soft pb-3 last:border-b-0 animate-pulse">
+                  <div className="h-3.5 w-2/3 rounded bg-skeleton" />
+                  <div className="h-3 w-full rounded bg-surface-sunken" />
+                  <div className="h-3 w-4/5 rounded bg-surface-sunken" />
                 </div>
               ))}
             </div>
           ) : recommendationError ? (
             <div
               role="alert"
-              className="rounded-md border border-amber-200 bg-amber-50 p-3.5 text-xs text-amber-950"
+              className="rounded-md border border-warning-line bg-warning-soft p-3.5 text-xs text-warning-ink"
             >
               <p className="font-semibold">AI Sedang Tidak Tersedia</p>
-              <p className="mt-1 leading-relaxed text-amber-900">{recommendationError}</p>
-              <p className="mt-2 text-amber-800">
+              <p className="mt-1 leading-relaxed text-warning-ink">{recommendationError}</p>
+              <p className="mt-2 text-warning-deep">
                 Anda tetap dapat memilih langsung secara manual dari daftar dropdown.
               </p>
             </div>
           ) : recommendations.length === 0 ? (
             <div className="py-4 text-center">
-              <p className="text-xs leading-relaxed text-slate-600">
+              <p className="text-xs leading-relaxed text-muted">
                 Klik <strong>Minta Saran AI</strong> untuk mendapatkan 3 peringkat teratas beserta
                 skor kesesuaian dan alasan teologis-pedagogis.
               </p>
             </div>
           ) : (
-            <ol className="divide-y divide-slate-200">
+            <ol className="divide-y divide-line">
               {recommendations.map((rec) => {
                 const alreadyPicked = selectedIdsForStep.includes(rec.id);
                 const resolved = resolveRecommendationDisplay(currentStep, rec);
@@ -172,17 +172,17 @@ export const AiAssistantPanel: React.FC<AiAssistantPanelProps> = ({
                   <li key={`${currentStep}-${rec.id}`} className="py-3.5 first:pt-0 last:pb-0">
                     <div className="flex items-start justify-between gap-3">
                       <div className="min-w-0">
-                        <p className="text-xs font-medium text-slate-500">
+                        <p className="text-xs font-medium text-faint">
                           #{rec.rank} · {resolved.codeLabel}
                           {resolved.profilId ? ` · Profil ${resolved.profilId}` : ''} ·{' '}
-                          <span className="font-mono font-semibold text-gpib-blue tabular-nums">
+                          <span className="font-mono font-semibold text-brand tabular-nums">
                             {rec.score}%
                           </span>
                         </p>
-                        <p className="mt-1 text-xs font-semibold leading-snug text-slate-900">
+                        <p className="mt-1 text-xs font-semibold leading-snug text-ink">
                           {resolved.title}
                         </p>
-                        <p className="mt-1 text-xs leading-relaxed text-slate-600">
+                        <p className="mt-1 text-xs leading-relaxed text-muted">
                           {rec.reason}
                         </p>
                       </div>
@@ -192,8 +192,8 @@ export const AiAssistantPanel: React.FC<AiAssistantPanelProps> = ({
                         onClick={() => onApplyRecommendation(rec.id)}
                         className={`rounded-md px-2.5 py-1.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
                           alreadyPicked
-                            ? 'bg-emerald-50 text-emerald-800'
-                            : 'border border-slate-300 bg-white text-slate-800 hover:border-gpib-blue hover:text-gpib-blue disabled:opacity-40'
+                            ? 'bg-success-soft text-success-deep'
+                            : 'border border-line-strong bg-surface text-ink-soft hover:border-brand hover:text-brand disabled:opacity-40'
                         }`}
                       >
                         {alreadyPicked ? 'Terpilih' : 'Pilih'}
@@ -208,13 +208,13 @@ export const AiAssistantPanel: React.FC<AiAssistantPanelProps> = ({
       </section>
 
       {/* Crosscheck Konsistensi Card */}
-      <section className="rounded-lg border border-slate-200 bg-white p-5">
-        <div className="flex items-start justify-between gap-3 border-b border-slate-200 pb-3.5">
+      <section className="rounded-lg border border-line bg-surface p-5">
+        <div className="flex items-start justify-between gap-3 border-b border-line pb-3.5">
           <div>
-            <p className="text-xs font-medium text-slate-500">
+            <p className="text-xs font-medium text-faint">
               {crosscheck.source === 'ai' ? 'Audit AI Gemini' : 'Validasi Struktural Langsung'}
             </p>
-            <h2 className="mt-0.5 text-lg font-semibold text-slate-900">
+            <h2 className="mt-0.5 text-lg font-semibold text-ink">
               Crosscheck Konsistensi
             </h2>
           </div>
@@ -235,61 +235,61 @@ export const AiAssistantPanel: React.FC<AiAssistantPanelProps> = ({
 
         <div className="mt-4">
           <div className="flex items-baseline justify-between">
-            <span className="text-xs font-medium text-slate-600">Skor Keseluruhan</span>
+            <span className="text-xs font-medium text-muted">Skor Keseluruhan</span>
             <span
               className={`font-mono text-2xl font-semibold tabular-nums ${
                 crosscheck.overallScore >= 80
-                  ? 'text-emerald-700'
+                  ? 'text-success-strong'
                   : crosscheck.overallScore >= 60
-                  ? 'text-amber-700'
-                  : 'text-red-700'
+                  ? 'text-warning-strong'
+                  : 'text-danger-strong'
               }`}
             >
               {crosscheck.overallScore}%
             </span>
           </div>
-          <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-slate-100">
+          <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-surface-sunken">
             <div
               className={`h-full transition-all duration-300 ${
                 crosscheck.overallScore >= 80
-                  ? 'bg-emerald-600'
+                  ? 'bg-success'
                   : crosscheck.overallScore >= 60
-                  ? 'bg-amber-500'
-                  : 'bg-red-600'
+                  ? 'bg-warning-fill'
+                  : 'bg-danger'
               }`}
               style={{ width: `${crosscheck.overallScore}%` }}
             />
           </div>
 
           {crosscheckError && (
-            <p className="mt-3 rounded-md border border-amber-200 bg-amber-50 p-2.5 text-xs text-amber-900">
+            <p className="mt-3 rounded-md border border-warning-line bg-warning-soft p-2.5 text-xs text-warning-ink">
               {crosscheckError}
             </p>
           )}
 
-          <ul className="mt-4 divide-y divide-slate-100">
+          <ul className="mt-4 divide-y divide-line-soft">
             {crosscheck.checks.map((item, idx) => (
               <li key={`${item.type}-${idx}`} className="py-2.5 first:pt-0 last:pb-0">
                 <div className="flex items-start gap-2.5">
                   {item.status === 'pass' ? (
                     <CheckCircle2
-                      className="mt-0.5 h-4 w-4 shrink-0 text-emerald-700"
+                      className="mt-0.5 h-4 w-4 shrink-0 text-success-strong"
                       aria-hidden="true"
                     />
                   ) : item.status === 'fail' ? (
                     <XCircle
-                      className="mt-0.5 h-4 w-4 shrink-0 text-red-600"
+                      className="mt-0.5 h-4 w-4 shrink-0 text-danger"
                       aria-hidden="true"
                     />
                   ) : (
                     <AlertTriangle
-                      className="mt-0.5 h-4 w-4 shrink-0 text-amber-600"
+                      className="mt-0.5 h-4 w-4 shrink-0 text-warning"
                       aria-hidden="true"
                     />
                   )}
                   <div className="min-w-0 text-xs">
-                    <p className="font-medium text-slate-900">
-                      <span className="mr-1.5 font-mono text-[11px] uppercase text-slate-500">
+                    <p className="font-medium text-ink">
+                      <span className="mr-1.5 font-mono text-micro uppercase text-faint">
                         {item.status === 'pass'
                           ? 'Sesuai'
                           : item.status === 'fail'
@@ -299,7 +299,7 @@ export const AiAssistantPanel: React.FC<AiAssistantPanelProps> = ({
                       {item.message}
                     </p>
                     {item.suggestion && (
-                      <p className="mt-1 leading-relaxed text-slate-600">
+                      <p className="mt-1 leading-relaxed text-muted">
                         Saran: {item.suggestion}
                       </p>
                     )}
@@ -309,8 +309,8 @@ export const AiAssistantPanel: React.FC<AiAssistantPanelProps> = ({
             ))}
           </ul>
 
-          <p className="mt-4 flex items-center gap-1.5 border-t border-slate-100 pt-3 text-[11px] text-slate-500">
-            <ShieldCheck className="h-3.5 w-3.5 text-slate-400" aria-hidden="true" />
+          <p className="mt-4 flex items-center gap-1.5 border-t border-line-soft pt-3 text-micro text-faint">
+            <ShieldCheck className="h-3.5 w-3.5 text-subtle" aria-hidden="true" />
             Target konsistensi lokakarya minimal 80% (KU → Karakter → PK → TIK).
           </p>
         </div>

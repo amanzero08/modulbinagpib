@@ -14,6 +14,7 @@ import {
   runStructuralCrosscheck,
 } from './form-logic.ts';
 import type { WorkshopForm } from '../types/form.ts';
+import { RGB } from '../design/tokens.ts';
 
 const PERAN_LABELS: Record<string, string> = {
   teologis: 'Koordinator Teologis',
@@ -57,14 +58,14 @@ export function downloadFormPdf(form: WorkshopForm): void {
   const addSectionTitle = (title: string) => {
     ensureSpace(14);
     y += 4;
-    doc.setFillColor(241, 245, 249);
+    doc.setFillColor(...RGB.surfaceSunken);
     doc.rect(margin, y - 5, maxWidth, 8, 'F');
     doc.setFont('helvetica', 'bold');
     doc.setFontSize(10.5);
-    doc.setTextColor(30, 58, 138);
+    doc.setTextColor(...RGB.brand);
     doc.text(title, margin + 3, y + 0.5);
     y += 7;
-    doc.setTextColor(15, 23, 42);
+    doc.setTextColor(...RGB.ink);
   };
 
   const addWrapped = (label: string, text: string) => {
@@ -84,9 +85,9 @@ export function downloadFormPdf(form: WorkshopForm): void {
   };
 
   // Institutional Header Banner
-  doc.setFillColor(30, 58, 138);
+  doc.setFillColor(...RGB.brand);
   doc.rect(0, 0, pageWidth, 26, 'F');
-  doc.setTextColor(255, 255, 255);
+  doc.setTextColor(...RGB.surface);
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(13);
   doc.text('FORM KERJA KELOMPOK — LOKAKARYA MODUL–MATERI BINA GPIB', margin, 11);
@@ -98,7 +99,7 @@ export function downloadFormPdf(form: WorkshopForm): void {
     18
   );
   y = 34;
-  doc.setTextColor(15, 23, 42);
+  doc.setTextColor(...RGB.ink);
 
   // Bagian 0
   addSectionTitle('BAGIAN 0 · IDENTITAS KELOMPOK & DATA MATERI');
@@ -320,7 +321,7 @@ export function downloadFormPdf(form: WorkshopForm): void {
   for (let i = 1; i <= pageCount; i++) {
     doc.setPage(i);
     doc.setFontSize(8);
-    doc.setTextColor(100, 116, 139);
+    doc.setTextColor(...RGB.faint);
     doc.text(
       `Form ID: ${form.id} · Dicetak ${new Date().toLocaleString('id-ID')} · Halaman ${i} / ${pageCount}`,
       margin,

@@ -1,0 +1,9 @@
+/*
+ * Design identity — Layer 00: theme entry.
+ * Tailwind itself plus the token definitions. Other design modules
+ * reference THIS file (never index.css) to resolve @apply utilities
+ * without creating an import cycle.
+ */
+
+@import "tailwindcss";
+@import "./01-tokens.css";

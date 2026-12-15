@@ -74,19 +74,19 @@ export const Langkah2Form: React.FC<Langkah2FormProps> = ({
 
   return (
     <div className="space-y-8">
-      <div className="border-b border-slate-200 pb-4">
-        <p className="text-xs font-medium text-slate-500">Langkah 2 dari 5 · 35 Karakter Kristus</p>
-        <h2 className="mt-1 text-xl tracking-tight font-semibold text-slate-900">
+      <div className="border-b border-line pb-4">
+        <p className="text-xs font-medium text-faint">Langkah 2 dari 5 · 35 Karakter Kristus</p>
+        <h2 className="mt-1 text-xl tracking-tight font-semibold text-ink">
           Karakter Kristus (Kompetensi Inti)
         </h2>
-        <p className="mt-1.5 text-sm text-slate-600">
+        <p className="mt-1.5 text-sm text-muted">
           Pilih maksimal 3 Karakter Kristus yang paling mendukung tumbuhnya Kemampuan Utama dari
           Langkah 1. Arahkan kursor atau pilih item pada Kamus di bawah untuk membaca definisi
           lengkapnya.
         </p>
       </div>
 
-      <div className="divide-y divide-slate-200">
+      <div className="divide-y divide-line">
         {SLOTS.map(({ key, label, required }) => {
           const currentValue = form.step2[key];
           const chosen = currentValue
@@ -95,14 +95,14 @@ export const Langkah2Form: React.FC<Langkah2FormProps> = ({
           return (
             <div key={key} className="space-y-3 py-5 first:pt-0 last:pb-0">
               <div className="flex items-baseline justify-between gap-4">
-                <label htmlFor={`select-${key}`} className="text-sm font-semibold text-slate-900">
-                  {label} {required && <span className="text-red-600">*</span>}
+                <label htmlFor={`select-${key}`} className="text-sm font-semibold text-ink">
+                  {label} {required && <span className="text-danger">*</span>}
                 </label>
                 {currentValue && (
                   <button
                     type="button"
                     onClick={() => handleSelect(key, '')}
-                    className="text-xs font-medium text-slate-500 hover:text-red-700"
+                    className="text-xs font-medium text-faint hover:text-danger-strong"
                   >
                     Kosongkan
                   </button>
@@ -129,8 +129,8 @@ export const Langkah2Form: React.FC<Langkah2FormProps> = ({
               </select>
 
               {chosen && (
-                <p className="border-t border-slate-100 pt-2.5 text-xs leading-relaxed text-slate-600">
-                  <strong className="text-slate-800">Definisi:</strong> {chosen.definisi}
+                <p className="border-t border-line-soft pt-2.5 text-xs leading-relaxed text-muted">
+                  <strong className="text-ink-soft">Definisi:</strong> {chosen.definisi}
                 </p>
               )}
             </div>
@@ -141,18 +141,18 @@ export const Langkah2Form: React.FC<Langkah2FormProps> = ({
       {/* Interactive Kamus Karakter Kristus Browser (Hover / Click Preview) */}
       <section
         aria-labelledby="kamus-karakter-heading"
-        className="rounded-lg border border-slate-200 bg-slate-50 p-5 space-y-4"
+        className="rounded-lg border border-line bg-surface-muted p-5 space-y-4"
       >
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-2">
-            <BookOpen className="h-4 w-4 text-gpib-blue" aria-hidden="true" />
-            <h3 id="kamus-karakter-heading" className="text-sm font-semibold text-slate-900">
+            <BookOpen className="h-4 w-4 text-brand" aria-hidden="true" />
+            <h3 id="kamus-karakter-heading" className="text-sm font-semibold text-ink">
               Kamus 35 Karakter Kristus (Hover untuk Definisi)
             </h3>
           </div>
           <div className="relative w-full sm:w-64">
             <Search
-              className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400"
+              className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-subtle"
               aria-hidden="true"
             />
             <input
@@ -168,9 +168,9 @@ export const Langkah2Form: React.FC<Langkah2FormProps> = ({
 
         {/* Active Definition Preview */}
         {activePreview && (
-          <div className="rounded-md border border-slate-200 bg-white p-4">
+          <div className="rounded-md border border-line bg-surface p-4">
             <div className="flex items-baseline justify-between gap-3">
-              <p className="text-sm font-semibold text-gpib-blue">
+              <p className="text-sm font-semibold text-brand">
                 #{activePreview.id} · {activePreview.nama}
               </p>
               <button
@@ -179,7 +179,7 @@ export const Langkah2Form: React.FC<Langkah2FormProps> = ({
                   selectedIds.includes(activePreview.id) || selectedIds.length >= 3
                 }
                 onClick={() => assignToNextSlot(activePreview.id)}
-                className="text-xs font-medium text-gpib-blue hover:underline disabled:text-slate-400 disabled:no-underline"
+                className="text-xs font-medium text-brand hover:underline disabled:text-subtle disabled:no-underline"
               >
                 {selectedIds.includes(activePreview.id)
                   ? 'Sudah dipilih'
@@ -188,7 +188,7 @@ export const Langkah2Form: React.FC<Langkah2FormProps> = ({
                   : '+ Masukkan ke Pilihan'}
               </button>
             </div>
-            <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
+            <p className="mt-1.5 text-xs leading-relaxed text-muted">
               {activePreview.definisi}
             </p>
           </div>
@@ -212,13 +212,13 @@ export const Langkah2Form: React.FC<Langkah2FormProps> = ({
                 }}
                 className={`rounded-md border px-2.5 py-2 text-left text-xs transition-colors ${
                   isPicked
-                    ? 'border-gpib-blue bg-gpib-blue-dark/5 font-semibold text-gpib-blue'
+                    ? 'border-brand bg-brand-deep/5 font-semibold text-brand'
                     : isFocused
-                    ? 'border-slate-400 bg-white text-slate-900'
-                    : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300'
+                    ? 'border-line-stronger bg-surface text-ink'
+                    : 'border-line bg-surface text-body hover:border-line-strong'
                 }`}
               >
-                <span className="font-mono text-[11px] text-slate-400">{k.id}. </span>
+                <span className="font-mono text-micro text-subtle">{k.id}. </span>
                 <span>{k.nama}</span>
               </button>
             );

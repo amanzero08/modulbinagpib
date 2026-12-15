@@ -116,12 +116,12 @@ export const Langkah5Form: React.FC<Langkah5FormProps> = ({
 
   return (
     <div className="space-y-8">
-      <div className="border-b border-slate-200 pb-4">
-        <p className="text-xs font-medium text-slate-500">Langkah 5 dari 5 · Usulan & Finalisasi</p>
-        <h2 className="mt-1 text-xl tracking-tight font-semibold text-slate-900">
+      <div className="border-b border-line pb-4">
+        <p className="text-xs font-medium text-faint">Langkah 5 dari 5 · Usulan & Finalisasi</p>
+        <h2 className="mt-1 text-xl tracking-tight font-semibold text-ink">
           Tim Penulis & Pengajuan Materi
         </h2>
-        <p className="mt-1.5 text-sm text-slate-600">
+        <p className="mt-1.5 text-sm text-muted">
           Usulkan maksimal 3 orang Tim Penulis (minimal 1 orang) beserta narasumber pendamping
           opsional, lalu finalisasi untuk menghasilkan berkas PDF dan JSON bagi Tim Penulis.
         </p>
@@ -130,15 +130,15 @@ export const Langkah5Form: React.FC<Langkah5FormProps> = ({
       {isSubmitted && (
         <div
           role="status"
-          className="flex flex-col justify-between gap-4 rounded-lg border border-emerald-200 bg-emerald-50 p-5 sm:flex-row sm:items-center"
+          className="flex flex-col justify-between gap-4 rounded-lg border border-success-line bg-success-soft p-5 sm:flex-row sm:items-center"
         >
           <div className="flex items-start gap-3">
-            <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-700" aria-hidden="true" />
+            <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-success-strong" aria-hidden="true" />
             <div>
-              <p className="text-sm font-semibold text-emerald-950">
+              <p className="text-sm font-semibold text-success-ink">
                 Form Kerja Kelompok Telah Disubmit
               </p>
-              <p className="mt-0.5 text-xs text-emerald-800">
+              <p className="mt-0.5 text-xs text-success-deep">
                 {form.step5.submittedAt
                   ? `Diajukan pada ${new Date(form.step5.submittedAt).toLocaleString('id-ID')}. `
                   : ''}
@@ -169,25 +169,25 @@ export const Langkah5Form: React.FC<Langkah5FormProps> = ({
 
       {/* 3 Peran Tim Penulis */}
       <section aria-labelledby="tim-penulis-heading" className="space-y-4">
-        <h3 id="tim-penulis-heading" className="text-base font-semibold text-slate-900">
+        <h3 id="tim-penulis-heading" className="text-base font-semibold text-ink">
           Usulan Tim Penulis (Maksimal 3 Peran)
         </h3>
 
-        <div className="divide-y divide-slate-200">
+        <div className="divide-y divide-line">
           {WRITER_ROLES.map((role) => {
             const entry = getWriter(role.peran);
             return (
               <div key={role.peran} className="space-y-3 py-5 first:pt-0 last:pb-0">
                 <div>
-                  <h4 className="text-sm font-semibold text-slate-900">{role.title}</h4>
-                  <p className="text-xs text-slate-500">{role.desc}</p>
+                  <h4 className="text-sm font-semibold text-ink">{role.title}</h4>
+                  <p className="text-xs text-faint">{role.desc}</p>
                 </div>
 
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <div>
                     <label
                       htmlFor={`writer-nama-${role.peran}`}
-                      className="block text-xs font-medium text-slate-700"
+                      className="block text-xs font-medium text-body"
                     >
                       {role.title} — Nama Lengkap
                     </label>
@@ -205,7 +205,7 @@ export const Langkah5Form: React.FC<Langkah5FormProps> = ({
                   <div>
                     <label
                       htmlFor={`writer-asal-${role.peran}`}
-                      className="block text-xs font-medium text-slate-700"
+                      className="block text-xs font-medium text-body"
                     >
                       {role.title} — Asal Jemaat / Mupel
                     </label>
@@ -227,15 +227,15 @@ export const Langkah5Form: React.FC<Langkah5FormProps> = ({
         </div>
       </section>
 
-      <hr className="border-slate-200" />
+      <hr className="border-line" />
 
       {/* Narasumber Pendamping (Opsional) */}
       <section aria-labelledby="narasumber-heading" className="space-y-4">
         <div>
-          <h3 id="narasumber-heading" className="text-sm font-semibold text-slate-900">
+          <h3 id="narasumber-heading" className="text-sm font-semibold text-ink">
             Narasumber Pendamping (Opsional)
           </h3>
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-faint">
             Pakar teologi, praktisi pendidikan, atau tokoh lintas bidang yang dapat mendampingi Tim
             Penulis.
           </p>
@@ -245,7 +245,7 @@ export const Langkah5Form: React.FC<Langkah5FormProps> = ({
           <div>
             <label
               htmlFor="narasumber-keahlian"
-              className="block text-xs font-medium text-slate-700"
+              className="block text-xs font-medium text-body"
             >
               Bidang Keahlian
             </label>
@@ -261,7 +261,7 @@ export const Langkah5Form: React.FC<Langkah5FormProps> = ({
           <div>
             <label
               htmlFor="narasumber-nama"
-              className="block text-xs font-medium text-slate-700"
+              className="block text-xs font-medium text-body"
             >
               Nama Narasumber
             </label>
@@ -277,7 +277,7 @@ export const Langkah5Form: React.FC<Langkah5FormProps> = ({
           <div>
             <label
               htmlFor="narasumber-asal"
-              className="block text-xs font-medium text-slate-700"
+              className="block text-xs font-medium text-body"
             >
               Asal / Institusi
             </label>
@@ -296,22 +296,22 @@ export const Langkah5Form: React.FC<Langkah5FormProps> = ({
       {/* Checklist Komposisi Tim */}
       <section
         aria-labelledby="checklist-heading"
-        className="rounded-lg border border-slate-200 bg-slate-50 p-5 space-y-3"
+        className="rounded-lg border border-line bg-surface-muted p-5 space-y-3"
       >
-        <h3 id="checklist-heading" className="text-sm font-semibold text-slate-900">
+        <h3 id="checklist-heading" className="text-sm font-semibold text-ink">
           Checklist Keseimbangan Tim Penulis
         </h3>
         <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
           {CHECKLIST_ITEMS.map((item) => (
             <label
               key={item.key}
-              className="flex cursor-pointer items-center gap-2.5 rounded-md border border-slate-200 bg-white px-3.5 py-2.5 text-xs font-medium text-slate-800 hover:border-slate-300"
+              className="flex cursor-pointer items-center gap-2.5 rounded-md border border-line bg-surface px-3.5 py-2.5 text-xs font-medium text-ink-soft hover:border-line-strong"
             >
               <input
                 type="checkbox"
                 checked={Boolean(form.step5.checklist[item.key])}
                 onChange={() => handleChecklistToggle(item.key)}
-                className="h-4 w-4 accent-gpib-blue"
+                className="h-4 w-4 accent-brand"
               />
               <span>{item.label}</span>
             </label>
@@ -320,12 +320,12 @@ export const Langkah5Form: React.FC<Langkah5FormProps> = ({
       </section>
 
       {/* Final Submit & Export Bar */}
-      <section className="flex flex-col justify-between gap-4 rounded-lg border border-slate-200 bg-white p-5 sm:flex-row sm:items-center">
+      <section className="flex flex-col justify-between gap-4 rounded-lg border border-line bg-surface p-5 sm:flex-row sm:items-center">
         <div>
-          <p className="text-sm font-semibold text-slate-900">
+          <p className="text-sm font-semibold text-ink">
             Siap mengajukan materi hasil kerja kelompok?
           </p>
-          <p className="mt-0.5 text-xs text-slate-500">
+          <p className="mt-0.5 text-xs text-faint">
             Sistem akan memvalidasi Bagian 0 s/d Langkah 5, mengubah status ke Submitted, dan Anda
             dapat langsung mengunduh berkas PDF / JSON.
           </p>
@@ -337,7 +337,7 @@ export const Langkah5Form: React.FC<Langkah5FormProps> = ({
             onClick={() => downloadFormPdf(form)}
             className="btn-secondary px-3.5 py-2.5 text-sm"
           >
-            <FileDown className="h-4 w-4 text-slate-600" aria-hidden="true" />
+            <FileDown className="h-4 w-4 text-muted" aria-hidden="true" />
             Pratinjau PDF
           </button>
           <button

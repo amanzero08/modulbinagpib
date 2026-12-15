@@ -72,15 +72,15 @@ export const Langkah4Form: React.FC<Langkah4FormProps> = ({
 
   return (
     <div className="space-y-8">
-      <div className="flex flex-col justify-between gap-4 border-b border-slate-200 pb-4 sm:flex-row sm:items-end">
+      <div className="flex flex-col justify-between gap-4 border-b border-line pb-4 sm:flex-row sm:items-end">
         <div>
-          <p className="text-xs font-medium text-slate-500">
+          <p className="text-xs font-medium text-faint">
             Langkah 4 dari 5 · Maksimal {MAX_TIK_LENGTH} karakter per dimensi
           </p>
-          <h2 className="mt-1 text-xl tracking-tight font-semibold text-slate-900">
+          <h2 className="mt-1 text-xl tracking-tight font-semibold text-ink">
             Dimensi Kompetensi (TIK)
           </h2>
-          <p className="mt-1.5 text-sm text-slate-600">
+          <p className="mt-1.5 text-sm text-muted">
             Rangkum hasil Langkah 1–3 menjadi 4 rumusan Tujuan Instruksional Khusus (TIK).
           </p>
         </div>
@@ -109,17 +109,17 @@ export const Langkah4Form: React.FC<Langkah4FormProps> = ({
       {tikError && (
         <div
           role="alert"
-          className="rounded-md border border-amber-200 bg-amber-50 p-4 text-xs text-amber-950"
+          className="rounded-md border border-warning-line bg-warning-soft p-4 text-xs text-warning-ink"
         >
           <p className="font-semibold">Gagal menyusun draf TIK dengan AI</p>
           <p className="mt-1">{tikError}</p>
         </div>
       )}
 
-      <div className="flex items-center justify-between text-xs text-slate-500">
+      <div className="flex items-center justify-between text-xs text-faint">
         <span>
           Sumber rumusan saat ini:{' '}
-          <strong className="text-slate-800">
+          <strong className="text-ink-soft">
             {form.step4.aiGenerated ? 'AI-generated (dapat disunting)' : 'Manual'}
           </strong>
         </span>
@@ -132,14 +132,14 @@ export const Langkah4Form: React.FC<Langkah4FormProps> = ({
                 step4: { ...prev.step4, aiGenerated: false },
               }))
             }
-            className="text-xs text-slate-500 underline hover:text-slate-800"
+            className="text-xs text-faint underline hover:text-ink-soft"
           >
             Tandai sebagai Manual
           </button>
         )}
       </div>
 
-      <div className="divide-y divide-slate-200">
+      <div className="divide-y divide-line">
         {TIK_FIELDS.map((field) => {
           const val = form.step4[field.key] ?? '';
           const count = val.length;
@@ -150,19 +150,19 @@ export const Langkah4Form: React.FC<Langkah4FormProps> = ({
               <div className="flex items-baseline justify-between gap-4">
                 <label
                   htmlFor={`tik-${field.key}`}
-                  className="text-sm font-semibold text-slate-900"
+                  className="text-sm font-semibold text-ink"
                 >
-                  {field.title} <span className="text-red-600">*</span>
+                  {field.title} <span className="text-danger">*</span>
                 </label>
                 <span
                   className={`font-mono text-xs tabular-nums ${
-                    nearLimit ? 'font-semibold text-amber-700' : 'text-slate-500'
+                    nearLimit ? 'font-semibold text-warning-strong' : 'text-faint'
                   }`}
                 >
                   {count}/{MAX_TIK_LENGTH} karakter
                 </span>
               </div>
-              <p className="text-xs text-slate-500">{field.question}</p>
+              <p className="text-xs text-faint">{field.question}</p>
               <textarea
                 id={`tik-${field.key}`}
                 rows={3}

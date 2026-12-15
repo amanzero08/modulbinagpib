@@ -78,17 +78,17 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
   }, [forms, search, jalurFilter, statusFilter]);
 
   return (
-    <main className="mx-auto max-w-[1440px] px-4 py-8 sm:px-6 lg:px-8">
+    <main className="mx-auto max-w-app px-4 py-8 sm:px-6 lg:px-8">
       {/* Institutional Hero Header */}
-      <section className="flex flex-col justify-between gap-6 border-b border-slate-200 pb-8 lg:flex-row lg:items-end">
+      <section className="flex flex-col justify-between gap-6 border-b border-line pb-8 lg:flex-row lg:items-end">
         <div className="max-w-3xl">
-          <p className="text-xs font-medium tracking-wide text-slate-500">
+          <p className="text-xs font-medium tracking-wide text-faint">
             Departemen PPSDI-PPK · Bidang IV Majelis Sinode GPIB · PKUPPG III (2026–2046)
           </p>
-          <h1 className="mt-2 font-display text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl">
+          <h1 className="mt-2 font-display text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
             Lokakarya Kolaboratif Modul–Materi Bina GPIB
           </h1>
-          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-slate-600">
+          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted">
             Ruang kerja digital kelompok untuk merancang keterkaitan Kemampuan Utama, Karakter
             Kristus, Perilaku Kunci, Tujuan Instruksional Khusus (TIK), hingga usulan Tim Penulis
             secara real-time dengan dukungan Asisten AI dan penyimpanan Supabase Cloud.
@@ -102,7 +102,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
               onClick={() => void install()}
               className="btn-secondary px-4 py-2.5"
             >
-              <Download className="h-4 w-4 text-gpib-blue" aria-hidden="true" />
+              <Download className="h-4 w-4 text-brand" aria-hidden="true" />
               Pasang Aplikasi Desktop
             </button>
           )}
@@ -112,29 +112,29 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
       {/* 4-Column Flat KPI Strip */}
       <section
         aria-label="Ringkasan progres lokakarya"
-        className="grid grid-cols-2 divide-y divide-slate-200 border-b border-slate-200 py-5 sm:grid-cols-4 sm:divide-x sm:divide-y-0"
+        className="grid grid-cols-2 divide-y divide-line border-b border-line py-5 sm:grid-cols-4 sm:divide-x sm:divide-y-0"
       >
         <div className="px-4 py-2 first:pl-0">
-          <p className="text-xs font-medium text-slate-500">Total Materi Kelompok</p>
-          <p className="mt-1 font-mono text-2xl font-semibold text-slate-900 tabular-nums">
+          <p className="text-xs font-medium text-faint">Total Materi Kelompok</p>
+          <p className="mt-1 font-mono text-2xl font-semibold text-ink tabular-nums">
             {stats.total}
           </p>
         </div>
         <div className="px-4 py-2">
-          <p className="text-xs font-medium text-slate-500">Draft Aktif</p>
-          <p className="mt-1 font-mono text-2xl font-semibold text-slate-900 tabular-nums">
+          <p className="text-xs font-medium text-faint">Draft Aktif</p>
+          <p className="mt-1 font-mono text-2xl font-semibold text-ink tabular-nums">
             {stats.draft}
           </p>
         </div>
         <div className="px-4 py-2">
-          <p className="text-xs font-medium text-slate-500">Telah Disubmit</p>
-          <p className="mt-1 font-mono text-2xl font-semibold text-slate-900 tabular-nums">
+          <p className="text-xs font-medium text-faint">Telah Disubmit</p>
+          <p className="mt-1 font-mono text-2xl font-semibold text-ink tabular-nums">
             {stats.submitted}
           </p>
         </div>
         <div className="px-4 py-2">
-          <p className="text-xs font-medium text-slate-500">Rata-rata Konsistensi</p>
-          <p className="mt-1 font-mono text-2xl font-semibold text-slate-900 tabular-nums">
+          <p className="text-xs font-medium text-faint">Rata-rata Konsistensi</p>
+          <p className="mt-1 font-mono text-2xl font-semibold text-ink tabular-nums">
             {stats.avgScore}%
           </p>
         </div>
@@ -144,7 +144,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
       <section className="mt-6 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
         <div className="relative w-full max-w-md">
           <Search
-            className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400"
+            className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-subtle"
             aria-hidden="true"
           />
           <input
@@ -161,7 +161,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
           <div
             role="group"
             aria-label="Filter jalur materi"
-            className="flex items-center gap-1 rounded-md bg-slate-100 p-1"
+            className="flex items-center gap-1 rounded-md bg-surface-sunken p-1"
           >
             {JALUR_OPTIONS.map((jalur) => (
               <button
@@ -170,8 +170,8 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                 onClick={() => setJalurFilter(jalur)}
                 className={`rounded-md px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
                   jalurFilter === jalur
-                    ? 'bg-white text-slate-900 shadow-xs'
-                    : 'text-slate-600 hover:text-slate-900'
+                    ? 'bg-surface text-ink shadow-xs'
+                    : 'text-muted hover:text-ink'
                 }`}
               >
                 {jalur}
@@ -182,7 +182,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
           <div
             role="group"
             aria-label="Filter status pengajuan"
-            className="flex items-center gap-1 rounded-md bg-slate-100 p-1"
+            className="flex items-center gap-1 rounded-md bg-surface-sunken p-1"
           >
             {(
               [
@@ -197,8 +197,8 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                 onClick={() => setStatusFilter(opt.value)}
                 className={`rounded-md px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
                   statusFilter === opt.value
-                    ? 'bg-white text-slate-900 shadow-xs'
-                    : 'text-slate-600 hover:text-slate-900'
+                    ? 'bg-surface text-ink shadow-xs'
+                    : 'text-muted hover:text-ink'
                 }`}
               >
                 {opt.label}
@@ -209,26 +209,26 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
       </section>
 
       {/* Form List Table (Desktop-First High Density) */}
-      <section className="mt-6 overflow-hidden rounded-lg border border-slate-200 bg-white">
+      <section className="mt-6 overflow-hidden rounded-lg border border-line bg-surface">
         {loading ? (
-          <div className="divide-y divide-slate-200 p-6">
+          <div className="divide-y divide-line p-6">
             {[1, 2, 3].map((row) => (
               <div key={row} className="flex items-center justify-between py-4 animate-pulse">
                 <div className="space-y-2">
-                  <div className="h-4 w-56 rounded bg-slate-200" />
-                  <div className="h-3 w-80 rounded bg-slate-100" />
+                  <div className="h-4 w-56 rounded bg-skeleton" />
+                  <div className="h-3 w-80 rounded bg-surface-sunken" />
                 </div>
-                <div className="h-8 w-28 rounded bg-slate-200" />
+                <div className="h-8 w-28 rounded bg-skeleton" />
               </div>
             ))}
           </div>
         ) : filteredForms.length === 0 ? (
           <div className="flex flex-col items-center justify-center px-6 py-16 text-center">
-            <FileText className="h-10 w-10 text-slate-300" aria-hidden="true" />
-            <h2 className="mt-4 text-lg font-semibold text-slate-900">
+            <FileText className="h-10 w-10 text-line-strong" aria-hidden="true" />
+            <h2 className="mt-4 text-lg font-semibold text-ink">
               Belum ada materi yang cocok
             </h2>
-            <p className="mt-1 max-w-md text-sm text-slate-500">
+            <p className="mt-1 max-w-md text-sm text-faint">
               Ubah kata kunci pencarian atau filter, atau mulai materi kerja kelompok baru untuk
               materi bina GPIB.
             </p>
@@ -245,7 +245,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
           <div className="overflow-x-auto">
             <table className="w-full border-collapse text-left text-sm">
               <thead>
-                <tr className="border-b border-slate-200 bg-slate-50 text-[11px] font-semibold tracking-wider text-slate-500 uppercase">
+                <tr className="border-b border-line bg-surface-muted text-micro font-semibold tracking-wider text-faint uppercase">
                   <th className="px-5 py-3.5">Kode & Materi</th>
                   <th className="px-4 py-3.5">Jalur & Status Materi</th>
                   <th className="px-4 py-3.5">Kelompok</th>
@@ -255,7 +255,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                   <th className="px-5 py-3.5 text-right">Aksi</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-200">
+              <tbody className="divide-y divide-line">
                 {filteredForms.map((form) => {
                   const progress = computeCompletionPercent(form);
                   const crosscheck =
@@ -266,23 +266,23 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                   return (
                     <tr
                       key={form.id}
-                      className="transition-colors hover:bg-slate-50/80"
+                      className="transition-colors hover:bg-surface-muted/80"
                     >
                       <td className="px-5 py-4 align-top">
                         <button
                           type="button"
                           onClick={() => onOpenForm(form.id)}
-                          className="group text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gpib-blue"
+                          className="group text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
                         >
                           <div className="flex items-baseline gap-2.5">
-                            <span className="font-mono text-xs font-semibold text-gpib-blue">
+                            <span className="font-mono text-xs font-semibold text-brand">
                               {form.kode || 'TANPA KODE'}
                             </span>
-                            <span className="font-semibold text-slate-900 group-hover:text-gpib-blue group-hover:underline">
+                            <span className="font-semibold text-ink group-hover:text-brand group-hover:underline">
                               {form.namaMateri || 'Materi Belum Diberi Nama'}
                             </span>
                           </div>
-                          <p className="mt-1 text-xs text-slate-500">
+                          <p className="mt-1 text-xs text-faint">
                             Diperbarui{' '}
                             {new Date(form.updatedAt).toLocaleDateString('id-ID', {
                               day: '2-digit',
@@ -295,37 +295,37 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                         </button>
                       </td>
 
-                      <td className="px-4 py-4 align-top text-xs text-slate-600">
-                        <span className="font-medium text-slate-800">{form.jalur}</span>
-                        <span className="mx-1.5 text-slate-300" aria-hidden="true">
+                      <td className="px-4 py-4 align-top text-xs text-muted">
+                        <span className="font-medium text-ink-soft">{form.jalur}</span>
+                        <span className="mx-1.5 text-line-strong" aria-hidden="true">
                           ·
                         </span>
                         <span
                           className={
-                            form.status === 'Dihapus' ? 'font-medium text-red-700' : ''
+                            form.status === 'Dihapus' ? 'font-medium text-danger-strong' : ''
                           }
                         >
                           {form.status}
                         </span>
                       </td>
 
-                      <td className="px-4 py-4 align-top text-xs text-slate-600">
+                      <td className="px-4 py-4 align-top text-xs text-muted">
                         {activeMembers.length > 0 ? (
                           <div>
-                            <p className="font-medium text-slate-800">
+                            <p className="font-medium text-ink-soft">
                               {activeMembers[0].nama}
                               {activeMembers.length > 1
                                 ? ` +${activeMembers.length - 1} lainnya`
                                 : ''}
                             </p>
-                            <p className="text-slate-500">{activeMembers[0].jemaat}</p>
+                            <p className="text-faint">{activeMembers[0].jemaat}</p>
                           </div>
                         ) : (
-                          <span className="text-slate-400">Belum diisi</span>
+                          <span className="text-subtle">Belum diisi</span>
                         )}
                       </td>
 
-                      <td className="px-4 py-4 align-top text-right font-mono text-xs font-medium text-slate-800 tabular-nums">
+                      <td className="px-4 py-4 align-top text-right font-mono text-xs font-medium text-ink-soft tabular-nums">
                         {progress}%
                       </td>
 
@@ -333,10 +333,10 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                         <span
                           className={
                             crosscheck.overallScore >= 80
-                              ? 'text-emerald-700'
+                              ? 'text-success-strong'
                               : crosscheck.overallScore >= 60
-                              ? 'text-amber-700'
-                              : 'text-red-700'
+                              ? 'text-warning-strong'
+                              : 'text-danger-strong'
                           }
                         >
                           {crosscheck.overallScore}%
@@ -345,11 +345,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
 
                       <td className="px-4 py-4 align-top text-xs">
                         <span
-                          className={`inline-flex items-center rounded-full border px-2 py-0.5 text-[11px] font-medium ${
-                            isSubmitted
-                              ? 'border-emerald-200 bg-emerald-50 text-emerald-800'
-                              : 'border-amber-200 bg-amber-50 text-amber-800'
-                          }`}
+                          className={`badge ${isSubmitted ? 'badge-success' : 'badge-warning'}`}
                         >
                           {isSubmitted ? 'Submitted' : 'Draft'}
                         </span>
@@ -371,7 +367,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                             aria-label={`Unduh PDF untuk ${form.kode || form.namaMateri}`}
                             title="Unduh PDF"
                             onClick={() => downloadFormPdf(form)}
-                            className="rounded-md p-1.5 text-slate-500 hover:bg-slate-100 hover:text-slate-900"
+                            className="rounded-md p-1.5 text-faint hover:bg-surface-sunken hover:text-ink"
                           >
                             <FileDown className="h-4 w-4" />
                           </button>
@@ -381,7 +377,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                             aria-label={`Ekspor JSON untuk ${form.kode || form.namaMateri}`}
                             title="Ekspor JSON"
                             onClick={() => downloadFormJson(form)}
-                            className="rounded-md p-1.5 text-slate-500 hover:bg-slate-100 hover:text-slate-900"
+                            className="rounded-md p-1.5 text-faint hover:bg-surface-sunken hover:text-ink"
                           >
                             <Download className="h-4 w-4" />
                           </button>
@@ -391,7 +387,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                             aria-label={`Duplikat form ${form.kode || form.namaMateri}`}
                             title="Duplikat Form"
                             onClick={() => onDuplicateForm(form)}
-                            className="rounded-md p-1.5 text-slate-500 hover:bg-slate-100 hover:text-slate-900"
+                            className="rounded-md p-1.5 text-faint hover:bg-surface-sunken hover:text-ink"
                           >
                             <Copy className="h-4 w-4" />
                           </button>
@@ -404,14 +400,14 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                                   onDeleteForm(form.id);
                                   setPendingDeleteId(null);
                                 }}
-                                className="rounded-md bg-red-600 px-2 py-1 text-xs font-medium text-white hover:bg-red-700 whitespace-nowrap"
+                                className="rounded-md bg-danger px-2 py-1 text-xs font-medium text-white hover:bg-danger-strong whitespace-nowrap"
                               >
                                 Hapus?
                               </button>
                               <button
                                 type="button"
                                 onClick={() => setPendingDeleteId(null)}
-                                className="rounded-md border border-slate-200 px-2 py-1 text-xs text-slate-600 hover:bg-slate-100"
+                                className="rounded-md border border-line px-2 py-1 text-xs text-muted hover:bg-surface-sunken"
                               >
                                 Batal
                               </button>
@@ -422,7 +418,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                               aria-label={`Hapus form ${form.kode || form.namaMateri}`}
                               title="Hapus Form"
                               onClick={() => setPendingDeleteId(form.id)}
-                              className="rounded-md p-1.5 text-slate-400 hover:bg-red-50 hover:text-red-700"
+                              className="rounded-md p-1.5 text-subtle hover:bg-danger-soft hover:text-danger-strong"
                             >
                               <Trash2 className="h-4 w-4" />
                             </button>

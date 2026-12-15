@@ -1,90 +1,16 @@
-@import "tailwindcss";
+/*
+ * Modul Bina GPIB — design identity entry point.
+ *
+ * Identity is modularized under `src/design/`:
+ *   01-tokens.css     every color/type/radius/shadow/container value
+ *   02-base.css       document defaults (reads tokens only)
+ *   03-components.css reusable primitives (.field, .btn-*, .badge, ...)
+ *   tokens.ts         TS mirror for SVG/PDF/PWA consumers
+ *
+ * Components must not declare raw palette values, hex colors, or
+ * arbitrary pixel values — reference the tokens instead.
+ */
 
-@theme {
-  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --font-serif: "Fraunces", ui-serif, Georgia, Cambria, serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-
-  /* Single institutional brand color — referenced everywhere via
-     gpib-blue / gpib-blue-dark utilities instead of arbitrary hex. */
-  --color-gpib-blue: #1e3a8a;
-  --color-gpib-blue-dark: #172554;
-  --color-gpib-gold: #d97706;
-}
-
-@layer base {
-  html {
-    font-family: var(--font-sans);
-    scroll-behavior: smooth;
-    -webkit-font-smoothing: antialiased;
-    text-rendering: optimizeLegibility;
-  }
-
-  body {
-    background-color: var(--color-slate-50);
-    color: var(--color-slate-900);
-  }
-
-  /* Serif is reserved for the document-like moments only: the page hero
-     and the brand wordmark. UI/panel/step headings stay in the sans. */
-  h1,
-  .font-display {
-    font-family: var(--font-serif);
-    text-wrap: balance;
-  }
-
-  ::selection {
-    background-color: color-mix(in srgb, var(--color-gpib-blue) 18%, transparent);
-  }
-
-  /* Quiet, thin scrollbars for internal scroll regions */
-  * {
-    scrollbar-width: thin;
-    scrollbar-color: var(--color-slate-300) transparent;
-  }
-}
-
-@layer components {
-  /* Form controls ---------------------------------------------------- */
-  .field {
-    @apply w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-gpib-blue focus:outline-none focus:ring-2 focus:ring-gpib-blue/15;
-  }
-
-  /* Buttons ---------------------------------------------------------- */
-  .btn-primary {
-    @apply inline-flex items-center justify-center gap-1.5 rounded-md bg-gpib-blue px-4 py-2 text-sm font-medium whitespace-nowrap text-white transition-colors hover:bg-gpib-blue-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gpib-blue disabled:cursor-not-allowed disabled:opacity-50;
-  }
-
-  .btn-secondary {
-    @apply inline-flex items-center justify-center gap-1.5 rounded-md border border-slate-300 bg-white px-3.5 py-2 text-sm font-medium whitespace-nowrap text-slate-700 transition-colors hover:border-slate-400 hover:bg-slate-50 hover:text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gpib-blue disabled:cursor-not-allowed disabled:opacity-50;
-  }
-
-  .btn-icon {
-    @apply inline-flex items-center justify-center rounded-md p-1.5 text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gpib-blue;
-  }
-
-  /* Surfaces --------------------------------------------------------- */
-  .card-panel {
-    @apply rounded-lg border border-slate-200 bg-white;
-  }
-
-  /* Type ------------------------------------------------------------- */
-  .eyebrow {
-    @apply text-[11px] font-semibold tracking-wider text-slate-500 uppercase;
-  }
-
-  .field-label {
-    @apply block text-xs font-medium text-slate-700;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
-}
+@import "./design/00-theme.css";
+@import "./design/02-base.css";
+@import "./design/03-components.css";

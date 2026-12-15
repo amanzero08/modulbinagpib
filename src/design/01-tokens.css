@@ -1,0 +1,89 @@
+/*
+ * Design identity — Layer 01: tokens.
+ *
+ * THE single place where the visual identity is defined. Components must
+ * reference these semantic tokens (bg-surface, text-ink, border-line,
+ * bg-brand, text-warning-strong, ...) instead of raw palette values
+ * (slate-*, emerald-*, arbitrary hex/px). To rebrand the application,
+ * edit this file only (plus the TS mirror in tokens.ts).
+ */
+
+@theme {
+  /* Typography ---------------------------------------------------------
+     Serif is reserved for document-like moments (page hero, brand
+     wordmark). All UI text uses the sans. */
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-serif: "Fraunces", ui-serif, Georgia, Cambria, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --text-micro: 0.6875rem; /* 11px — labels, pills, table meta */
+  --text-nano: 0.625rem; /* 10px — tiny source labels */
+
+  /* Layout ------------------------------------------------------------- */
+  --container-app: 90rem; /* 1440px application gutter width */
+
+  /* Corner radii ------------------------------------------------------- */
+  --radius-xs: 0.125rem;
+  --radius-sm: 0.25rem;
+  --radius-md: 0.375rem;
+  --radius-lg: 0.5rem;
+  --radius-xl: 0.75rem;
+  --radius-2xl: 1rem;
+
+  /* Elevation ---------------------------------------------------------- */
+  --shadow-xs: 0 1px 2px 0 rgb(15 23 42 / 0.04);
+  --shadow-sm: 0 1px 2px 0 rgb(15 23 42 / 0.05), 0 1px 3px 0 rgb(15 23 42 / 0.06);
+  --shadow-md: 0 4px 8px -2px rgb(15 23 42 / 0.08), 0 2px 4px -2px rgb(15 23 42 / 0.06);
+  --shadow-lg: 0 10px 20px -6px rgb(15 23 42 / 0.12), 0 4px 8px -4px rgb(15 23 42 / 0.08);
+  --shadow-xl: 0 20px 32px -12px rgb(15 23 42 / 0.18), 0 8px 16px -8px rgb(15 23 42 / 0.1);
+
+  /* Brand identity ----------------------------------------------------- */
+  --color-brand: #1e3a8a;
+  --color-brand-deep: #172554;
+  --color-accent: #f59e0b;
+
+  /* Surfaces & lines --------------------------------------------------- */
+  --color-surface: #ffffff;
+  --color-surface-muted: #f8fafc;
+  --color-surface-sunken: #f1f5f9;
+  --color-skeleton: #e2e8f0;
+  --color-overlay: rgb(2 6 23 / 0.5);
+  --color-line-soft: #f1f5f9;
+  --color-line: #e2e8f0;
+  --color-line-strong: #cbd5e1;
+  --color-line-stronger: #94a3b8;
+
+  /* Text --------------------------------------------------------------- */
+  --color-ink: #0f172a;
+  --color-ink-soft: #1e293b;
+  --color-body: #334155;
+  --color-muted: #475569;
+  --color-faint: #64748b;
+  --color-subtle: #94a3b8;
+
+  /* Semantic status — reserved for meaning, never decoration ----------- */
+  --color-success: #059669;
+  --color-success-strong: #047857;
+  --color-success-deep: #065f46;
+  --color-success-ink: #022c22;
+  --color-success-soft: #ecfdf5;
+  --color-success-line: #a7f3d0;
+  --color-success-line-strong: #6ee7b7;
+
+  --color-warning: #d97706;
+  --color-warning-strong: #b45309;
+  --color-warning-deep: #92400e;
+  --color-warning-ink: #78350f;
+  --color-warning-soft: #fffbeb;
+  --color-warning-line: #fde68a;
+  --color-warning-line-strong: #fcd34d;
+  --color-warning-fill: #f59e0b;
+
+  --color-danger: #dc2626;
+  --color-danger-strong: #b91c1c;
+  --color-danger-deep: #991b1b;
+  --color-danger-ink: #7f1d1d;
+  --color-danger-soft: #fef2f2;
+  --color-danger-line: #fecaca;
+  --color-danger-line-strong: #fca5a5;
+}

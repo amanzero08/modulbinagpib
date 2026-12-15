@@ -38,19 +38,19 @@ export const Langkah1Form: React.FC<Langkah1FormProps> = ({
 
   return (
     <div className="space-y-8">
-      <div className="border-b border-slate-200 pb-4">
-        <p className="text-xs font-medium text-slate-500">Langkah 1 dari 5 · 14 Kemampuan Utama</p>
-        <h2 className="mt-1 text-xl tracking-tight font-semibold text-slate-900">
+      <div className="border-b border-line pb-4">
+        <p className="text-xs font-medium text-faint">Langkah 1 dari 5 · 14 Kemampuan Utama</p>
+        <h2 className="mt-1 text-xl tracking-tight font-semibold text-ink">
           Kemampuan Utama (KU)
         </h2>
-        <p className="mt-1.5 text-sm text-slate-600">
+        <p className="mt-1.5 text-sm text-muted">
           Pertanyaan pemandu:{' '}
           <em>Kemampuan pemimpin apa yang paling perlu dibentuk oleh materi ini?</em> Pilih maksimal
           3 KU secara berurutan berdasarkan prioritas relevansi.
         </p>
       </div>
 
-      <div className="divide-y divide-slate-200">
+      <div className="divide-y divide-line">
         {SLOTS.map(({ key, label, required }) => {
           const currentValue = form.step1[key];
           const chosenKu = currentValue
@@ -61,14 +61,14 @@ export const Langkah1Form: React.FC<Langkah1FormProps> = ({
           return (
             <div key={key} className="space-y-3 py-5 first:pt-0 last:pb-0">
               <div className="flex items-baseline justify-between gap-4">
-                <label htmlFor={`select-${key}`} className="text-sm font-semibold text-slate-900">
-                  {label} {required && <span className="text-red-600">*</span>}
+                <label htmlFor={`select-${key}`} className="text-sm font-semibold text-ink">
+                  {label} {required && <span className="text-danger">*</span>}
                 </label>
                 {currentValue && (
                   <button
                     type="button"
                     onClick={() => handleSelect(key, '')}
-                    className="text-xs font-medium text-slate-500 hover:text-red-700"
+                    className="text-xs font-medium text-faint hover:text-danger-strong"
                   >
                     Kosongkan
                   </button>
@@ -99,17 +99,17 @@ export const Langkah1Form: React.FC<Langkah1FormProps> = ({
               </select>
 
               {chosenKu && (
-                <div className="border-t border-slate-100 pt-3 text-xs text-slate-600">
+                <div className="border-t border-line-soft pt-3 text-xs text-muted">
                   <p>
-                    <span className="font-semibold text-gpib-blue">
+                    <span className="font-semibold text-brand">
                       Profil Pemimpin {chosenKu.profilId}:
                     </span>{' '}
                     {profilMap.get(chosenKu.profilId)}
                   </p>
                   {aiMatch && (
-                    <p className="mt-1 text-slate-500">
+                    <p className="mt-1 text-faint">
                       Skor AI:{' '}
-                      <span className="font-mono font-semibold text-slate-800 tabular-nums">
+                      <span className="font-mono font-semibold text-ink-soft tabular-nums">
                         {aiMatch.score}%
                       </span>{' '}
                       · {aiMatch.reason}
@@ -123,20 +123,20 @@ export const Langkah1Form: React.FC<Langkah1FormProps> = ({
       </div>
 
       {/* Derived Profil Summary */}
-      <section className="rounded-lg border border-slate-200 bg-slate-50 p-5">
-        <h3 className="text-xs font-semibold text-slate-700">
+      <section className="rounded-lg border border-line bg-surface-muted p-5">
+        <h3 className="text-xs font-semibold text-body">
           Profil Pemimpin Terkait (Otomatis dari Pilihan Langkah 1)
         </h3>
         {derivedProfils.length === 0 ? (
-          <p className="mt-2 text-xs text-slate-500">
+          <p className="mt-2 text-xs text-faint">
             Pilih minimal 1 Kemampuan Utama di atas untuk melihat Profil Pemimpin terkait. Profil
             ini akan memfilter Perilaku Kunci pada Langkah 3.
           </p>
         ) : (
-          <ul className="mt-2.5 space-y-1.5 text-sm text-slate-800">
+          <ul className="mt-2.5 space-y-1.5 text-sm text-ink-soft">
             {derivedProfils.map((pid) => (
               <li key={pid} className="flex items-baseline gap-2">
-                <span className="font-mono text-xs font-semibold text-gpib-blue">
+                <span className="font-mono text-xs font-semibold text-brand">
                   Profil {pid}
                 </span>
                 <span>{profilMap.get(pid)}</span>
