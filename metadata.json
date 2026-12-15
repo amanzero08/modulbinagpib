@@ -1,0 +1,6 @@
+{
+  "name": "Form Modul-Bina GPIB",
+  "description": "Aplikasi PWA Desktop-First Form Kerja Kelompok untuk Lokakarya Kolaboratif Modul–Materi Bina GPIB (PKUPPG III) dengan dukungan Supabase di Docker, kolaborasi real-time, dan Asisten AI Gemini.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

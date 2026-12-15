@@ -1,0 +1,2793 @@
+# 📚 Dokumentasi Lengkap Aplikasi PWA Form Modul-Bina GPIB
+
+Berikut adalah rangkaian dokumen dalam format Markdown yang dapat Anda gunakan sebagai referensi pengembangan. Silakan simpan setiap file di folder `/docs` dalam repository Anda.
+
+---
+
+## 📄 File 1: `docs/01-PRD.md`
+
+```markdown
+# Product Requirements Document (PRD)
+## Aplikasi PWA Form Kerja Kelompok – Lokakarya Kolaboratif Modul–Materi Bina GPIB
+
+**Versi:** 1.0.0
+**Tanggal:** 15 Desember 2026
+**Status:** Draft
+**Pemilik Produk:** Departemen PPSDI-PPK, Bidang IV Majelis Sinode GPIB
+
+---
+
+## 1. Ringkasan Eksekutif
+
+### 1.1 Latar Belakang
+Lokakarya Kolaboratif Modul–Materi Bina GPIB berbasis PKUPPG III (2026–2046) memerlukan alat kerja digital yang memungkinkan kelompok peserta merancang materi bina secara terstruktur, kolaboratif, dan terintegrasi dengan kecerdasan buatan (AI). Form kerja kelompok saat ini masih berbasis dokumen Word/Excel yang menyulitkan sinkronisasi antar-anggota kelompok dan validasi konsistensi antar-langkah.
+
+### 1.2 Visi Produk
+Menyediakan platform PWA (Progressive Web App) berbasis web yang memungkinkan kelompok peserta lokakarya mengisi form kerja kolaboratif secara real-time, dengan bantuan AI untuk rekomendasi, crosscheck konsistensi, dan auto-fill Tujuan Instruksional Khusus (TIK).
+
+### 1.3 Tujuan Bisnis
+- Mempermudah proses pengisian form kerja kelompok dalam Lokakarya (9–11 Desember 2026)
+- Menjamin konsistensi antar-langkah (KU → Karakter → PK → TIK)
+- Mengurangi waktu penyusunan form dari 2-3 jam menjadi 45-60 menit
+- Menghasilkan data terstruktur yang siap diekspor ke Tim Penulis
+
+### 1.4 Sasaran Pengguna
+| Persona | Deskripsi |
+|---------|-----------|
+| **Peserta Lokakarya** | Pendeta, Presbiter, warga GPIB yang mengisi form di kelompok |
+| **Pemandu Diskusi** | Memandu alur pengisian, memastikan semua suara terakomodasi |
+| **Pencatat** | Menginput jawaban ke form atas nama kelompok |
+| **Tim Penulis** | Mengunduh hasil form sebagai rujukan penulisan materi |
+| **Admin Departemen** | Memantau progress pengisian seluruh kelompok |
+
+---
+
+## 2. Ruang Lingkup Produk
+
+### 2.1 In-Scope
+- Form 6 bagian (Bagian 0 + Langkah 1–5)
+- Multi-user real-time per form (tanpa autentikasi)
+- AI recommendation untuk Langkah 1, 2, 3 (max 3 isian, ranked)
+- AI crosscheck konsistensi antar-langkah
+- AI auto-fill untuk Langkah 4 (TIK)
+- Export PDF & JSON
+- PWA (offline-first, installable)
+- Desktop-first responsive design
+
+### 2.2 Out-of-Scope (Fase 1)
+- Autentikasi pengguna (akan ditambahkan di Fase 2)
+- Mobile-first design
+- Integrasi dengan sistem HR GPIB
+- Payment gateway
+- Social sharing
+
+---
+
+## 3. Fitur Utama
+
+### 3.1 Bagian 0 – Identitas Kelompok & Materi
+**Deskripsi:** Form pengisian data dasar sebelum masuk ke Langkah 1.
+
+**Field:**
+- Anggota Tim Kerja (dinamis, max 10 orang): nama, jemaat/mupel/lembaga
+- Kode modul (text, contoh: "F4")
+- Jalur (radio: Inti / Kategorial / Fungsional / Area)
+- Nama materi (text)
+- Status materi (radio: Perelevansian / Baru / Dihapus)
+- Alasan (text, wajib jika status = Dihapus)
+
+**Validasi:**
+- Minimal 1 anggota tim
+- Kode modul tidak boleh kosong
+- Jika status = Dihapus, form berhenti di sini
+
+### 3.2 Langkah 1 – Kemampuan Utama (KU)
+**Deskripsi:** Pilih maksimal 3 dari 14 Kemampuan Utama, diurutkan berdasarkan relevansi.
+
+**Field:**
+- Pilihan 1 (wajib): dropdown dengan ranking AI
+- Pilihan 2 (opsional): dropdown dengan ranking AI
+- Pilihan 3 (opsional): dropdown dengan ranking AI
+
+**Aturan Bisnis:**
+- Setiap KU otomatis menampilkan Profil yang terkait
+- Tidak boleh memilih KU yang sama berulang
+- AI merekomendasikan top-3 berdasarkan nama materi + jalur
+
+### 3.3 Langkah 2 – Karakter Kristus (Kompetensi Inti)
+**Deskripsi:** Pilih maksimal 3 dari 35 Karakter Kristus.
+
+**Field:**
+- Pilihan 1 (wajib)
+- Pilihan 2 (opsional)
+- Pilihan 3 (opsional)
+
+**Aturan Bisnis:**
+- AI merekomendasikan top-3 berdasarkan KU yang dipilih di Langkah 1
+- Menampilkan definisi karakter saat di-hover
+
+### 3.4 Langkah 3 – Perilaku Kunci (PK)
+**Deskripsi:** Pilih maksimal 3 dari 49 Perilaku Kunci.
+
+**Field:**
+- Pilihan 1 (wajib)
+- Pilihan 2 (opsional)
+- Pilihan 3 (opsional)
+
+**Aturan Bisnis:**
+- AI merekomendasikan top-3 berdasarkan Profil dari Langkah 1
+- Filter otomatis: hanya tampilkan PK dari Profil yang dipilih di Langkah 1
+- Tips: "Mulailah dari profil yang kelompok pilih di Langkah 1"
+
+### 3.5 Langkah 4 – Dimensi Kompetensi (TIK)
+**Deskripsi:** Rumuskan 4 Tujuan Instruksional Khusus.
+
+**Field:**
+- Sikap Spiritual (textarea, max 500 karakter)
+- Sikap Sosial (textarea, max 500 karakter)
+- Pengetahuan (textarea, max 500 karakter)
+- Keterampilan (textarea, max 500 karakter)
+
+**Fitur AI:**
+- Tombol "Generate dengan AI" → auto-fill berdasarkan Langkah 1-3
+- User dapat mengedit hasil AI
+- Indikator "AI-generated" vs "manual"
+
+### 3.6 Langkah 5 – Tim Penulis
+**Deskripsi:** Usulkan maksimal 3 orang Tim Penulis + narasumber pendamping.
+
+**Field:**
+- 3 role (Koordinator Teologis, Penulis Konteks, Penulis Pembelajaran): nama, asal
+- Narasumber pendamping (opsional): keahlian, nama, asal
+
+**Validasi:**
+- Minimal 1 Tim Penulis
+- Ceklist: campuran gender, lintas jemaat, generasi muda
+
+---
+
+## 4. Kriteria Keberhasilan (Success Metrics)
+
+| Metrik | Target | Cara Ukur |
+|--------|--------|-----------|
+| Waktu pengisian form | < 60 menit | Timestamp mulai–selesai |
+| Konsistensi antar-langkah (AI score) | ≥ 80% | Crosscheck AI |
+| Adoption rate saat Lokakarya | ≥ 90% kelompok | Jumlah form submitted |
+| User satisfaction | ≥ 4/5 | Survey post-lokakarya |
+| Zero data loss | 100% | Auto-save setiap 5 detik |
+
+---
+
+## 5. Asumsi & Kendala
+
+### 5.1 Asumsi
+- Peserta memiliki akses ke laptop/tablet dengan browser modern
+- Koneksi internet tersedia di lokasi Lokakarya (fallback: offline mode)
+- Data master (KU, Karakter, PK) sudah final per November 2026
+
+### 5.2 Kendala
+- Tidak ada autentikasi → risiko pengisian form oleh pihak tidak berwenang
+- Keterbatasan API quota Gemini → perlu caching rekomendasi AI
+- Waktu pengembangan terbatas (deadline: 8 Desember 2026 untuk uji coba)
+
+---
+
+## 6. Risiko & Mitigasi
+
+| Risiko | Dampak | Probabilitas | Mitigasi |
+|--------|--------|--------------|----------|
+| AI hallucination | Rekomendasi tidak relevan | Sedang | Tampilkan reasoning + user override |
+| Latency AI > 5 detik | UX buruk | Sedang | Streaming response + skeleton |
+| Data master berubah | Form tidak sinkron | Rendah | Versioning tabel master |
+| Offline sync conflict | Data hilang | Rendah | Last-write-wins + conflict log |
+| Multi-user race condition | Data bertabrakan | Sedang | Supabase Realtime + optimistic UI |
+
+---
+
+## 7. Roadmap Produk
+
+### Fase 1 (MVP) – 8 Desember 2026
+- Form Bagian 0 + Langkah 1-5
+- AI recommendation & crosscheck
+- Multi-user real-time
+- Export PDF
+
+### Fase 2 – Q1 2027
+- Autentikasi (SSO GPIB)
+- Template library
+- Version history
+- Dashboard admin
+
+### Fase 3 – Q2 2027
+- Mobile-first optimization
+- Integrasi Kurikulum Integratif
+- Analytics & reporting
+
+---
+
+## 8. Dependensi
+
+- **Dokumen Rujukan:**
+  - PKUPPG III (2025)
+  - Kamus Kompetensi (Naskah Teologis)
+  - Katalog Materi Bina GPIB 2021
+  - Kerangka Berpikir Modul–Materi Bina v3
+
+- **Tim:**
+  - Product Owner: Departemen PPSDI-PPK
+  - Developer: Tim IT GPIB / vendor
+  - AI Engineer: Specialist Gemini integration
+  - Designer: UI/UX GPIB brand guideline
+
+---
+
+## 9. Persetujuan
+
+| Peran | Nama | Tanda Tangan | Tanggal |
+|-------|------|--------------|---------|
+| Product Owner | _____________ | _____________ | _____________ |
+| Tech Lead | _____________ | _____________ | _____________ |
+| AI Engineer | _____________ | _____________ | _____________ |
+```
+
+---
+
+## 📄 File 2: `docs/02-TECHNICAL-ARCHITECTURE.md`
+
+```markdown
+# Technical Architecture Document
+## Aplikasi PWA Form Modul-Bina GPIB
+
+**Versi:** 1.0.0
+**Tanggal:** 15 Desember 2026
+
+---
+
+## 1. Stack Teknologi
+
+### 1.1 Frontend
+| Teknologi | Versi | Fungsi |
+|-----------|-------|--------|
+| Next.js | 14+ (App Router) | Framework React + SSR/SSG |
+| React | 18+ | UI library |
+| TypeScript | 5+ | Type safety |
+| Tailwind CSS | 3+ | Utility-first CSS |
+| Shadcn UI | Latest | Component library |
+| React Hook Form | 7+ | Form state management |
+| Zod | 3+ | Schema validation |
+| Zustand | 4+ | Client state |
+| next-pwa | - | PWA support |
+
+### 1.2 Backend & Database
+| Teknologi | Versi | Fungsi |
+|-----------|-------|--------|
+| Supabase | Latest | PostgreSQL + Realtime + Storage |
+| Drizzle ORM | 0.29+ | Type-safe SQL |
+| Next.js API Routes | - | Backend endpoints |
+
+### 1.3 AI & External Services
+| Teknologi | Versi | Fungsi |
+|-----------|-------|--------|
+| Google Gemini | 1.5 Pro / Flash | Recommendation, crosscheck, auto-fill |
+| Vercel AI SDK | 3+ | Streaming AI responses |
+
+### 1.4 DevOps & Tools
+| Tool | Fungsi |
+|------|--------|
+| Vercel | Deployment |
+| GitHub | Version control |
+| pnpm | Package manager |
+| ESLint + Prettier | Code quality |
+
+---
+
+## 2. Arsitektur Sistem
+
+```
+┌─────────────────────────────────────────────────────────────────┐
+│                        CLIENT (PWA)                              │
+│  ┌──────────────┐  ┌──────────────┐  ┌──────────────────────┐  │
+│  │  Next.js App │  │ Shadcn UI    │  │  Zustand Store       │  │
+│  │  (App Router)│  │ Components   │  │  (form state)        │  │
+│  └──────┬───────┘  └──────────────┘  └──────────┬───────────┘  │
+│         │                                         │              │
+│         │         ┌───────────────────┐          │              │
+│         └────────►│  React Query      │◄─────────┘              │
+│                   │  (data fetching)  │                         │
+│                   └─────────┬─────────┘                         │
+└─────────────────────────────┼───────────────────────────────────┘
+                              │ HTTPS
+                              ▼
+┌─────────────────────────────────────────────────────────────────┐
+│                     NEXT.JS API LAYER                            │
+│  ┌──────────────┐  ┌──────────────┐  ┌──────────────────────┐  │
+│  │ /api/form/*  │  │ /api/ai/*    │  │ /api/export/*        │  │
+│  │ CRUD form    │  │ Gemini calls │  │ PDF/JSON generation  │  │
+│  └──────┬───────┘  └──────┬───────┘  └──────────────────────┘  │
+└─────────┼─────────────────┼─────────────────────────────────────┘
+          │                 │
+          ▼                 ▼
+┌──────────────────┐  ┌──────────────────┐
+│   SUPABASE       │  │  GEMINI API      │
+│  ┌────────────┐  │  │  ┌────────────┐  │
+│  │ PostgreSQL │  │  │  │ 1.5 Pro    │  │
+│  │ (Drizzle)  │  │  │  │ (recommend)│  │
+│  └────────────┘  │  │  └────────────┘  │
+│  ┌────────────┐  │  │  ┌────────────┐  │
+│  │ Realtime   │  │  │  │ 1.5 Flash  │  │
+│  │ (collab)   │  │  │  │ (crosscheck│  │
+│  └────────────┘  │  │  │  fast)     │  │
+└──────────────────┘  └──────────────────┘
+```
+
+---
+
+## 3. Struktur Folder
+
+```
+form-modul-bina/
+├── docs/                          # Dokumentasi (file ini)
+├── public/
+│   ├── manifest.json              # PWA manifest
+│   ├── sw.js                      # Service worker
+│   └── icons/                     # App icons
+├── src/
+│   ├── app/
+│   │   ├── layout.tsx             # Root layout
+│   │   ├── page.tsx               # Landing page
+│   │   ├── form/
+│   │   │   ├── [formId]/
+│   │   │   │   ├── page.tsx       # Form container
+│   │   │   │   ├── bagian-0/
+│   │   │   │   ├── langkah-1/
+│   │   │   │   ├── langkah-2/
+│   │   │   │   ├── langkah-3/
+│   │   │   │   ├── langkah-4/
+│   │   │   │   └── langkah-5/
+│   │   │   └── baru/
+│   │   │       └── page.tsx       # Create new form
+│   │   ├── api/
+│   │   │   ├── form/
+│   │   │   │   ├── route.ts       # GET/POST forms
+│   │   │   │   └── [formId]/
+│   │   │   │       └── route.ts   # GET/PUT/DELETE form
+│   │   │   ├── ai/
+│   │   │   │   ├── recommend/route.ts
+│   │   │   │   ├── crosscheck/route.ts
+│   │   │   │   └── generate-tik/route.ts
+│   │   │   └── export/
+│   │   │       └── pdf/route.ts
+│   │   └── admin/
+│   │       └── page.tsx           # Admin dashboard
+│   ├── components/
+│   │   ├── ui/                    # Shadcn components
+│   │   ├── form/
+│   │   │   ├── form-stepper.tsx
+│   │   │   ├── bagian-0-form.tsx
+│   │   │   ├── langkah-1-form.tsx
+│   │   │   ├── langkah-2-form.tsx
+│   │   │   ├── langkah-3-form.tsx
+│   │   │   ├── langkah-4-form.tsx
+│   │   │   ├── langkah-5-form.tsx
+│   │   │   └── ai-assistant-panel.tsx
+│   │   └── shared/
+│   │       ├── header.tsx
+│   │       ├── sidebar.tsx
+│   │       └── loading-skeleton.tsx
+│   ├── lib/
+│   │   ├── db/
+│   │   │   ├── schema.ts          # Drizzle schema
+│   │   │   ├── index.ts           # DB client
+│   │   │   └── seed.ts            # Seed data
+│   │   ├── ai/
+│   │   │   ├── gemini.ts          # Gemini client
+│   │   │   ├── prompts/
+│   │   │   │   ├── recommend.ts
+│   │   │   │   ├── crosscheck.ts
+│   │   │   │   └── generate-tik.ts
+│   │   │   └── cache.ts           # AI response cache
+│   │   ├── validators/
+│   │   │   ├── form-schema.ts     # Zod schemas
+│   │   │   └── ai-response.ts
+│   │   ├── utils/
+│   │   │   ├── cn.ts              # Classnames
+│   │   │   ├── pdf-generator.ts
+│   │   │   └── export.ts
+│   │   └── constants/
+│   │       ├── profil.ts
+│   │       ├── karakter.ts
+│   │       └── perilaku-kunci.ts
+│   ├── hooks/
+│   │   ├── use-form.ts
+│   │   ├── use-ai-recommend.ts
+│   │   ├── use-realtime.ts
+│   │   └── use-autosave.ts
+│   ├── stores/
+│   │   └── form-store.ts          # Zustand store
+│   └── types/
+│       ├── form.ts
+│       ├── ai.ts
+│       └── database.ts
+├── drizzle.config.ts
+├── next.config.js
+├── tailwind.config.ts
+├── tsconfig.json
+├── package.json
+└── .env.local
+```
+
+---
+
+## 4. Alur Data
+
+### 4.1 Alur Pengisian Form
+```
+User buka /form/baru
+    │
+    ▼
+POST /api/form → Supabase insert form_groups
+    │
+    ▼
+Redirect ke /form/[formId]/bagian-0
+    │
+    ▼
+User isi Bagian 0 → Zustand store → Autosave (5s)
+    │
+    ▼
+POST /api/form/[formId]/bagian-0 → Supabase update
+    │
+    ▼
+Realtime broadcast ke semua user di form yang sama
+    │
+    ▼
+User klik "Selanjutnya" → Langkah 1
+    │
+    ▼
+GET /api/ai/recommend?step=1&materi=... → Gemini
+    │
+    ▼
+Tampilkan top-3 rekomendasi → User pilih
+    │
+    ▼
+... (ulangi untuk Langkah 2-5)
+    │
+    ▼
+User klik "Selesai" → Generate PDF → Download
+```
+
+### 4.2 Alur Kolaborasi Real-time
+```
+User A edit field X
+    │
+    ▼
+Zustand update local state
+    │
+    ▼
+Supabase Realtime broadcast
+    │
+    ▼
+User B, C, D terima update
+    │
+    ▼
+UI mereka auto-refresh
+```
+
+---
+
+## 5. Strategi Caching AI
+
+| Tipe | Cache Duration | Key |
+|------|----------------|-----|
+| Rekomendasi KU | 24 jam | `rec:ku:{materiId}:{jalur}` |
+| Rekomendasi Karakter | 24 jam | `rec:karakter:{kuIds.join(',')}` |
+| Rekomendasi PK | 24 jam | `rec:pk:{profilIds.join(',')}` |
+| Crosscheck | 5 menit | `cross:{formId}:{hash}` |
+| Generate TIK | 1 jam | `tik:{hashStep123}` |
+
+**Implementasi:** Redis (via Supabase Edge Functions) atau in-memory cache untuk MVP.
+
+---
+
+## 6. Keamanan
+
+### 6.1 Tanpa Autentikasi (Fase 1)
+- Form ID adalah UUID v4 (sulit ditebak)
+- Share link = akses penuh (risiko diterima)
+- Rate limiting: 100 req/menit per IP
+- Sanitasi semua input (Zod + DOMPurify)
+
+### 6.2 Validasi
+- Server-side validation (Zod)
+- Client-side validation (React Hook Form + Zod)
+- SQL injection prevention (Drizzle ORM)
+- XSS prevention (React default escaping)
+
+### 6.3 Environment Variables
+```env
+# Supabase
+NEXT_PUBLIC_SUPABASE_URL=
+NEXT_PUBLIC_SUPABASE_ANON_KEY=
+SUPABASE_SERVICE_ROLE_KEY=
+
+# Gemini
+GEMINI_API_KEY=
+
+# App
+NEXT_PUBLIC_APP_URL=
+NODE_ENV=
+```
+
+---
+
+## 7. Performance Targets
+
+| Metrik | Target |
+|--------|--------|
+| First Contentful Paint | < 1.5s |
+| Largest Contentful Paint | < 2.5s |
+| Time to Interactive | < 3.5s |
+| Cumulative Layout Shift | < 0.1 |
+| Bundle size (initial) | < 200KB gzipped |
+| API response time | < 500ms (non-AI) |
+| AI recommendation | < 3s (streaming) |
+
+---
+
+## 8. Monitoring & Logging
+
+- **Error tracking:** Sentry
+- **Analytics:** Vercel Analytics
+- **AI usage:** Custom logging ke Supabase table `ai_usage_logs`
+- **Performance:** Lighthouse CI di setiap PR
+
+---
+
+## 9. Deployment
+
+```yaml
+# vercel.json
+{
+  "framework": "nextjs",
+  "buildCommand": "pnpm build",
+  "devCommand": "pnpm dev",
+  "installCommand": "pnpm install",
+  "regions": ["sin1"],
+  "env": {
+    "NODE_ENV": "production"
+  }
+}
+```
+
+**CD/CD Pipeline:**
+1. Push ke `main` → Vercel auto-deploy
+2. Run Drizzle migration → Supabase
+3. Smoke test → Notify Slack
+```
+
+---
+
+## 📄 File 3: `docs/03-DATABASE-SCHEMA.md`
+
+```markdown
+# Database Schema Document
+## Supabase + Drizzle ORM
+
+**Versi:** 1.0.0
+**Tanggal:** 15 Desember 2026
+
+---
+
+## 1. ERD (Entity Relationship Diagram)
+
+```
+┌─────────────────┐       ┌─────────────────┐
+│ profil_pemimpin │       │ kemampuan_utama │
+├─────────────────┤       ├─────────────────┤
+│ id (PK)         │◄──┐   │ id (PK)         │
+│ nama            │   │   │ profil_id (FK)  │──┐
+└─────────────────┘   │   │ nama            │  │
+                      │   └─────────────────┘  │
+                      │                        │
+┌─────────────────┐   │   ┌─────────────────┐  │
+│ karakter_kristus│   │   │  perilaku_kunci │  │
+├─────────────────┤   │   ├─────────────────┤  │
+│ id (PK)         │   │   │ id (PK)         │  │
+│ nama            │   │   │ profil_id (FK)  │──┘
+│ definisi        │   │   │ deskripsi       │
+└─────────────────┘   │   └─────────────────┘
+                      │
+                      │   ┌─────────────────┐
+                      └───│  form_groups    │
+                          ├─────────────────┤
+                          │ id (PK, UUID)   │
+                          │ kode            │
+                          │ nama_materi     │
+                          │ jalur           │
+                          │ status          │
+                          │ alasan_hapus    │
+                          │ anggota_tim     │
+                          │ created_at      │
+                          │ updated_at      │
+                          └────────┬────────┘
+                                   │
+            ┌──────────────────────┼──────────────────────┐
+            │                      │                      │
+            ▼                      ▼                      ▼
+   ┌────────────────┐    ┌────────────────┐    ┌────────────────┐
+   │  form_step1    │    │  form_step2    │    │  form_step3    │
+   ├────────────────┤    ├────────────────┤    ├────────────────┤
+   │ id (PK)        │    │ id (PK)        │    │ id (PK)        │
+   │ form_id (FK)   │    │ form_id (FK)   │    │ form_id (FK)   │
+   │ ku_id_1 (FK)   │    │ karakter_id_1  │    │ pk_id_1 (FK)   │
+   │ ku_id_2 (FK)   │    │ karakter_id_2  │    │ pk_id_2 (FK)   │
+   │ ku_id_3 (FK)   │    │ karakter_id_3  │    │ pk_id_3 (FK)   │
+   │ ai_score       │    │ ai_score       │    │ ai_score       │
+   └────────────────┘    └────────────────┘    └────────────────┘
+
+   ┌────────────────┐    ┌────────────────┐
+   │  form_step4    │    │  form_step5    │
+   ├────────────────┤    ├────────────────┤
+   │ id (PK)        │    │ id (PK)        │
+   │ form_id (FK)   │    │ form_id (FK)   │
+   │ sikap_spiritual│    │ tim_penulis    │
+   │ sikap_sosial   │    │ narasumber     │
+   │ pengetahuan    │    │ checklist      │
+   │ keterampilan   │    │ submitted_at   │
+   │ ai_generated   │    │ status         │
+   └────────────────┘    └────────────────┘
+```
+
+---
+
+## 2. Drizzle Schema (TypeScript)
+
+```typescript
+// src/lib/db/schema.ts
+import {
+  pgTable,
+  uuid,
+  varchar,
+  text,
+  jsonb,
+  integer,
+  boolean,
+  timestamp,
+  real,
+} from 'drizzle-orm/pg-core';
+import { relations } from 'drizzle-orm';
+
+// ============================================
+// MASTER DATA (seed dari dokumen GPIB)
+// ============================================
+
+export const profilPemimpin = pgTable('profil_pemimpin', {
+  id: integer('id').primaryKey(), // 1-7
+  nama: varchar('nama', { length: 255 }).notNull(),
+});
+
+export const profilPemimpinRelations = relations(profilPemimpin, ({ many }) => ({
+  kemampuanUtama: many(kemampuanUtama),
+  perilakuKunci: many(perilakuKunci),
+}));
+
+export const kemampuanUtama = pgTable('kemampuan_utama', {
+  id: integer('id').primaryKey(), // 1-14
+  profilId: integer('profil_id')
+    .references(() => profilPemimpin.id)
+    .notNull(),
+  nama: text('nama').notNull(),
+});
+
+export const kemampuanUtamaRelations = relations(kemampuanUtama, ({ one }) => ({
+  profil: one(profilPemimpin, {
+    fields: [kemampuanUtama.profilId],
+    references: [profilPemimpin.id],
+  }),
+}));
+
+export const karakterKristus = pgTable('karakter_kristus', {
+  id: integer('id').primaryKey(), // 1-35
+  nama: varchar('nama', { length: 100 }).notNull(),
+  definisi: text('definisi'),
+});
+
+export const perilakuKunci = pgTable('perilaku_kunci', {
+  id: integer('id').primaryKey(), // 1-49
+  profilId: integer('profil_id')
+    .references(() => profilPemimpin.id)
+    .notNull(),
+  deskripsi: text('deskripsi').notNull(),
+});
+
+export const perilakuKunciRelations = relations(perilakuKunci, ({ one }) => ({
+  profil: one(profilPemimpin, {
+    fields: [perilakuKunci.profilId],
+    references: [profilPemimpin.id],
+  }),
+}));
+
+// ============================================
+// FORM SUBMISSION
+// ============================================
+
+export const formGroups = pgTable('form_groups', {
+  id: uuid('id').defaultRandom().primaryKey(),
+  kode: varchar('kode', { length: 20 }).notNull(), // "F4"
+  namaMateri: varchar('nama_materi', { length: 255 }).notNull(),
+  jalur: varchar('jalur', { length: 50 }).notNull(), // Inti/Kategorial/Fungsional/Area
+  status: varchar('status', { length: 50 }).notNull(), // Perelevansian/Baru/Dihapus
+  alasanHapus: text('alasan_hapus'),
+  anggotaTim: jsonb('anggota_tim').$type<
+    Array<{ nama: string; jemaat: string }>
+  >(),
+  createdAt: timestamp('created_at').defaultNow().notNull(),
+  updatedAt: timestamp('updated_at').defaultNow().notNull(),
+});
+
+export const formGroupsRelations = relations(formGroups, ({ one }) => ({
+  step1: one(formStep1, { fields: [formGroups.id], references: [formStep1.formId] }),
+  step2: one(formStep2, { fields: [formGroups.id], references: [formStep2.formId] }),
+  step3: one(formStep3, { fields: [formGroups.id], references: [formStep3.formId] }),
+  step4: one(formStep4, { fields: [formGroups.id], references: [formStep4.formId] }),
+  step5: one(formStep5, { fields: [formGroups.id], references: [formStep5.formId] }),
+}));
+
+export const formStep1 = pgTable('form_step1', {
+  id: uuid('id').defaultRandom().primaryKey(),
+  formId: uuid('form_id')
+    .references(() => formGroups.id, { onDelete: 'cascade' })
+    .notNull()
+    .unique(),
+  kuId1: integer('ku_id_1').references(() => kemampuanUtama.id),
+  kuId2: integer('ku_id_2').references(() => kemampuanUtama.id),
+  kuId3: integer('ku_id_3').references(() => kemampuanUtama.id),
+  aiScore: jsonb('ai_score').$type<
+    Array<{ kuId: number; score: number; reason: string }>
+  >(),
+  updatedAt: timestamp('updated_at').defaultNow().notNull(),
+});
+
+export const formStep2 = pgTable('form_step2', {
+  id: uuid('id').defaultRandom().primaryKey(),
+  formId: uuid('form_id')
+    .references(() => formGroups.id, { onDelete: 'cascade' })
+    .notNull()
+    .unique(),
+  karakterId1: integer('karakter_id_1').references(() => karakterKristus.id),
+  karakterId2: integer('karakter_id_2').references(() => karakterKristus.id),
+  karakterId3: integer('karakter_id_3').references(() => karakterKristus.id),
+  aiScore: jsonb('ai_score').$type<
+    Array<{ karakterId: number; score: number; reason: string }>
+  >(),
+  updatedAt: timestamp('updated_at').defaultNow().notNull(),
+});
+
+export const formStep3 = pgTable('form_step3', {
+  id: uuid('id').defaultRandom().primaryKey(),
+  formId: uuid('form_id')
+    .references(() => formGroups.id, { onDelete: 'cascade' })
+    .notNull()
+    .unique(),
+  pkId1: integer('pk_id_1').references(() => perilakuKunci.id),
+  pkId2: integer('pk_id_2').references(() => perilakuKunci.id),
+  pkId3: integer('pk_id_3').references(() => perilakuKunci.id),
+  aiScore: jsonb('ai_score').$type<
+    Array<{ pkId: number; score: number; reason: string }>
+  >(),
+  updatedAt: timestamp('updated_at').defaultNow().notNull(),
+});
+
+export const formStep4 = pgTable('form_step4', {
+  id: uuid('id').defaultRandom().primaryKey(),
+  formId: uuid('form_id')
+    .references(() => formGroups.id, { onDelete: 'cascade' })
+    .notNull()
+    .unique(),
+  sikapSpiritual: text('sikap_spiritual'),
+  sikapSosial: text('sikap_sosial'),
+  pengetahuan: text('pengetahuan'),
+  keterampilan: text('keterampilan'),
+  aiGenerated: boolean('ai_generated').default(false),
+  updatedAt: timestamp('updated_at').defaultNow().notNull(),
+});
+
+export const formStep5 = pgTable('form_step5', {
+  id: uuid('id').defaultRandom().primaryKey(),
+  formId: uuid('form_id')
+    .references(() => formGroups.id, { onDelete: 'cascade' })
+    .notNull()
+    .unique(),
+  timPenulis: jsonb('tim_penulis').$type<
+    Array<{
+      peran: 'teologis' | 'konteks' | 'pembelajaran';
+      nama: string;
+      asal: string;
+    }>
+  >(),
+  narasumber: jsonb('narasumber').$type<{
+    keahlian: string;
+    nama: string;
+    asal: string;
+  } | null>(),
+  checklist: jsonb('checklist').$type<{
+    ketigaPeranTerisi: boolean;
+    campuranGender: boolean;
+    generasiMuda: boolean;
+    lintasJemaat: boolean;
+    tenagaIntern: boolean;
+  }>(),
+  status: varchar('status', { length: 20 }).default('draft'), // draft/submitted
+  submittedAt: timestamp('submitted_at'),
+  updatedAt: timestamp('updated_at').defaultNow().notNull(),
+});
+
+// ============================================
+// AI USAGE LOGS
+// ============================================
+
+export const aiUsageLogs = pgTable('ai_usage_logs', {
+  id: uuid('id').defaultRandom().primaryKey(),
+  formId: uuid('form_id'),
+  tipe: varchar('tipe', { length: 50 }).notNull(), // recommend/crosscheck/generate-tik
+  inputHash: varchar('input_hash', { length: 64 }),
+  outputTokens: integer('output_tokens'),
+  latencyMs: integer('latency_ms'),
+  cached: boolean('cached').default(false),
+  createdAt: timestamp('created_at').defaultNow().notNull(),
+});
+```
+
+---
+
+## 3. SQL Migration (Supabase)
+
+```sql
+-- migrations/001_initial.sql
+
+-- Enable UUID
+CREATE EXTENSION IF NOT EXISTS "uuid-ossp";
+
+-- Master data tables
+CREATE TABLE profil_pemimpin (
+  id INTEGER PRIMARY KEY,
+  nama VARCHAR(255) NOT NULL
+);
+
+CREATE TABLE kemampuan_utama (
+  id INTEGER PRIMARY KEY,
+  profil_id INTEGER NOT NULL REFERENCES profil_pemimpin(id),
+  nama TEXT NOT NULL
+);
+
+CREATE TABLE karakter_kristus (
+  id INTEGER PRIMARY KEY,
+  nama VARCHAR(100) NOT NULL,
+  definisi TEXT
+);
+
+CREATE TABLE perilaku_kunci (
+  id INTEGER PRIMARY KEY,
+  profil_id INTEGER NOT NULL REFERENCES profil_pemimpin(id),
+  deskripsi TEXT NOT NULL
+);
+
+-- Form tables
+CREATE TABLE form_groups (
+  id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+  kode VARCHAR(20) NOT NULL,
+  nama_materi VARCHAR(255) NOT NULL,
+  jalur VARCHAR(50) NOT NULL,
+  status VARCHAR(50) NOT NULL,
+  alasan_hapus TEXT,
+  anggota_tim JSONB,
+  created_at TIMESTAMP DEFAULT NOW(),
+  updated_at TIMESTAMP DEFAULT NOW()
+);
+
+CREATE TABLE form_step1 (
+  id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+  form_id UUID NOT NULL REFERENCES form_groups(id) ON DELETE CASCADE UNIQUE,
+  ku_id_1 INTEGER REFERENCES kemampuan_utama(id),
+  ku_id_2 INTEGER REFERENCES kemampuan_utama(id),
+  ku_id_3 INTEGER REFERENCES kemampuan_utama(id),
+  ai_score JSONB,
+  updated_at TIMESTAMP DEFAULT NOW()
+);
+
+CREATE TABLE form_step2 (
+  id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+  form_id UUID NOT NULL REFERENCES form_groups(id) ON DELETE CASCADE UNIQUE,
+  karakter_id_1 INTEGER REFERENCES karakter_kristus(id),
+  karakter_id_2 INTEGER REFERENCES karakter_kristus(id),
+  karakter_id_3 INTEGER REFERENCES karakter_kristus(id),
+  ai_score JSONB,
+  updated_at TIMESTAMP DEFAULT NOW()
+);
+
+CREATE TABLE form_step3 (
+  id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+  form_id UUID NOT NULL REFERENCES form_groups(id) ON DELETE CASCADE UNIQUE,
+  pk_id_1 INTEGER REFERENCES perilaku_kunci(id),
+  pk_id_2 INTEGER REFERENCES perilaku_kunci(id),
+  pk_id_3 INTEGER REFERENCES perilaku_kunci(id),
+  ai_score JSONB,
+  updated_at TIMESTAMP DEFAULT NOW()
+);
+
+CREATE TABLE form_step4 (
+  id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+  form_id UUID NOT NULL REFERENCES form_groups(id) ON DELETE CASCADE UNIQUE,
+  sikap_spiritual TEXT,
+  sikap_sosial TEXT,
+  pengetahuan TEXT,
+  keterampilan TEXT,
+  ai_generated BOOLEAN DEFAULT FALSE,
+  updated_at TIMESTAMP DEFAULT NOW()
+);
+
+CREATE TABLE form_step5 (
+  id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+  form_id UUID NOT NULL REFERENCES form_groups(id) ON DELETE CASCADE UNIQUE,
+  tim_penulis JSONB,
+  narasumber JSONB,
+  checklist JSONB,
+  status VARCHAR(20) DEFAULT 'draft',
+  submitted_at TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT NOW()
+);
+
+CREATE TABLE ai_usage_logs (
+  id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+  form_id UUID,
+  tipe VARCHAR(50) NOT NULL,
+  input_hash VARCHAR(64),
+  output_tokens INTEGER,
+  latency_ms INTEGER,
+  cached BOOLEAN DEFAULT FALSE,
+  created_at TIMESTAMP DEFAULT NOW()
+);
+
+-- Indexes
+CREATE INDEX idx_ku_profil ON kemampuan_utama(profil_id);
+CREATE INDEX idx_pk_profil ON perilaku_kunci(profil_id);
+CREATE INDEX idx_form_created ON form_groups(created_at);
+CREATE INDEX idx_ai_logs_created ON ai_usage_logs(created_at);
+
+-- Realtime enabled
+ALTER PUBLICATION supabase_realtime ADD TABLE form_groups;
+ALTER PUBLICATION supabase_realtime ADD TABLE form_step1;
+ALTER PUBLICATION supabase_realtime ADD TABLE form_step2;
+ALTER PUBLICATION supabase_realtime ADD TABLE form_step3;
+ALTER PUBLICATION supabase_realtime ADD TABLE form_step4;
+ALTER PUBLICATION supabase_realtime ADD TABLE form_step5;
+```
+
+---
+
+## 4. Seed Data
+
+```typescript
+// src/lib/db/seed.ts
+import { db } from './index';
+import { profilPemimpin, kemampuanUtama, karakterKristus, perilakuKunci } from './schema';
+
+async function seed() {
+  // 7 Profil Pemimpin
+  await db.insert(profilPemimpin).values([
+    { id: 1, nama: 'Pemimpin yang bergantung pada kedaulatan Allah' },
+    { id: 2, nama: 'Pemimpin yang etis, mengayomi, dan berkualitas dalam penatalayanan' },
+    { id: 3, nama: 'Pemimpin yang tanggap terhadap perubahan zaman' },
+    { id: 4, nama: 'Pemimpin yang kolaboratif dan inklusif' },
+    { id: 5, nama: 'Pemimpin yang responsif terhadap perkembangan teknologi dan persoalan ekologis' },
+    { id: 6, nama: 'Pemimpin yang visioner dan tangguh' },
+    { id: 7, nama: 'Pemimpin yang diutus untuk bersaksi dan melayani' },
+  ]);
+
+  // 14 Kemampuan Utama
+  await db.insert(kemampuanUtama).values([
+    { id: 1, profilId: 1, nama: 'Memimpin dengan kerendahan hati, kejujuran etis, dan berpijak pada kebenaran.' },
+    { id: 2, profilId: 1, nama: 'Meneladani karakter Kristus yang melayani sebagai dasar seluruh tindakan kepemimpinannya, baik di ruang pribadi, keluarga, maupun publik.' },
+    { id: 3, profilId: 2, nama: 'Merangkul seluruh warga jemaat dari berbagai kelompok usia secara inklusif dalam keadilan dan kesetaraan.' },
+    { id: 4, profilId: 2, nama: 'Mewujudkan keadilan dan pemulihan kehidupan dalam integritas untuk menghadirkan kesejahteraan etis.' },
+    { id: 5, profilId: 3, nama: 'Menghadirkan pelayanan yang adaptif dengan semangat transformatif.' },
+    { id: 6, profilId: 3, nama: 'Berinovasi dan mengembangkan pembelajaran yang kontekstual, termasuk bagi generasi muda, dalam rangka kehidupan yang memulihkan.' },
+    { id: 7, profilId: 4, nama: 'Menjunjung tinggi peran kepemimpinan kolaboratif dengan tata kelola yang jelas dan transparan.' },
+    { id: 8, profilId: 4, nama: 'Memfasilitasi peran berbagai kelompok, termasuk perempuan, anak, generasi muda, dan penyandang disabilitas, untuk berkontribusi secara kolaboratif.' },
+    { id: 9, profilId: 5, nama: 'Merespons era digital secara tepat melalui integrasi tekno-teologis untuk mewujudkan keadilan ekologis-sistemik dalam relasionalitas dengan sesama ciptaan.' },
+    { id: 10, profilId: 5, nama: 'Mengembangkan tata kelola untuk menjawab krisis lingkungan dan penggunaan teknologi yang destruktif.' },
+    { id: 11, profilId: 6, nama: 'Membentuk kader kepemimpinan generasi muda sejak dari keluarga.' },
+    { id: 12, profilId: 6, nama: 'Menyiapkan generasi tangguh yang visioner dan memiliki resiliensi untuk mewujudkan pelayanan yang misioner dan ekumenis dalam konteks pribadi, keluarga, gereja, serta masyarakat.' },
+    { id: 13, profilId: 7, nama: 'Menghadirkan kesaksian iman di tempat kerja, masyarakat, dan bangsa, serta membangun kerja sama ekumenis dan lintas agama.' },
+    { id: 14, profilId: 7, nama: 'Menghidupi diakonia yang memberdayakan serta menyuarakan keadilan bagi yang tertindas secara profetis.' },
+  ]);
+
+  // 35 Karakter Kristus (contoh sebagian)
+  await db.insert(karakterKristus).values([
+    { id: 1, nama: 'Spiritualitas', definisi: 'Mengaku imannya kepada Yesus Kristus...' },
+    { id: 2, nama: 'Kebijaksanaan', definisi: 'Mengenali kehendak Allah...' },
+    // ... (lanjutkan sampai 35)
+  ]);
+
+  // 49 Perilaku Kunci (contoh sebagian)
+  await db.insert(perilakuKunci).values([
+    { id: 1, profilId: 1, deskripsi: 'Menyediakan waktu secara teratur untuk berdoa, membaca dan merenungkan Firman Tuhan...' },
+    { id: 2, profilId: 1, deskripsi: 'Mengandalkan kehendak dan kedaulatan Allah dalam mengambil keputusan...' },
+    // ... (lanjutkan sampai 49)
+  ]);
+
+  console.log('✅ Seed completed');
+}
+
+seed().catch(console.error);
+```
+
+---
+
+## 5. Konvensi Penamaan
+
+| Objek | Konvensi | Contoh |
+|-------|----------|--------|
+| Tabel | snake_case, plural | `form_groups` |
+| Kolom | snake_case | `nama_materi` |
+| Primary Key | `id` | `id` |
+| Foreign Key | `{referensi}_id` | `form_id` |
+| Timestamp | `*_at` | `created_at` |
+| Boolean | prefix `is_` atau `has_` | `ai_generated` |
+| JSON | snake_case | `anggota_tim` |
+
+---
+
+## 6. Backup & Recovery
+
+- **Supabase automatic backup:** harian, retensi 7 hari
+- **Point-in-time recovery:** enabled
+- **Export manual:** mingguan ke S3
+- **RPO (Recovery Point Objective):** 1 jam
+- **RTO (Recovery Time Objective):** 4 jam
+```
+
+---
+
+## 📄 File 4: `docs/04-API-SPECIFICATION.md`
+
+```markdown
+# API Specification
+## REST API Endpoints
+
+**Base URL:** `/api`
+**Versi:** 1.0.0
+**Format:** JSON
+
+---
+
+## 1. Konvensi Umum
+
+### 1.1 Response Format
+```json
+{
+  "success": true,
+  "data": { ... },
+  "meta": {
+    "timestamp": "2026-12-15T10:30:00Z",
+    "requestId": "abc123"
+  }
+}
+```
+
+### 1.2 Error Format
+```json
+{
+  "success": false,
+  "error": {
+    "code": "VALIDATION_ERROR",
+    "message": "Kode modul tidak boleh kosong",
+    "details": [
+      { "field": "kode", "message": "Required" }
+    ]
+  }
+}
+```
+
+### 1.3 HTTP Status Codes
+| Code | Arti |
+|------|------|
+| 200 | OK |
+| 201 | Created |
+| 400 | Bad Request (validation error) |
+| 404 | Not Found |
+| 429 | Too Many Requests (rate limit) |
+| 500 | Internal Server Error |
+
+---
+
+## 2. Endpoints
+
+### 2.1 Form Groups
+
+#### `POST /api/form`
+Buat form baru.
+
+**Request:**
+```json
+{
+  "kode": "F4",
+  "namaMateri": "Pemendetaan",
+  "jalur": "Fungsional",
+  "status": "Perelevansian",
+  "anggotaTim": [
+    { "nama": "Pdt. Nitis", "jemaat": "Ketua Umum MS XXII" }
+  ]
+}
+```
+
+**Response (201):**
+```json
+{
+  "success": true,
+  "data": {
+    "id": "550e8400-e29b-41d4-a716-446655440000",
+    "kode": "F4",
+    "namaMateri": "Pemendetaan",
+    "jalur": "Fungsional",
+    "status": "Perelevansian",
+    "anggotaTim": [...],
+    "createdAt": "2026-12-15T10:30:00Z"
+  }
+}
+```
+
+#### `GET /api/form/[formId]`
+Ambil data form lengkap (semua langkah).
+
+**Response (200):**
+```json
+{
+  "success": true,
+  "data": {
+    "id": "...",
+    "kode": "F4",
+    "namaMateri": "Pemendetaan",
+    "jalur": "Fungsional",
+    "status": "Perelevansian",
+    "anggotaTim": [...],
+    "step1": {
+      "kuId1": 2,
+      "kuId2": 3,
+      "kuId3": 12,
+      "aiScore": [...]
+    },
+    "step2": { ... },
+    "step3": { ... },
+    "step4": { ... },
+    "step5": { ... }
+  }
+}
+```
+
+#### `PUT /api/form/[formId]`
+Update data form (partial update).
+
+**Request:**
+```json
+{
+  "step": 1,
+  "data": {
+    "kuId1": 2,
+    "kuId2": 3,
+    "kuId3": 12
+  }
+}
+```
+
+#### `DELETE /api/form/[formId]`
+Hapus form (soft delete).
+
+---
+
+### 2.2 Master Data
+
+#### `GET /api/master/profil`
+Daftar 7 Profil Pemimpin.
+
+#### `GET /api/master/kemampuan-utama?profilId=1`
+Daftar Kemampuan Utama, filter by profil.
+
+#### `GET /api/master/karakter`
+Daftar 35 Karakter Kristus.
+
+#### `GET /api/master/perilaku-kunci?profilId=1`
+Daftar Perilaku Kunci, filter by profil.
+
+---
+
+### 2.3 AI Endpoints
+
+#### `POST /api/ai/recommend`
+Mendapatkan rekomendasi AI untuk Langkah 1, 2, atau 3.
+
+**Request (Langkah 1):**
+```json
+{
+  "step": 1,
+  "context": {
+    "kodeMateri": "F4",
+    "namaMateri": "Pemendetaan",
+    "jalur": "Fungsional",
+    "deskripsiMateri": "Materi untuk pendeta dalam berbagai jenjang..."
+  }
+}
+```
+
+**Response (200):**
+```json
+{
+  "success": true,
+  "data": {
+    "recommendations": [
+      {
+        "rank": 1,
+        "id": 2,
+        "nama": "Meneladani karakter Kristus yang melayani...",
+        "profilId": 1,
+        "profilNama": "Pemimpin yang bergantung pada kedaulatan Allah",
+        "score": 95,
+        "reason": "Materi Pemendetaan memerlukan dasar pelayanan yang meneladani Kristus, terutama untuk pendeta dalam jenjang Pra-Vikariat hingga Purnabakti."
+      },
+      {
+        "rank": 2,
+        "id": 3,
+        "nama": "Merangkul seluruh warga jemaat...",
+        "profilId": 2,
+        "score": 87,
+        "reason": "Pendeta perlu merangkul warga jemaat secara inklusif dalam pelayanan pemendetaan."
+      },
+      {
+        "rank": 3,
+        "id": 12,
+        "nama": "Menyiapkan generasi tangguh yang visioner...",
+        "profilId": 6,
+        "score": 82,
+        "reason": "Pemendetaan mencakup persiapan generasi penerus pelayanan."
+      }
+    ],
+    "cached": false,
+    "latencyMs": 2340
+  }
+}
+```
+
+**Request (Langkah 2):**
+```json
+{
+  "step": 2,
+  "context": {
+    "kuIds": [2, 3, 12]
+  }
+}
+```
+
+**Request (Langkah 3):**
+```json
+{
+  "step": 3,
+  "context": {
+    "profilIds": [1, 2, 6],
+    "kuIds": [2, 3, 12],
+    "karakterIds": [1, 31, 6]
+  }
+}
+```
+
+#### `POST /api/ai/crosscheck`
+Validasi konsistensi antar-langkah.
+
+**Request:**
+```json
+{
+  "formId": "550e8400-...",
+  "step1": { "kuIds": [2, 3, 12] },
+  "step2": { "karakterIds": [1, 31, 6] },
+  "step3": { "pkIds": [2, 8, 40] },
+  "step4": {
+    "sikapSpiritual": "Menghayati panggilan...",
+    "sikapSosial": "Melibatkan seluruh...",
+    "pengetahuan": "Memahami teologi...",
+    "keterampilan": "Menyusun program..."
+  }
+}
+```
+
+**Response (200):**
+```json
+{
+  "success": true,
+  "data": {
+    "overallScore": 88,
+    "checks": [
+      {
+        "type": "pk_profil_match",
+        "status": "pass",
+        "message": "Semua PK berasal dari profil yang dipilih di Langkah 1"
+      },
+      {
+        "type": "karakter_ku_alignment",
+        "status": "pass",
+        "message": "Karakter Kristus mendukung KU yang dipilih"
+      },
+      {
+        "type": "tik_reflection",
+        "status": "warning",
+        "message": "TIK Keterampilan belum secara eksplisit menyebutkan regenerasi (PK 41)",
+        "suggestion": "Tambahkan frasa 'regenerasi kepemimpinan' pada TIK Keterampilan"
+      }
+    ]
+  }
+}
+```
+
+#### `POST /api/ai/generate-tik`
+Auto-fill Langkah 4.
+
+**Request:**
+```json
+{
+  "step1": { "kuIds": [2, 3, 12] },
+  "step2": { "karakterIds": [1, 31, 6] },
+  "step3": { "pkIds": [2, 8, 40] }
+}
+```
+
+**Response (200):**
+```json
+{
+  "success": true,
+  "data": {
+    "sikapSpiritual": "Menghayati panggilan pemendetaan sebagai wujud ketaatan dan ketergantungan mutlak pada kedaulatan Allah, serta meneladani karakter Kristus yang melayani dengan penuh spiritualitas dan ketekunan.",
+    "sikapSosial": "Melibatkan dan merangkul seluruh warga jemaat secara inklusif, adil, dan penuh hormat, serta secara aktif mendengarkan aspirasi mereka dan membuka ruang bagi generasi muda untuk berkembang.",
+    "pengetahuan": "Memahami teologi dan makna pemendetaan, visi pelayanan yang misioner dan ekumenis, serta prinsip-prinsip kepemimpinan yang adaptif, etis, dan tangguh dalam menghadapi perubahan zaman.",
+    "keterampilan": "Menyusun dan melaksanakan keputusan pelayanan yang berpusat pada kehendak Allah, serta merancang program pendampingan dan regenerasi kepemimpinan generasi muda secara nyata di jemaat."
+  }
+}
+```
+
+---
+
+### 2.4 Export
+
+#### `POST /api/export/pdf`
+Generate PDF form.
+
+**Request:**
+```json
+{
+  "formId": "550e8400-...",
+  "includeExamples": false
+}
+```
+
+**Response (200):**
+```
+Content-Type: application/pdf
+Content-Disposition: attachment; filename="form-F4-Pemendetaan.pdf"
+```
+
+#### `GET /api/export/json/[formId]`
+Export form sebagai JSON.
+
+---
+
+## 3. Rate Limiting
+
+| Endpoint | Limit |
+|----------|-------|
+| `/api/form/*` | 100 req/menit/IP |
+| `/api/ai/*` | 20 req/menit/IP |
+| `/api/master/*` | 500 req/menit/IP |
+| `/api/export/*` | 10 req/menit/IP |
+
+---
+
+## 4. Realtime (Supabase)
+
+### 4.1 Channel: `form:{formId}`
+Subscribe untuk perubahan real-time.
+
+**Events:**
+- `form_updated` – data form berubah
+- `step1_updated` – Langkah 1 berubah
+- `step2_updated` – Langkah 2 berubah
+- `step3_updated` – Langkah 3 berubah
+- `step4_updated` – Langkah 4 berubah
+- `step5_updated` – Langkah 5 berubah
+
+**Payload:**
+```json
+{
+  "event": "step1_updated",
+  "formId": "550e8400-...",
+  "data": {
+    "kuId1": 2,
+    "kuId2": 3,
+    "kuId3": 12
+  },
+  "changedBy": "user-abc",
+  "timestamp": "2026-12-15T10:30:00Z"
+}
+```
+
+---
+
+## 5. Contoh Penggunaan (cURL)
+
+### Buat form baru
+```bash
+curl -X POST https://form-bina.gpib.id/api/form \
+  -H "Content-Type: application/json" \
+  -d '{
+    "kode": "F4",
+    "namaMateri": "Pemendetaan",
+    "jalur": "Fungsional",
+    "status": "Perelevansian",
+    "anggotaTim": [
+      {"nama": "Pdt. Nitis", "jemaat": "MS XXII"}
+    ]
+  }'
+```
+
+### Dapatkan rekomendasi AI
+```bash
+curl -X POST https://form-bina.gpib.id/api/ai/recommend \
+  -H "Content-Type: application/json" \
+  -d '{
+    "step": 1,
+    "context": {
+      "kodeMateri": "F4",
+      "namaMateri": "Pemendetaan",
+      "jalur": "Fungsional"
+    }
+  }'
+```
+```
+
+---
+
+## 📄 File 5: `docs/05-AI-INTEGRATION.md`
+
+```markdown
+# AI Integration Guide
+## Google Gemini untuk Form Modul-Bina GPIB
+
+**Versi:** 1.0.0
+**Tanggal:** 15 Desember 2026
+
+---
+
+## 1. Gambaran Umum
+
+Aplikasi menggunakan Google Gemini AI untuk tiga fungsi utama:
+
+| Fungsi | Model | Trigger | Latency Target |
+|--------|-------|---------|----------------|
+| **Recommendation** | Gemini 1.5 Pro | Saat buka Langkah 1/2/3 | < 3s |
+| **Crosscheck** | Gemini 1.5 Flash | Saat klik "Selanjutnya" | < 2s |
+| **Generate TIK** | Gemini 1.5 Pro | Saat klik "Generate dengan AI" | < 3s |
+
+---
+
+## 2. Setup Gemini
+
+### 2.1 Environment Variable
+```env
+GEMINI_API_KEY=AIzaSy...
+GEMINI_MODEL_PRO=gemini-1.5-pro
+GEMINI_MODEL_FLASH=gemini-1.5-flash
+```
+
+### 2.2 Client Initialization
+```typescript
+// src/lib/ai/gemini.ts
+import { GoogleGenerativeAI } from '@google/generative-ai';
+
+const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY!);
+
+export const geminiPro = genAI.getGenerativeModel({
+  model: process.env.GEMINI_MODEL_PRO!,
+  generationConfig: {
+    temperature: 0.3,
+    topP: 0.8,
+    maxOutputTokens: 2048,
+  },
+});
+
+export const geminiFlash = genAI.getGenerativeModel({
+  model: process.env.GEMINI_MODEL_FLASH!,
+  generationConfig: {
+    temperature: 0.2,
+    topP: 0.8,
+    maxOutputTokens: 1024,
+  },
+});
+```
+
+---
+
+## 3. Prompt Engineering
+
+### 3.1 Prompt: Recommend Langkah 1 (KU)
+
+```typescript
+// src/lib/ai/prompts/recommend.ts
+
+export const RECOMMEND_KU_PROMPT = `
+Anda adalah ahli teologi dan kepemimpinan gereja yang memahami PKUPPG III GPIB.
+
+Konteks:
+- Kode materi: {{kodeMateri}}
+- Nama materi: {{namaMateri}}
+- Jalur: {{jalur}}
+- Deskripsi materi: {{deskripsiMateri}}
+
+Tugas:
+Dari 14 Kemampuan Utama berikut, pilih 3 yang PALING RELEVAN dengan materi ini.
+Urutkan berdasarkan skor kesesuaian (0-100).
+
+Daftar Kemampuan Utama:
+{{#each kemampuanUtama}}
+- ID {{this.id}} (Profil {{this.profilId}}: {{this.profilNama}}): {{this.nama}}
+{{/each}}
+
+Instruksi:
+1. Analisis konteks materi dan jalur
+2. Pilih 3 KU yang paling mencerminkan kompetensi yang perlu dibentuk
+3. Berikan skor 0-100 untuk setiap pilihan
+4. Berikan alasan singkat (1-2 kalimat) dalam bahasa Indonesia
+
+Format output (JSON strict, tanpa markdown):
+{
+  "recommendations": [
+    {
+      "rank": 1,
+      "id": <number>,
+      "score": <number 0-100>,
+      "reason": "<string>"
+    }
+  ]
+}
+`;
+```
+
+### 3.2 Prompt: Recommend Langkah 2 (Karakter)
+
+```typescript
+export const RECOMMEND_KARAKTER_PROMPT = `
+Anda adalah ahli spiritualitas Kristen yang memahami Kamus Kompetensi GPIB.
+
+Konteks:
+- Materi: {{namaMateri}}
+- Kemampuan Utama yang dipilih:
+{{#each kuList}}
+  - {{this.nama}} (Profil: {{this.profilNama}})
+{{/each}}
+
+Tugas:
+Dari 35 Karakter Kristus berikut, pilih 3 yang PALING MENDUKUNG tumbuhnya Kemampuan Utama di atas.
+
+Daftar Karakter Kristus:
+{{#each karakterList}}
+- ID {{this.id}}: {{this.nama}} - {{this.definisi}}
+{{/each}}
+
+Instruksi:
+1. Analisis hubungan antara Karakter Kristus dan KU yang dipilih
+2. Pilih 3 karakter yang paling sinergis
+3. Berikan skor 0-100 dan alasan singkat
+
+Format output (JSON strict):
+{
+  "recommendations": [
+    {
+      "rank": 1,
+      "id": <number>,
+      "score": <number>,
+      "reason": "<string>"
+    }
+  ]
+}
+`;
+```
+
+### 3.3 Prompt: Recommend Langkah 3 (PK)
+
+```typescript
+export const RECOMMEND_PK_PROMPT = `
+Anda adalah ahli pembentukan kompetensi pemimpin GPIB.
+
+Konteks:
+- Materi: {{namaMateri}}
+- Profil yang dipilih: {{profilList}}
+- KU yang dipilih: {{kuList}}
+- Karakter yang dipilih: {{karakterList}}
+
+Tugas:
+Dari Perilaku Kunci berikut (hanya dari profil yang dipilih), pilih 3 yang PALING NYATA terlihat setelah peserta mengikuti materi.
+
+Daftar Perilaku Kunci (filtered by profil):
+{{#each pkList}}
+- ID {{this.id}} (Profil {{this.profilId}}): {{this.deskripsi}}
+{{/each}}
+
+Instruksi:
+1. Pilih PK yang paling observable dan measurable
+2. Pastikan PK berasal dari profil yang dipilih
+3. Berikan skor 0-100 dan alasan singkat
+
+Format output (JSON strict):
+{
+  "recommendations": [
+    {
+      "rank": 1,
+      "id": <number>,
+      "score": <number>,
+      "reason": "<string>"
+    }
+  ]
+}
+`;
+```
+
+### 3.4 Prompt: Crosscheck
+
+```typescript
+export const CROSSCHECK_PROMPT = `
+Anda adalah auditor konsistensi kurikulum GPIB.
+
+Data Form:
+- Langkah 1 (KU): {{step1}}
+- Langkah 2 (Karakter): {{step2}}
+- Langkah 3 (PK): {{step3}}
+- Langkah 4 (TIK): {{step4}}
+
+Tugas:
+Validasi konsistensi antar-langkah dengan memeriksa:
+
+1. **PK-Profil Match**: Apakah semua PK berasal dari profil yang dipilih di Langkah 1?
+2. **Karakter-KU Alignment**: Apakah Karakter Kristus mendukung KU yang dipilih?
+3. **TIK Reflection**: Apakah TIK mencerminkan semua pilihan Langkah 1-3?
+
+Format output (JSON strict):
+{
+  "overallScore": <number 0-100>,
+  "checks": [
+    {
+      "type": "pk_profil_match",
+      "status": "pass|warning|fail",
+      "message": "<string>",
+      "suggestion": "<string|null>"
+    }
+  ]
+}
+`;
+```
+
+### 3.5 Prompt: Generate TIK
+
+```typescript
+export const GENERATE_TIK_PROMPT = `
+Anda adalah penyusun kurikulum GPIB yang ahli merumuskan Tujuan Instruksional Khusus (TIK).
+
+Data:
+- KU terpilih: {{kuList}}
+- Karakter terpilih: {{karakterList}}
+- PK terpilih: {{pkList}}
+
+Tugas:
+Buatkan 4 TIK (satu per dimensi) dengan aturan:
+
+1. **Sikap Spiritual**: mulai dengan "Menghayati..." (1-2 kalimat)
+2. **Sikap Sosial**: mulai dengan "Melibatkan..." (1-2 kalimat)
+3. **Pengetahuan**: mulai dengan "Memahami..." (1-2 kalimat)
+4. **Keterampilan**: mulai dengan "Menyusun..." atau kata kerja operasional lain (1-2 kalimat)
+
+Instruksi:
+- Gunakan bahasa Indonesia yang jelas dan sederhana
+- Pastikan setiap TIK mencerminkan pilihan Langkah 1-3
+- Maksimum 500 karakter per TIK
+
+Format output (JSON strict):
+{
+  "sikapSpiritual": "<string>",
+  "sikapSosial": "<string>",
+  "pengetahuan": "<string>",
+  "keterampilan": "<string>"
+}
+`;
+```
+
+---
+
+## 4. Implementasi API
+
+### 4.1 Endpoint Recommend
+
+```typescript
+// src/app/api/ai/recommend/route.ts
+import { NextRequest, NextResponse } from 'next/server';
+import { geminiPro } from '@/lib/ai/gemini';
+import { RECOMMEND_KU_PROMPT } from '@/lib/ai/prompts/recommend';
+import { db } from '@/lib/db';
+import { kemampuanUtama, profilPemimpin } from '@/lib/db/schema';
+import { eq } from 'drizzle-orm';
+import { cacheGet, cacheSet } from '@/lib/ai/cache';
+
+export async function POST(req: NextRequest) {
+  const body = await req.json();
+  const { step, context } = body;
+
+  // Validate
+  if (!step || !context) {
+    return NextResponse.json(
+      { success: false, error: { code: 'VALIDATION_ERROR', message: 'Missing step or context' } },
+      { status: 400 }
+    );
+  }
+
+  // Check cache
+  const cacheKey = `rec:step${step}:${JSON.stringify(context)}`;
+  const cached = await cacheGet(cacheKey);
+  if (cached) {
+    return NextResponse.json({ success: true, data: { ...cached, cached: true } });
+  }
+
+  // Fetch master data
+  const kuList = await db
+    .select()
+    .from(kemampuanUtama)
+    .innerJoin(profilPemimpin, eq(kemampuanUtama.profilId, profilPemimpin.id));
+
+  // Build prompt
+  const prompt = RECOMMEND_KU_PROMPT
+    .replace('{{kodeMateri}}', context.kodeMateri)
+    .replace('{{namaMateri}}', context.namaMateri)
+    .replace('{{jalur}}', context.jalur)
+    .replace('{{deskripsiMateri}}', context.deskripsiMateri || '-')
+    .replace('{{#each kemampuanUtama}}...', formatKuList(kuList));
+
+  // Call Gemini
+  const startTime = Date.now();
+  const result = await geminiPro.generateContent(prompt);
+  const latencyMs = Date.now() - startTime;
+
+  // Parse response
+  const responseText = result.response.text();
+  const parsed = JSON.parse(responseText);
+
+  // Cache
+  await cacheSet(cacheKey, parsed, 86400); // 24 hours
+
+  // Log
+  await logAiUsage({
+    tipe: 'recommend',
+    latencyMs,
+    cached: false,
+  });
+
+  return NextResponse.json({
+    success: true,
+    data: {
+      recommendations: parsed.recommendations,
+      cached: false,
+      latencyMs,
+    },
+  });
+}
+```
+
+### 4.2 Endpoint Crosscheck
+
+```typescript
+// src/app/api/ai/crosscheck/route.ts
+import { geminiFlash } from '@/lib/ai/gemini';
+import { CROSSCHECK_PROMPT } from '@/lib/ai/prompts/recommend';
+
+export async function POST(req: NextRequest) {
+  const body = await req.json();
+  const { step1, step2, step3, step4 } = body;
+
+  const prompt = CROSSCHECK_PROMPT
+    .replace('{{step1}}', JSON.stringify(step1))
+    .replace('{{step2}}', JSON.stringify(step2))
+    .replace('{{step3}}', JSON.stringify(step3))
+    .replace('{{step4}}', JSON.stringify(step4));
+
+  const result = await geminiFlash.generateContent(prompt);
+  const parsed = JSON.parse(result.response.text());
+
+  return NextResponse.json({ success: true, data: parsed });
+}
+```
+
+### 4.3 Endpoint Generate TIK
+
+```typescript
+// src/app/api/ai/generate-tik/route.ts
+import { geminiPro } from '@/lib/ai/gemini';
+import { GENERATE_TIK_PROMPT } from '@/lib/ai/prompts/recommend';
+
+export async function POST(req: NextRequest) {
+  const body = await req.json();
+  const { step1, step2, step3 } = body;
+
+  const prompt = GENERATE_TIK_PROMPT
+    .replace('{{kuList}}', JSON.stringify(step1))
+    .replace('{{karakterList}}', JSON.stringify(step2))
+    .replace('{{pkList}}', JSON.stringify(step3));
+
+  const result = await geminiPro.generateContent(prompt);
+  const parsed = JSON.parse(result.response.text());
+
+  return NextResponse.json({ success: true, data: parsed });
+}
+```
+
+---
+
+## 5. Strategi Caching
+
+```typescript
+// src/lib/ai/cache.ts
+import { db } from '@/lib/db';
+import { aiUsageLogs } from '@/lib/db/schema';
+import { createHash } from 'crypto';
+
+// In-memory cache untuk MVP
+const memoryCache = new Map<string, { data: any; expires: number }>();
+
+export async function cacheGet(key: string): Promise<any | null> {
+  const hash = createHash('sha256').update(key).digest('hex');
+  const cached = memoryCache.get(hash);
+  if (cached && cached.expires > Date.now()) {
+    return cached.data;
+  }
+  return null;
+}
+
+export async function cacheSet(key: string, data: any, ttlSeconds: number) {
+  const hash = createHash('sha256').update(key).digest('hex');
+  memoryCache.set(hash, {
+    data,
+    expires: Date.now() + ttlSeconds * 1000,
+  });
+}
+```
+
+---
+
+## 6. Penanganan Error
+
+```typescript
+// src/lib/ai/error-handler.ts
+export function handleAiError(error: any) {
+  if (error.status === 429) {
+    return {
+      code: 'AI_RATE_LIMIT',
+      message: 'Quota AI terlampaui. Silakan coba lagi dalam beberapa saat.',
+      fallback: 'manual',
+    };
+  }
+  if (error.status === 400) {
+    return {
+      code: 'AI_INVALID_PROMPT',
+      message: 'Prompt tidak valid. Silakan hubungi admin.',
+      fallback: 'manual',
+    };
+  }
+  return {
+    code: 'AI_UNKNOWN_ERROR',
+    message: 'Terjadi kesalahan pada AI. Silakan coba lagi.',
+    fallback: 'manual',
+  };
+}
+```
+
+---
+
+## 7. Monitoring & Cost
+
+### 7.1 Estimasi Cost Gemini
+| Fungsi | Model | Tokens/req | Cost/req | Est. harian (100 form) |
+|--------|-------|------------|----------|------------------------|
+| Recommend | 1.5 Pro | ~2000 | $0.003 | $0.30 |
+| Crosscheck | 1.5 Flash | ~1500 | $0.0005 | $0.05 |
+| Generate TIK | 1.5 Pro | ~1000 | $0.0015 | $0.15 |
+| **Total** | | | | **$0.50/hari** |
+
+### 7.2 Monitoring
+- Log setiap request AI ke tabel `ai_usage_logs`
+- Dashboard admin menampilkan:
+  - Total request AI
+  - Average latency
+  - Cache hit rate
+  - Cost estimate
+
+---
+
+## 8. Fallback Strategy
+
+Jika AI gagal:
+1. Tampilkan pesan error yang jelas
+2. User tetap bisa memilih manual
+3. Untuk Rekomendasi: tampilkan daftar acak (shuffled)
+4. Untuk Generate TIK: tampilkan template kosong dengan panduan
+
+```typescript
+// Fallback untuk rekomendasi
+export function fallbackRecommendations(masterData: any[], count: number = 3) {
+  const shuffled = [...masterData].sort(() => 0.5 - Math.random());
+  return shuffled.slice(0, count).map((item, idx) => ({
+    rank: idx + 1,
+    id: item.id,
+    score: 50, // neutral score
+    reason: 'Rekomendasi acak (AI tidak tersedia)',
+  }));
+}
+```
+```
+
+---
+
+## 📄 File 6: `docs/06-UI-UX-SPECIFICATION.md`
+
+```markdown
+# UI/UX Specification
+## Aplikasi PWA Form Modul-Bina GPIB
+
+**Versi:** 1.0.0
+**Tanggal:** 15 Desember 2026
+
+---
+
+## 1. Prinsip Desain
+
+### 1.1 Design Principles
+1. **Desktop-first** – Optimal untuk laptop/tablet, responsive untuk mobile
+2. **Clarity over creativity** – Form harus jelas, tidak membingungkan
+3. **Progressive disclosure** – Tampilkan informasi sesuai tahap
+4. **Real-time feedback** – User tahu apa yang terjadi
+5. **Forgiving** – User bisa undo, edit, kembali
+
+### 1.2 Brand Guidelines GPIB
+- **Primary Color:** `#1E3A8A` (Biru GPIB)
+- **Secondary Color:** `#F59E0B` (Kuning emas)
+- **Accent Color:** `#10B981` (Hijau sukses)
+- **Error Color:** `#EF4444` (Merah)
+- **Typography:** Inter (UI), Merriweather (heading)
+- **Logo:** Logo GPIB di header
+
+---
+
+## 2. Layout Utama
+
+### 2.1 Struktur Halaman
+```
+┌─────────────────────────────────────────────────────────────────┐
+│  HEADER                                                          │
+│  [Logo GPIB]  Form Kerja Kelompok · Lokakarya Kolaboratif      │
+│                                          [Status: Draft] [⚙️]  │
+├─────────────────────────────────────────────────────────────────┤
+│  STEPPER                                                         │
+│  ● Bagian 0 ─── ○ Langkah 1 ─── ○ Langkah 2 ─── ○ Langkah 3   │
+│               ─── ○ Langkah 4 ─── ○ Langkah 5                  │
+├─────────────────────────────────────────────────────────────────┤
+│                                                                  │
+│  ┌─────────────────────────────┐  ┌──────────────────────────┐ │
+│  │                             │  │                          │ │
+│  │   FORM AREA (65%)           │  │  AI ASSISTANT (35%)      │ │
+│  │                             │  │                          │ │
+│  │   [Input Fields]            │  │  💡 Rekomendasi AI       │ │
+│  │                             │  │                          │ │
+│  │                             │  │  1. KU #2 - Skor 95%     │ │
+│  │                             │  │  2. KU #3 - Skor 87%     │ │
+│  │                             │  │  3. KU #12 - Skor 82%    │ │
+│  │                             │  │                          │ │
+│  │                             │  │  ──────────────────────  │ │
+│  │                             │  │                          │ │
+│  │                             │  │  📊 Crosscheck           │ │
+│  │                             │  │  ✅ Konsisten (88%)      │ │
+│  │                             │  │                          │ │
+│  └─────────────────────────────┘  └──────────────────────────┘ │
+│                                                                  │
+├─────────────────────────────────────────────────────────────────┤
+│  FOOTER                                                          │
+│  [← Sebelumnya]            [💾 Simpan Draft]   [Selanjutnya →]  │
+└─────────────────────────────────────────────────────────────────┘
+```
+
+### 2.2 Breakpoints
+| Nama | Width | Layout |
+|------|-------|--------|
+| Mobile | < 768px | Single column, AI panel di bawah |
+| Tablet | 768-1024px | 2 column, AI panel 30% |
+| Desktop | 1024-1440px | 2 column, AI panel 35% |
+| Large Desktop | > 1440px | 2 column, max-width 1440px |
+
+---
+
+## 3. Komponen Utama
+
+### 3.1 Stepper
+```typescript
+// Komponen: FormStepper
+<Stepper>
+  <Step status="completed" label="Bagian 0" />
+  <Step status="current" label="Langkah 1" />
+  <Step status="upcoming" label="Langkah 2" />
+  <Step status="upcoming" label="Langkah 3" />
+  <Step status="upcoming" label="Langkah 4" />
+  <Step status="upcoming" label="Langkah 5" />
+</Stepper>
+```
+
+**Aturan:**
+- Status: `completed` (hijau ✓), `current` (biru), `upcoming` (abu-abu)
+- Klik step yang sudah completed → bisa kembali
+- Klik step upcoming → validasi step saat ini dulu
+
+### 3.2 Form Area
+
+#### Bagian 0 – Identitas
+```
+┌─────────────────────────────────────────────────────────┐
+│  👥 Anggota Tim Kerja                                   │
+│  ┌──────────────────────────────────────────────────┐  │
+│  │ 1. [Nama____________] [Jemaat/Mupel__________] [✕]│  │
+│  │ 2. [Nama____________] [Jemaat/Mupel__________] [✕]│  │
+│  │ 3. [Nama____________] [Jemaat/Mupel__________] [✕]│  │
+│  │ [+ Tambah Anggota]                                │  │
+│  └──────────────────────────────────────────────────┘  │
+│                                                          │
+│  📋 Data Materi                                          │
+│  Kode Modul:      [F4____]                               │
+│  Jalur:           ( ) Inti  ( ) Kategorial               │
+│                   (•) Fungsional  ( ) Area               │
+│  Nama Materi:     [Pemendetaan____________________]      │
+│  Status:          (•) Perelevansian  ( ) Baru  ( ) Dihapus│
+│  Alasan (jika Dihapus): [________________________]       │
+└─────────────────────────────────────────────────────────┘
+```
+
+#### Langkah 1 – Kemampuan Utama
+```
+┌─────────────────────────────────────────────────────────┐
+│  🎯 Kemampuan Utama (pilih maksimal 3)                  │
+│  Pertanyaan: Kemampuan pemimpin apa yang paling perlu   │
+│  dibentuk oleh materi ini?                              │
+│                                                          │
+│  Pilihan 1 (wajib):                                      │
+│  ┌──────────────────────────────────────────────────┐  │
+│  │ [Profil ▼] 1. Pemimpin yang bergantung...        │  │
+│  │ [KU ▼] 2. Meneladani karakter Kristus...         │  │
+│  │ Skor AI: 95%                                      │  │
+│  └──────────────────────────────────────────────────┘  │
+│                                                          │
+│  Pilihan 2 (opsional):                                   │
+│  ┌──────────────────────────────────────────────────┐  │
+│  │ [Profil ▼] 2. Pemimpin yang etis...              │  │
+│  │ [KU ▼] 3. Merangkul seluruh warga jemaat...      │  │
+│  │ Skor AI: 87%                                      │  │
+│  └──────────────────────────────────────────────────┘  │
+│                                                          │
+│  Pilihan 3 (opsional):                                   │
+│  ┌──────────────────────────────────────────────────┐  │
+│  │ [Profil ▼] 6. Pemimpin yang visioner...          │  │
+│  │ [KU ▼] 12. Menyiapkan generasi tangguh...        │  │
+│  │ Skor AI: 82%                                      │  │
+│  └──────────────────────────────────────────────────┘  │
+│                                                          │
+│  [+ Tambah Pilihan] (disabled jika sudah 3)             │
+└─────────────────────────────────────────────────────────┘
+```
+
+#### Langkah 4 – Dimensi Kompetensi
+```
+┌─────────────────────────────────────────────────────────┐
+│  🎓 Dimensi Kompetensi (Tujuan Instruksional Khusus)    │
+│  Rangkum hasil Langkah 1-3 menjadi rumusan TIK          │
+│                                                          │
+│  [✨ Generate dengan AI]  [🔄 Regenerate]               │
+│                                                          │
+│  Sikap Spiritual                                         │
+│  Pertanyaan: Iman seperti apa yang menghidupi peserta?  │
+│  ┌──────────────────────────────────────────────────┐  │
+│  │ Menghayati panggilan pemendetaan sebagai wujud   │  │
+│  │ ketaatan dan ketergantungan mutlak pada...       │  │
+│  └──────────────────────────────────────────────────┘  │
+│  [AI-generated ✨] 187/500 karakter                     │
+│                                                          │
+│  Sikap Sosial                                            │
+│  ┌──────────────────────────────────────────────────┐  │
+│  │ Melibatkan dan merangkul seluruh warga jemaat... │  │
+│  └──────────────────────────────────────────────────┘  │
+│  [AI-generated ✨] 165/500 karakter                     │
+│                                                          │
+│  Pengetahuan                                             │
+│  ┌──────────────────────────────────────────────────┐  │
+│  │ Memahami teologi dan makna pemendetaan...        │  │
+│  └──────────────────────────────────────────────────┘  │
+│  [AI-generated ✨] 198/500 karakter                     │
+│                                                          │
+│  Keterampilan                                            │
+│  ┌──────────────────────────────────────────────────┐  │
+│  │ Menyusun dan melaksanakan keputusan pelayanan... │  │
+│  └──────────────────────────────────────────────────┘  │
+│  [AI-generated ✨] 210/500 karakter                     │
+└─────────────────────────────────────────────────────────┘
+```
+
+### 3.3 AI Assistant Panel
+
+```
+┌─────────────────────────────────────────┐
+│  🤖 Asisten AI                          │
+│  ─────────────────────────────────────  │
+│                                          │
+│  💡 Rekomendasi (Top 3)                 │
+│  ┌────────────────────────────────────┐ │
+│  │ 1. KU #2 - Skor 95%                │ │
+│  │    Meneladani karakter Kristus...  │ │
+│  │    [Pilih]                         │ │
+│  ├────────────────────────────────────┤ │
+│  │ 2. KU #3 - Skor 87%                │ │
+│  │    Merangkul seluruh warga...      │ │
+│  │    [Pilih]                         │ │
+│  ├────────────────────────────────────┤ │
+│  │ 3. KU #12 - Skor 82%               │ │
+│  │    Menyiapkan generasi tangguh...  │ │
+│  │    [Pilih]                         │ │
+│  └────────────────────────────────────┘ │
+│                                          │
+│  📊 Crosscheck Konsistensi              │
+│  ┌────────────────────────────────────┐ │
+│  │ Overall Score: 88%                 │ │
+│  │ ✅ PK-Profil Match                 │ │
+│  │ ✅ Karakter-KU Alignment           │ │
+│  │ ⚠️ TIK Reflection                  │ │
+│  │    Saran: Tambahkan frasa...       │ │
+│  └────────────────────────────────────┘ │
+│                                          │
+│  🕐 Terakhir diupdate: 2 menit lalu     │
+└─────────────────────────────────────────┘
+```
+
+---
+
+## 4. Interaksi & Animasi
+
+### 4.1 Loading States
+- **Skeleton loader** saat fetch data
+- **Spinner** saat submit form
+- **Streaming text** saat AI generate (typewriter effect)
+
+### 4.2 Feedback
+- **Toast notification** untuk sukses/error
+- **Inline validation** untuk error field
+- **Confetti animation** saat form selesai (opsional)
+
+### 4.3 Transitions
+- **Fade in/out** antar langkah (300ms)
+- **Slide** AI panel recommendations
+- **Scale** saat hover button
+
+---
+
+## 5. Accessibility (A11y)
+
+### 5.1 Checklist
+- [ ] Semua form field punya label
+- [ ] Keyboard navigation (Tab, Enter, Esc)
+- [ ] Focus indicator visible
+- [ ] Color contrast ≥ 4.5:1
+- [ ] Screen reader friendly (ARIA labels)
+- [ ] Error message jelas dan spesifik
+
+### 5.2 Keyboard Shortcuts
+| Shortcut | Aksi |
+|----------|------|
+| `Ctrl + S` | Simpan draft |
+| `Ctrl + Enter` | Lanjut ke step berikutnya |
+| `Esc` | Tutup modal/AI panel |
+| `Alt + ←` | Step sebelumnya |
+| `Alt + →` | Step berikutnya |
+
+---
+
+## 6. Responsiveness
+
+### 6.1 Mobile (< 768px)
+- Stepper jadi horizontal scrollable
+- AI panel pindah ke bawah form
+- Tombol "Selanjutnya" sticky di bawah
+- Font size reduced 10%
+
+### 6.2 Tablet (768-1024px)
+- 2 column layout
+- AI panel 30% width
+- Sidebar navigation
+
+### 6.3 Desktop (> 1024px)
+- 2 column layout
+- AI panel 35% width
+- Max width 1440px, centered
+
+---
+
+## 7. Error States
+
+### 7.1 Network Error
+```
+┌─────────────────────────────────────────┐
+│  ⚠️ Koneksi Terputus                    │
+│                                          │
+│  Data Anda tersimpan lokal.             │
+│  Akan sync otomatis saat online.        │
+│                                          │
+│  [🔄 Coba Lagi]  [📥 Download Draft]    │
+└─────────────────────────────────────────┘
+```
+
+### 7.2 AI Error
+```
+┌─────────────────────────────────────────┐
+│  🤖 AI Sedang Tidak Tersedia            │
+│                                          │
+│  Anda tetap bisa memilih manual.        │
+│  Rekomendasi akan muncul saat AI siap.  │
+│                                          │
+│  [✕ Tutup]                              │
+└─────────────────────────────────────────┘
+```
+
+### 7.3 Validation Error
+```
+┌─────────────────────────────────────────┐
+│  ❌ Ada field yang belum diisi          │
+│                                          │
+│  • Pilihan 1 (Kemampuan Utama) wajib    │
+│  • Kode modul tidak boleh kosong        │
+│                                          │
+│  [Perbaiki Sekarang]                    │
+└─────────────────────────────────────────┘
+```
+
+---
+
+## 8. PWA Features
+
+### 8.1 Install Prompt
+```
+┌─────────────────────────────────────────┐
+│  📱 Pasang Aplikasi Form Modul-Bina     │
+│                                          │
+│  Akses cepat dari desktop Anda          │
+│                                          │
+│  [Pasang]  [Nanti]                      │
+└─────────────────────────────────────────┘
+```
+
+### 8.2 Offline Mode
+- Service worker cache semua static assets
+- LocalStorage untuk draft form
+- Sync queue saat online kembali
+- Indikator "Offline" di header
+
+### 8.3 Push Notification (Fase 2)
+- Notifikasi saat ada update form
+- Reminder deadline pengisian
+```
+
+---
+
+## 📄 File 7: `docs/07-USER-STORIES.md`
+
+```markdown
+# User Stories
+## Aplikasi PWA Form Modul-Bina GPIB
+
+**Versi:** 1.0.0
+**Tanggal:** 15 Desember 2026
+
+---
+
+## Epic 1: Pengisian Form
+
+### US-1.1: Buat Form Baru
+**Sebagai** peserta lokakarya,
+**Saya ingin** membuat form baru untuk kelompok saya,
+**Supaya** kami bisa mulai mengisi data materi.
+
+**Acceptance Criteria:**
+- User bisa akses `/form/baru`
+- Form menampilkan field: kode, jalur, nama materi, status, anggota tim
+- Setelah submit, redirect ke `/form/[formId]/bagian-0`
+- Form ID di-generate sebagai UUID v4
+
+---
+
+### US-1.2: Isi Bagian 0
+**Sebagai** pencatat kelompok,
+**Saya ingin** mengisi identitas kelompok dan data materi,
+**Supaya** form memiliki konteks yang jelas.
+
+**Acceptance Criteria:**
+- Field anggota tim dinamis (max 10)
+- Validasi: minimal 1 anggota, kode tidak kosong
+- Jika status = Dihapus, tampilkan field alasan
+- Auto-save setiap 5 detik
+
+---
+
+### US-1.3: Pilih Kemampuan Utama (Langkah 1)
+**Sebagai** kelompok peserta,
+**Saya ingin** memilih maksimal 3 Kemampuan Utama,
+**Supaya** kami menentukan arah kompetensi yang dibentuk.
+
+**Acceptance Criteria:**
+- Dropdown menampilkan 14 KU, grouped by profil
+- AI merekomendasikan top-3 di panel kanan
+- User bisa pilih sesuai rekomendasi atau override
+- Tidak boleh pilih KU yang sama berulang
+- Minimal 1 KU wajib dipilih
+
+---
+
+### US-1.4: Pilih Karakter Kristus (Langkah 2)
+**Sebagai** kelompok peserta,
+**Saya ingin** memilih maksimal 3 Karakter Kristus,
+**Supaya** kami menentukan karakter yang perlu ditumbuhkan.
+
+**Acceptance Criteria:**
+- Dropdown menampilkan 35 karakter
+- AI merekomendasikan berdasarkan KU di Langkah 1
+- Hover karakter → tampilkan definisi
+- Minimal 1 karakter wajib dipilih
+
+---
+
+### US-1.5: Pilih Perilaku Kunci (Langkah 3)
+**Sebagai** kelompok peserta,
+**Saya ingin** memilih maksimal 3 Perilaku Kunci,
+**Supaya** kami menentukan perilaku nyata yang terlihat.
+
+**Acceptance Criteria:**
+- Dropdown difilter by profil dari Langkah 1
+- AI merekomendasikan berdasarkan profil + KU + karakter
+- Tips: "Mulailah dari profil yang dipilih di Langkah 1"
+- Minimal 1 PK wajib dipilih
+
+---
+
+### US-1.6: Rumuskan TIK (Langkah 4)
+**Sebagai** kelompok peserta,
+**Saya ingin** merumuskan 4 Tujuan Instruksional Khusus,
+**Supaya** kami memiliki rumusan kompetensi yang jelas.
+
+**Acceptance Criteria:**
+- 4 textarea: Sikap Spiritual, Sikap Sosial, Pengetahuan, Keterampilan
+- Tombol "Generate dengan AI" → auto-fill
+- User bisa edit hasil AI
+- Indikator "AI-generated" vs "manual"
+- Max 500 karakter per TIK
+
+---
+
+### US-1.7: Usulkan Tim Penulis (Langkah 5)
+**Sebagai** kelompok peserta,
+**Saya ingin** mengusulkan Tim Penulis,
+**Supaya** materi bisa ditulis oleh orang yang tepat.
+
+**Acceptance Criteria:**
+- 3 role: Koordinator Teologis, Penulis Konteks, Penulis Pembelajaran
+- Field: nama, asal (jemaat/mupel)
+- Narasumber pendamping (opsional)
+- Checklist: campuran gender, lintas jemaat, generasi muda
+- Minimal 1 Tim Penulis
+
+---
+
+### US-1.8: Submit Form
+**Sebagai** pemandu diskusi,
+**Saya ingin** submit form setelah semua langkah selesai,
+**Supaya** Tim Penulis bisa mulai bekerja.
+
+**Acceptance Criteria:**
+- Validasi semua langkah
+- Crosscheck AI sebelum submit
+- Status berubah menjadi "submitted"
+- Generate PDF otomatis
+- Download PDF
+
+---
+
+## Epic 2: Kolaborasi Real-time
+
+### US-2.1: Multi-user Editing
+**Sebagai** anggota kelompok,
+**Saya ingin** mengisi form bersama anggota lain secara real-time,
+**Supaya** kami bisa kolaborasi tanpa konflik.
+
+**Acceptance Criteria:**
+- Share link form ke anggota kelompok
+- Perubahan langsung terlihat di semua user
+- Indikator "sedang mengetik" (opsional)
+- No data loss
+
+---
+
+### US-2.2: Auto-save
+**Sebagai** pencatat,
+**Saya ingin** form auto-save setiap beberapa detik,
+**Supaya** data tidak hilang jika browser crash.
+
+**Acceptance Criteria:**
+- Auto-save setiap 5 detik
+- Indikator "Tersimpan" di header
+- Fallback ke localStorage jika offline
+
+---
+
+## Epic 3: AI Assistant
+
+### US-3.1: Rekomendasi AI
+**Sebagai** peserta yang bingung,
+**Saya ingin** mendapatkan rekomendasi AI,
+**Supaya** saya punya panduan dalam memilih.
+
+**Acceptance Criteria:**
+- AI tampilkan top-3 rekomendasi di panel kanan
+- Skor 0-100 dan alasan singkat
+- User bisa pilih atau override
+- Loading state saat AI memproses
+
+---
+
+### US-3.2: Crosscheck Konsistensi
+**Sebagai** pemandu diskusi,
+**Saya ingin** memvalidasi konsistensi antar-langkah,
+**Supaya** form yang dihasilkan koheren.
+
+**Acceptance Criteria:**
+- Crosscheck otomatis saat klik "Selanjutnya"
+- Overall score 0-100
+- Detail checks: pass/warning/fail
+- Saran perbaikan jika ada warning
+
+---
+
+### US-3.3: Auto-fill TIK
+**Sebagai** kelompok yang kesulitan merumuskan TIK,
+**Saya ingin** AI generate draft TIK,
+**Supaya** kami punya starting point.
+
+**Acceptance Criteria:**
+- Tombol "Generate dengan AI" di Langkah 4
+- AI generate 4 TIK berdasarkan Langkah 1-3
+- User bisa edit hasil
+- Indikator "AI-generated"
+
+---
+
+## Epic 4: Export & Reporting
+
+### US-4.1: Export PDF
+**Sebagai** Tim Penulis,
+**Saya ingin** mengunduh form sebagai PDF,
+**Supaya** saya punya dokumen fisik untuk rujukan.
+
+**Acceptance Criteria:**
+- PDF sesuai format dokumen asli
+- Include semua langkah
+- Logo GPIB di header
+- Download langsung
+
+---
+
+### US-4.2: Export JSON
+**Sebagai** admin,
+**Saya ingin** export semua form sebagai JSON,
+**Supaya** data bisa diolah lebih lanjut.
+
+**Acceptance Criteria:**
+- Endpoint `/api/export/json/[formId]`
+- Format JSON terstruktur
+- Include metadata
+
+---
+
+## Epic 5: Admin Dashboard (Fase 2)
+
+### US-5.1: Monitor Progress
+**Sebagai** admin departemen,
+**Saya ingin** melihat progress pengisian semua kelompok,
+**Supaya** saya bisa follow up kelompok yang terlambat.
+
+**Acceptance Criteria:**
+- Dashboard menampilkan list semua form
+- Status: draft/submitted
+- Filter by jalur, status, tanggal
+- Export list ke CSV
+
+---
+
+## Non-Functional Requirements
+
+### NFR-1: Performance
+- Page load < 2s
+- API response < 500ms
+- AI recommendation < 3s
+
+### NFR-2: Reliability
+- Uptime 99.5%
+- Zero data loss
+- Auto-recovery dari error
+
+### NFR-3: Security
+- No auth (Fase 1)
+- Rate limiting
+- Input sanitization
+
+### NFR-4: Accessibility
+- WCAG 2.1 AA
+- Keyboard navigation
+- Screen reader friendly
+```
+
+---
+
+## 📄 File 8: `docs/08-DEVELOPMENT-ROADMAP.md`
+
+```markdown
+# Development Roadmap
+## Aplikasi PWA Form Modul-Bina GPIB
+
+**Versi:** 1.0.0
+**Tanggal:** 15 Desember 2026
+
+---
+
+## Timeline Overview
+
+```
+Des 2026          Jan 2027         Feb 2027         Mar 2027
+├────────────────┼────────────────┼────────────────┼────────────────┤
+│                │                │                │                │
+│  MINGGU 1-2    │  MINGGU 3-4    │  MINGGU 5-8    │  MINGGU 9-12   │
+│  ──────────    │  ──────────    │  ──────────    │  ──────────    │
+│  Setup &       │  MVP Complete  │  Fase 2        │  Fase 3        │
+│  Core Features │  & Testing     │  Auth & Admin  │  Mobile &      │
+│                │                │                │  Analytics     │
+│                │  🚀 LAUNCH     │                │                │
+│                │  8 Des 2026    │                │                │
+```
+
+---
+
+## Fase 1: MVP (8 Desember 2026)
+
+### Sprint 1: Setup & Infrastructure (Hari 1-3)
+**Goal:** Project scaffolded, database ready, basic routing works.
+
+**Tasks:**
+- [ ] Setup Next.js 14 + TypeScript + Tailwind + Shadcn
+- [ ] Setup Supabase project + Drizzle ORM
+- [ ] Create database schema + migration
+- [ ] Seed master data (7 profil, 14 KU, 35 karakter, 49 PK)
+- [ ] Setup PWA (manifest + service worker)
+- [ ] Setup Vercel deployment
+- [ ] Setup environment variables
+
+**Deliverables:**
+- Running app di localhost
+- Database populated
+- Deployed to Vercel (staging)
+
+---
+
+### Sprint 2: Bagian 0 + Langkah 1 (Hari 4-6)
+**Goal:** User bisa buat form dan isi Langkah 1.
+
+**Tasks:**
+- [ ] Landing page + "Buat Form Baru"
+- [ ] Form Bagian 0 (identitas + data materi)
+- [ ] API endpoint CRUD form
+- [ ] Form Langkah 1 (pilih KU)
+- [ ] Integrasi Gemini AI untuk rekomendasi KU
+- [ ] AI Assistant panel (right side)
+- [ ] Auto-save (localStorage + Supabase)
+
+**Deliverables:**
+- User bisa buat form
+- User bisa isi Bagian 0 + Langkah 1
+- AI recommendation works
+
+---
+
+### Sprint 3: Langkah 2-3 (Hari 7-9)
+**Goal:** User bisa isi Langkah 2 dan 3 dengan AI.
+
+**Tasks:**
+- [ ] Form Langkah 2 (pilih Karakter)
+- [ ] AI recommendation untuk Karakter
+- [ ] Form Langkah 3 (pilih PK)
+- [ ] AI recommendation untuk PK (filtered by profil)
+- [ ] Stepper navigation
+- [ ] Validation logic
+
+**Deliverables:**
+- Full flow Bagian 0 → Langkah 3
+- AI recommendations untuk semua langkah
+
+---
+
+### Sprint 4: Langkah 4-5 + Export (Hari 10-12)
+**Goal:** User bisa isi Langkah 4-5 dan export PDF.
+
+**Tasks:**
+- [ ] Form Langkah 4 (TIK)
+- [ ] AI generate TIK
+- [ ] Form Langkah 5 (Tim Penulis)
+- [ ] Crosscheck AI
+- [ ] PDF generation (react-pdf)
+- [ ] Submit flow
+
+**Deliverables:**
+- Full form completion
+- PDF export works
+- Form submission works
+
+---
+
+### Sprint 5: Real-time + Polish (Hari 13-15)
+**Goal:** Multi-user collaboration + final polish.
+
+**Tasks:**
+- [ ] Supabase Realtime integration
+- [ ] Multi-user editing (no conflict)
+- [ ] Loading states + skeleton
+- [ ] Error handling + fallback
+- [ ] Responsive design (tablet + mobile)
+- [ ] Accessibility audit
+- [ ] Performance optimization
+
+**Deliverables:**
+- Multi-user collaboration works
+- Production-ready app
+- 🚀 **LAUNCH: 8 Desember 2026**
+
+---
+
+## Fase 2: Auth & Admin (Januari 2027)
+
+### Sprint 6: Autentikasi
+**Tasks:**
+- [ ] Integrasi SSO GPIB (atau email magic link)
+- [ ] User roles (peserta, admin)
+- [ ] Protect routes
+- [ ] Session management
+
+### Sprint 7: Admin Dashboard
+**Tasks:**
+- [ ] Dashboard list semua form
+- [ ] Filter & search
+- [ ] Export CSV
+- [ ] Analytics (submission rate, AI usage)
+
+### Sprint 8: Advanced Features
+**Tasks:**
+- [ ] Template library
+- [ ] Version history
+- [ ] Duplicate form
+- [ ] Bulk operations
+
+---
+
+## Fase 3: Mobile & Analytics (Februari-Maret 2027)
+
+### Sprint 9: Mobile Optimization
+**Tasks:**
+- [ ] Mobile-first redesign
+- [ ] Touch-friendly UI
+- [ ] Offline mode improvements
+- [ ] Push notifications
+
+### Sprint 10: Analytics & Reporting
+**Tasks:**
+- [ ] Detailed analytics dashboard
+- [ ] AI usage reports
+- [ ] Cost tracking
+- [ ] User feedback system
+
+### Sprint 11: Integration
+**Tasks:**
+- [ ] Integrate with Kurikulum Integratif
+- [ ] API untuk sistem lain
+- [ ] Webhook support
+
+---
+
+## Resource Allocation
+
+### Tim Inti (Fase 1)
+| Role | FTE | Duration |
+|------|-----|----------|
+| Full-stack Developer | 1.0 | 15 hari |
+| AI Engineer (part-time) | 0.3 | 15 hari |
+| UI/UX Designer (part-time) | 0.2 | 10 hari |
+| QA Tester (part-time) | 0.3 | 5 hari |
+| Product Owner | 0.2 | 15 hari |
+
+**Total:** ~2.0 FTE × 15 hari = 30 orang-hari
+
+---
+
+## Milestones
+
+| Tanggal | Milestone | Status |
+|---------|-----------|--------|
+| 15 Des 2026 | Setup & schema selesai | ⏳ |
+| 18 Des 2026 | Bagian 0 + Langkah 1 works | ⏳ |
+| 21 Des 2026 | Langkah 2-3 works | ⏳ |
+| 24 Des 2026 | Langkah 4-5 + PDF works | ⏳ |
+| 27 Des 2026 | Real-time + polish | ⏳ |
+| **8 Des 2026** | **🚀 LAUNCH MVP** | ⏳ |
+| 31 Jan 2027 | Fase 2 (Auth + Admin) selesai | ⏳ |
+| 31 Mar 2027 | Fase 3 (Mobile + Analytics) selesai | ⏳ |
+
+---
+
+## Risk Mitigation
+
+| Risiko | Mitigasi |
+|--------|----------|
+| Deadline 8 Des terlalu mepet | Prioritaskan fitur core, tunda nice-to-have |
+| Gemini API quota limit | Cache aggressively, fallback ke manual |
+| Real-time conflict | Last-write-wins + conflict log |
+| User adoption rendah | Training session + dokumentasi jelas |
+
+---
+
+## Success Criteria
+
+### Fase 1 (MVP)
+- [ ] 90% kelompok menggunakan app saat Lokakarya
+- [ ] Average form completion time < 60 menit
+- [ ] AI recommendation accuracy > 80%
+- [ ] Zero critical bugs
+- [ ] User satisfaction ≥ 4/5
+
+### Fase 2
+- [ ] 100% form terautentikasi
+- [ ] Admin dashboard used daily
+- [ ] Template library > 10 templates
+
+### Fase 3
+- [ ] Mobile usage > 30%
+- [ ] Offline mode works reliably
+- [ ] Cost per form < $1
+```
+
+---
+
+## 📋 Ringkasan File
+
+| No | File | Deskripsi | Ukuran |
+|----|------|-----------|--------|
+| 1 | `01-PRD.md` | Product Requirements Document | ~15 KB |
+| 2 | `02-TECHNICAL-ARCHITECTURE.md` | Arsitektur teknis + stack | ~10 KB |
+| 3 | `03-DATABASE-SCHEMA.md` | Schema Drizzle + SQL migration | ~12 KB |
+| 4 | `04-API-SPECIFICATION.md` | REST API endpoints | ~10 KB |
+| 5 | `05-AI-INTEGRATION.md` | Gemini integration guide | ~12 KB |
+| 6 | `06-UI-UX-SPECIFICATION.md` | UI/UX design spec | ~10 KB |
+| 7 | `07-USER-STORIES.md` | User stories + acceptance criteria | ~8 KB |
+| 8 | `08-DEVELOPMENT-ROADMAP.md` | Timeline + sprint planning | ~8 KB |
+
+**Total:** ~85 KB dokumentasi
+

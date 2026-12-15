@@ -1,0 +1,1696 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SIK-GPIB — Blueprint Strategis Sistem Informasi Kependetaan</title>
+<style>
+  /* ====== RESET & BASE ====== */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+    color: #2a2a2a;
+    background: #f4f1ea;
+    line-height: 1.7;
+    font-size: 15px;
+  }
+
+  /* ====== PALETTE ====== */
+  :root {
+    --navy: #1e3a5f;
+    --navy-dark: #142842;
+    --gold: #c9a961;
+    --gold-dark: #a8884a;
+    --cream: #faf8f3;
+    --paper: #ffffff;
+    --muted: #6b7280;
+    --line: #e5e1d6;
+    --accent: #8b2635;
+  }
+
+  /* ====== LAYOUT ====== */
+  .page {
+    max-width: 900px;
+    margin: 0 auto;
+    background: var(--paper);
+    box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+  }
+
+  /* ====== COVER ====== */
+  .cover {
+    background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 60%, #2a4d7a 100%);
+    color: #fff;
+    padding: 80px 60px 60px;
+    position: relative;
+    overflow: hidden;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .cover::before {
+    content: "";
+    position: absolute;
+    top: -100px; right: -100px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(201,169,97,0.25) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .cover::after {
+    content: "";
+    position: absolute;
+    bottom: -150px; left: -150px;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(201,169,97,0.15) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .cover-top {
+    position: relative; z-index: 2;
+    display: flex; align-items: center; gap: 20px;
+    padding-bottom: 40px;
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+  }
+  .logo-mark {
+    width: 70px; height: 70px;
+    border: 2px solid var(--gold);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Georgia', serif;
+    font-size: 28px;
+    color: var(--gold);
+    font-weight: bold;
+    letter-spacing: 1px;
+  }
+  .cover-brand {
+    font-size: 14px;
+    letter-spacing: 4px;
+    color: var(--gold);
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+  .cover-brand-sub {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: rgba(255,255,255,0.7);
+    margin-top: 4px;
+  }
+  .cover-main {
+    position: relative; z-index: 2;
+    padding: 40px 0;
+  }
+  .cover-eyebrow {
+    font-size: 12px;
+    letter-spacing: 6px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    font-weight: 600;
+  }
+  .cover h1 {
+    font-family: 'Georgia', 'Playfair Display', serif;
+    font-size: 52px;
+    line-height: 1.1;
+    font-weight: 400;
+    margin-bottom: 24px;
+    letter-spacing: -1px;
+  }
+  .cover h1 .gold { color: var(--gold); font-style: italic; }
+  .cover-subtitle {
+    font-size: 18px;
+    color: rgba(255,255,255,0.85);
+    max-width: 600px;
+    line-height: 1.6;
+    font-weight: 300;
+  }
+  .cover-divider {
+    width: 80px; height: 3px;
+    background: var(--gold);
+    margin: 30px 0;
+  }
+  .cover-meta {
+    position: relative; z-index: 2;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    padding-top: 40px;
+    border-top: 1px solid rgba(255,255,255,0.2);
+  }
+  .cover-meta-item .label {
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .cover-meta-item .value {
+    font-size: 14px;
+    color: #fff;
+    font-weight: 500;
+  }
+
+  /* ====== PRINT BUTTON ====== */
+  .print-bar {
+    position: fixed;
+    top: 20px; right: 20px;
+    z-index: 1000;
+    display: flex; gap: 10px;
+  }
+  .btn-print {
+    background: var(--navy);
+    color: #fff;
+    border: none;
+    padding: 12px 22px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    border-radius: 4px;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(30,58,95,0.3);
+    transition: all 0.2s;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .btn-print:hover {
+    background: var(--gold);
+    color: var(--navy-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(201,169,97,0.4);
+  }
+
+  /* ====== TOC ====== */
+  .toc-section {
+    padding: 70px 60px;
+    background: var(--cream);
+  }
+  .toc-title {
+    font-family: 'Georgia', serif;
+    font-size: 32px;
+    color: var(--navy);
+    margin-bottom: 8px;
+    font-weight: 400;
+  }
+  .toc-subtitle {
+    color: var(--muted);
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 40px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid var(--gold);
+  }
+  .toc-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px 40px;
+  }
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 10px 0;
+    border-bottom: 1px dotted var(--line);
+    text-decoration: none;
+    color: var(--navy);
+    transition: all 0.2s;
+  }
+  .toc-item:hover {
+    color: var(--gold-dark);
+    padding-left: 8px;
+  }
+  .toc-item .num {
+    font-family: 'Georgia', serif;
+    color: var(--gold);
+    font-weight: bold;
+    margin-right: 12px;
+    font-size: 14px;
+  }
+  .toc-item .title { flex: 1; font-size: 14px; }
+  .toc-item .page-num {
+    font-family: 'Georgia', serif;
+    color: var(--muted);
+    font-size: 13px;
+    font-style: italic;
+  }
+
+  /* ====== SECTIONS ====== */
+  .section {
+    padding: 60px 60px;
+    border-bottom: 1px solid var(--line);
+    page-break-inside: avoid;
+  }
+  .section:last-child { border-bottom: none; }
+  .section-header {
+    margin-bottom: 35px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--line);
+    position: relative;
+  }
+  .section-header::after {
+    content: "";
+    position: absolute;
+    bottom: -1px; left: 0;
+    width: 60px; height: 3px;
+    background: var(--gold);
+  }
+  .section-num {
+    font-family: 'Georgia', serif;
+    font-size: 14px;
+    color: var(--gold);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    font-weight: 600;
+  }
+  .section h2 {
+    font-family: 'Georgia', serif;
+    font-size: 30px;
+    color: var(--navy);
+    font-weight: 400;
+    line-height: 1.2;
+  }
+  .section h3 {
+    font-family: 'Georgia', serif;
+    font-size: 20px;
+    color: var(--navy);
+    margin: 28px 0 14px;
+    font-weight: 400;
+    padding-left: 14px;
+    border-left: 3px solid var(--gold);
+  }
+  .section h4 {
+    font-size: 15px;
+    color: var(--navy);
+    margin: 20px 0 10px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+  .section p {
+    margin-bottom: 14px;
+    color: #3a3a3a;
+  }
+  .section ul, .section ol {
+    margin: 10px 0 16px 24px;
+    color: #3a3a3a;
+  }
+  .section li {
+    margin-bottom: 6px;
+    padding-left: 4px;
+  }
+
+  /* ====== QUOTE / VISION ====== */
+  .quote-block {
+    background: linear-gradient(135deg, var(--cream) 0%, #f0ebe0 100%);
+    border-left: 4px solid var(--gold);
+    padding: 30px 35px;
+    margin: 20px 0;
+    font-family: 'Georgia', serif;
+    font-size: 17px;
+    line-height: 1.7;
+    color: var(--navy);
+    font-style: italic;
+    position: relative;
+  }
+  .quote-block::before {
+    content: "“";
+    position: absolute;
+    top: -10px; left: 15px;
+    font-size: 60px;
+    color: var(--gold);
+    font-family: 'Georgia', serif;
+    line-height: 1;
+  }
+
+  /* ====== CARDS GRID ====== */
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 18px;
+    margin: 20px 0;
+  }
+  .card {
+    background: var(--cream);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 22px;
+    transition: all 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .card::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 3px;
+    background: var(--gold);
+  }
+  .card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(30,58,95,0.08);
+    border-color: var(--gold);
+  }
+  .card-icon {
+    width: 40px; height: 40px;
+    background: var(--navy);
+    color: var(--gold);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+    margin-bottom: 14px;
+    font-weight: bold;
+    font-family: 'Georgia', serif;
+  }
+  .card h5 {
+    font-family: 'Georgia', serif;
+    color: var(--navy);
+    font-size: 16px;
+    margin-bottom: 8px;
+    font-weight: 600;
+  }
+  .card p, .card ul {
+    font-size: 13px;
+    color: #555;
+    margin: 0;
+  }
+  .card ul { margin-left: 16px; margin-top: 6px; }
+  .card li { margin-bottom: 3px; }
+
+  /* ====== ARCHITECTURE DIAGRAM ====== */
+  .arch-diagram {
+    background: var(--navy-dark);
+    color: #fff;
+    border-radius: 8px;
+    padding: 40px 30px;
+    margin: 25px 0;
+    position: relative;
+  }
+  .arch-root {
+    background: var(--gold);
+    color: var(--navy-dark);
+    padding: 18px 24px;
+    text-align: center;
+    font-family: 'Georgia', serif;
+    font-size: 18px;
+    font-weight: 600;
+    border-radius: 6px;
+    margin-bottom: 30px;
+    box-shadow: 0 4px 15px rgba(201,169,97,0.4);
+  }
+  .arch-branches {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+  }
+  .arch-branch {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(201,169,97,0.3);
+    border-left: 3px solid var(--gold);
+    padding: 14px 16px;
+    border-radius: 4px;
+    font-size: 13px;
+    color: #fff;
+    transition: all 0.2s;
+  }
+  .arch-branch:hover {
+    background: rgba(201,169,97,0.15);
+    transform: translateX(4px);
+  }
+
+  /* ====== FLOWCHART ====== */
+  .flowchart {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+    margin: 25px 0;
+  }
+  .flow-step {
+    background: var(--cream);
+    border: 2px solid var(--navy);
+    padding: 14px 30px;
+    border-radius: 30px;
+    font-weight: 600;
+    color: var(--navy);
+    font-size: 14px;
+    min-width: 220px;
+    text-align: center;
+    position: relative;
+  }
+  .flow-step.final {
+    background: var(--gold);
+    border-color: var(--gold-dark);
+    color: var(--navy-dark);
+  }
+  .flow-arrow {
+    width: 2px; height: 25px;
+    background: var(--navy);
+    position: relative;
+  }
+  .flow-arrow::after {
+    content: "";
+    position: absolute;
+    bottom: -4px; left: 50%;
+    transform: translateX(-50%);
+    width: 0; height: 0;
+    border-left: 6px solid transparent;
+    border-right: 6px solid transparent;
+    border-top: 8px solid var(--navy);
+  }
+
+  /* ====== DATA TABLE ====== */
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    font-size: 14px;
+  }
+  .data-table th {
+    background: var(--navy);
+    color: #fff;
+    padding: 12px 16px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+  }
+  .data-table td {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--line);
+  }
+  .data-table tr:nth-child(even) td {
+    background: var(--cream);
+  }
+  .data-table tr:hover td {
+    background: #f0ebe0;
+  }
+
+  /* ====== DASHBOARD PREVIEW ====== */
+  .dashboard-preview {
+    background: linear-gradient(135deg, #f8f6f0 0%, #ebe5d5 100%);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 30px;
+    margin: 25px 0;
+  }
+  .dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 25px;
+  }
+  .dashboard-title {
+    font-family: 'Georgia', serif;
+    color: var(--navy);
+    font-size: 18px;
+  }
+  .dashboard-date {
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 1px;
+  }
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 16px;
+    margin-bottom: 25px;
+  }
+  .kpi {
+    background: #fff;
+    padding: 20px;
+    border-radius: 6px;
+    border-left: 4px solid var(--gold);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  }
+  .kpi-label {
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .kpi-value {
+    font-family: 'Georgia', serif;
+    font-size: 28px;
+    color: var(--navy);
+    font-weight: bold;
+    line-height: 1;
+  }
+  .kpi-delta {
+    font-size: 11px;
+    color: #2d8659;
+    margin-top: 6px;
+  }
+  .kpi-delta.neg { color: var(--accent); }
+
+  /* ====== ROADMAP TIMELINE ====== */
+  .timeline {
+    position: relative;
+    padding: 20px 0;
+    margin: 30px 0;
+  }
+  .timeline::before {
+    content: "";
+    position: absolute;
+    left: 50px;
+    top: 0; bottom: 0;
+    width: 3px;
+    background: linear-gradient(to bottom, var(--gold), var(--navy));
+  }
+  .timeline-item {
+    position: relative;
+    padding-left: 100px;
+    margin-bottom: 35px;
+  }
+  .timeline-dot {
+    position: absolute;
+    left: 40px;
+    top: 0;
+    width: 22px; height: 22px;
+    background: var(--gold);
+    border: 4px solid var(--paper);
+    border-radius: 50%;
+    box-shadow: 0 0 0 2px var(--gold);
+  }
+  .timeline-year {
+    font-family: 'Georgia', serif;
+    font-size: 22px;
+    color: var(--navy);
+    font-weight: bold;
+    margin-bottom: 6px;
+  }
+  .timeline-title {
+    font-size: 15px;
+    color: var(--navy);
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+  .timeline-desc {
+    font-size: 13px;
+    color: #555;
+    line-height: 1.6;
+  }
+
+  /* ====== STATUS BADGES ====== */
+  .status-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+    margin: 15px 0;
+  }
+  .status-item {
+    background: var(--cream);
+    padding: 14px 18px;
+    border-radius: 4px;
+    border-left: 3px solid var(--gold);
+    font-size: 14px;
+    color: var(--navy);
+    font-weight: 500;
+  }
+
+  /* ====== PRINCIPLE COLUMNS ====== */
+  .principle-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin: 25px 0;
+  }
+  .principle-col {
+    background: var(--cream);
+    padding: 24px;
+    border-radius: 6px;
+    border-top: 4px solid var(--gold);
+  }
+  .principle-col h4 {
+    color: var(--navy);
+    font-family: 'Georgia', serif;
+    font-size: 16px;
+    margin-bottom: 12px;
+    text-transform: none;
+    letter-spacing: 0;
+  }
+  .principle-col ul {
+    margin-left: 16px;
+    font-size: 13px;
+  }
+
+  /* ====== CLOSING ====== */
+  .closing {
+    background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 100%);
+    color: #fff;
+    padding: 70px 60px;
+    text-align: center;
+  }
+  .closing h2 {
+    font-family: 'Georgia', serif;
+    font-size: 32px;
+    color: var(--gold);
+    margin-bottom: 20px;
+    font-weight: 400;
+  }
+  .closing p {
+    max-width: 700px;
+    margin: 0 auto 16px;
+    color: rgba(255,255,255,0.85);
+    font-size: 15px;
+    line-height: 1.8;
+  }
+  .closing-sig {
+    margin-top: 40px;
+    padding-top: 30px;
+    border-top: 1px solid rgba(201,169,97,0.3);
+    font-size: 12px;
+    letter-spacing: 3px;
+    color: var(--gold);
+    text-transform: uppercase;
+  }
+
+  /* ====== PRINT STYLES ====== */
+  @page {
+    size: A4 portrait;
+    margin: 18mm 15mm;
+  }
+  @media print {
+    body {
+      background: #fff;
+      font-size: 11pt;
+      color: #000;
+    }
+    .page {
+      box-shadow: none;
+      max-width: 100%;
+    }
+    .print-bar { display: none !important; }
+    .cover {
+      min-height: auto;
+      padding: 40px 30px;
+      page-break-after: always;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .cover h1 { font-size: 36pt; }
+    .toc-section {
+      page-break-after: always;
+      padding: 30px;
+    }
+    .section {
+      padding: 20px 0;
+      page-break-inside: avoid;
+    }
+    .section h2 { font-size: 18pt; }
+    .section h3 { font-size: 13pt; }
+    .card, .arch-diagram, .dashboard-preview, .timeline, .quote-block, .principle-col {
+      page-break-inside: avoid;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .closing {
+      page-break-before: always;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    a { color: inherit; text-decoration: none; }
+    .card:hover, .arch-branch:hover, .toc-item:hover { transform: none; box-shadow: none; }
+  }
+
+  /* ====== RESPONSIVE ====== */
+  @media (max-width: 720px) {
+    .cover, .section, .toc-section, .closing { padding-left: 25px; padding-right: 25px; }
+    .cover h1 { font-size: 34px; }
+    .toc-grid { grid-template-columns: 1fr; }
+    .principle-grid { grid-template-columns: 1fr; }
+    .cover-meta { grid-template-columns: 1fr; gap: 15px; }
+    .timeline::before { left: 20px; }
+    .timeline-item { padding-left: 60px; }
+    .timeline-dot { left: 10px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- PRINT BUTTON -->
+<div class="print-bar">
+  <button class="btn-print" onclick="window.print()">
+    <span>⎙</span> <span>Cetak PDF (A4)</span>
+  </button>
+</div>
+
+<div class="page">
+
+  <!-- ============ COVER ============ -->
+  <section class="cover">
+    <div class="cover-top">
+      <div class="logo-mark">✝</div>
+      <div>
+        <div class="cover-brand">GPIB</div>
+        <div class="cover-brand-sub">Gereja Protestan di Indonesia bagian Barat</div>
+      </div>
+    </div>
+
+    <div class="cover-main">
+      <div class="cover-eyebrow">Blueprint Dokumen Strategis</div>
+      <h1>Sistem Informasi<br><span class="gold">Kependetaan</span><br>GPIB</h1>
+      <div class="cover-divider"></div>
+      <p class="cover-subtitle">
+        Blueprint Strategis, Operasional, Formative, dan Tata Kelola Kependetaan — 
+        sebuah platform pengelolaan siklus hidup kependetaan yang holistik, terintegrasi, 
+        akuntabel, adaptif, dan berkelanjutan.
+      </p>
+    </div>
+
+    <div class="cover-meta">
+      <div class="cover-meta-item">
+        <div class="label">Dokumen</div>
+        <div class="value">SIK-GPIB v1.0</div>
+      </div>
+      <div class="cover-meta-item">
+        <div class="label">Terbit</div>
+        <div class="value">15 Desember 2026</div>
+      </div>
+      <div class="cover-meta-item">
+        <div class="label">Cakupan</div>
+        <div class="value">28 Modul Strategis</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TABLE OF CONTENTS ============ -->
+  <section class="toc-section">
+    <h2 class="toc-title">Daftar Isi</h2>
+    <div class="toc-subtitle">Table of Contents</div>
+    <div class="toc-grid">
+      <a class="toc-item" href="#s1"><span class="num">01</span><span class="title">Pendahuluan</span><span class="page-num">§1</span></a>
+      <a class="toc-item" href="#s2"><span class="num">02</span><span class="title">Visi Sistem</span><span class="page-num">§2</span></a>
+      <a class="toc-item" href="#s3"><span class="num">03</span><span class="title">Misi Sistem</span><span class="page-num">§3</span></a>
+      <a class="toc-item" href="#s4"><span class="num">04</span><span class="title">Prinsip Dasar Sistem</span><span class="page-num">§4</span></a>
+      <a class="toc-item" href="#s5"><span class="num">05</span><span class="title">Arsitektur Sistem</span><span class="page-num">§5</span></a>
+      <a class="toc-item" href="#s6"><span class="num">06</span><span class="title">Master Data Kependetaan</span><span class="page-num">§6</span></a>
+      <a class="toc-item" href="#s7"><span class="num">07</span><span class="title">Data Teologis & Kependetaan</span><span class="page-num">§7</span></a>
+      <a class="toc-item" href="#s8"><span class="num">08</span><span class="title">Modul Vikariat</span><span class="page-num">§8</span></a>
+      <a class="toc-item" href="#s9"><span class="num">09</span><span class="title">Sistem Penahbisan</span><span class="page-num">§9</span></a>
+      <a class="toc-item" href="#s10"><span class="num">10</span><span class="title">Modul Pos Pelkes</span><span class="page-num">§10</span></a>
+      <a class="toc-item" href="#s11"><span class="num">11</span><span class="title">Penugasan Kependetaan</span><span class="page-num">§11</span></a>
+      <a class="toc-item" href="#s12"><span class="num">12</span><span class="title">Modul Keluarga Kependetaan</span><span class="page-num">§12</span></a>
+      <a class="toc-item" href="#s13"><span class="num">13</span><span class="title">Modul Anak Pendeta</span><span class="page-num">§13</span></a>
+      <a class="toc-item" href="#s14"><span class="num">14</span><span class="title">Pembinaan & Formasi</span><span class="page-num">§14</span></a>
+      <a class="toc-item" href="#s15"><span class="num">15</span><span class="title">Learning Management System</span><span class="page-num">§15</span></a>
+      <a class="toc-item" href="#s16"><span class="num">16</span><span class="title">Monitoring & Evaluasi</span><span class="page-num">§16</span></a>
+      <a class="toc-item" href="#s17"><span class="num">17</span><span class="title">Dashboard Indeks Kependetaan</span><span class="page-num">§17</span></a>
+      <a class="toc-item" href="#s18"><span class="num">18</span><span class="title">Kesehatan & Kesejahteraan</span><span class="page-num">§18</span></a>
+      <a class="toc-item" href="#s19"><span class="num">19</span><span class="title">Mutasi & Penempatan</span><span class="page-num">§19</span></a>
+      <a class="toc-item" href="#s20"><span class="num">20</span><span class="title">Tata Kelola Kependetaan</span><span class="page-num">§20</span></a>
+      <a class="toc-item" href="#s21"><span class="num">21</span><span class="title">Etika & Disiplin</span><span class="page-num">§21</span></a>
+      <a class="toc-item" href="#s22"><span class="num">22</span><span class="title">Sengketa & Resolusi Konflik</span><span class="page-num">§22</span></a>
+      <a class="toc-item" href="#s23"><span class="num">23</span><span class="title">Pemulihan Kependetaan</span><span class="page-num">§23</span></a>
+      <a class="toc-item" href="#s24"><span class="num">24</span><span class="title">Status Kependetaan</span><span class="page-num">§24</span></a>
+      <a class="toc-item" href="#s25"><span class="num">25</span><span class="title">Manajemen Risiko</span><span class="page-num">§25</span></a>
+      <a class="toc-item" href="#s26"><span class="num">26</span><span class="title">Emeritasi</span><span class="page-num">§26</span></a>
+      <a class="toc-item" href="#s27"><span class="num">27</span><span class="title">Executive Dashboard Sinodal</span><span class="page-num">§27</span></a>
+      <a class="toc-item" href="#s28"><span class="num">28</span><span class="title">Roadmap 20 Tahun</span><span class="page-num">§28</span></a>
+    </div>
+  </section>
+
+  <!-- ============ §1 PENDAHULUAN ============ -->
+  <section class="section" id="s1">
+    <div class="section-header">
+      <div class="section-num">Bagian 01</div>
+      <h2>Pendahuluan</h2>
+    </div>
+    <h3>Latar Belakang</h3>
+    <p>
+      Kependetaan dalam GPIB merupakan sebuah <strong>panggilan hidup yang berlangsung sepanjang hayat pelayanan</strong>, 
+      dimulai sejak masa pendidikan teologi, vikariat, penahbisan, pelayanan di Pos Pelkes, pelayanan organik jemaat, 
+      pelayanan khusus, hingga emeritasi.
+    </p>
+    <p>Perjalanan kependetaan tersebut melibatkan berbagai dimensi yang saling terkait:</p>
+    <div class="card-grid">
+      <div class="card"><div class="card-icon">✝</div><h5>Spiritualitas</h5><p>Kedalaman hidup rohani dan panggilan</p></div>
+      <div class="card"><div class="card-icon">📖</div><h5>Teologi</h5><p>Kompetensi akademik dan biblical</p></div>
+      <div class="card"><div class="card-icon">🤝</div><h5>Pastoral</h5><p>Penggembalaan dan konseling</p></div>
+      <div class="card"><div class="card-icon">👑</div><h5>Kepemimpinan</h5><p>Transformasi jemaat dan organisasi</p></div>
+      <div class="card"><div class="card-icon">🏡</div><h5>Keluarga</h5><p>Keutuhan rumah tangga pelayan</p></div>
+      <div class="card"><div class="card-icon">❤</div><h5>Kesehatan</h5><p>Fisik, mental, dan kesejahteraan</p></div>
+      <div class="card"><div class="card-icon">🎓</div><h5>Kompetensi</h5><p>Pengembangan berkelanjutan</p></div>
+      <div class="card"><div class="card-icon">⚖</div><h5>Tata Kelola</h5><p>Disiplin dan akuntabilitas gerejawi</p></div>
+    </div>
+    <p>
+      Untuk itu diperlukan suatu <strong>Sistem Informasi Kependetaan GPIB (SIK-GPIB)</strong> yang mampu 
+      mengintegrasikan seluruh siklus hidup kependetaan secara holistik, terdokumentasi, akuntabel, dan berkelanjutan.
+    </p>
+  </section>
+
+  <!-- ============ §2 VISI ============ -->
+  <section class="section" id="s2">
+    <div class="section-header">
+      <div class="section-num">Bagian 02</div>
+      <h2>Visi Sistem</h2>
+    </div>
+    <div class="quote-block">
+      Menghadirkan sistem pengelolaan kependetaan yang <strong>holistik, terintegrasi, akuntabel, adaptif, 
+      dan berkelanjutan</strong> guna mendukung terwujudnya pelayan Kristus yang berakar dalam iman, setia 
+      dalam panggilan, sehat dalam kehidupan pribadi dan keluarga, kompeten dalam pelayanan, serta relevan 
+      dalam konteks misi gereja.
+    </div>
+  </section>
+
+  <!-- ============ §3 MISI ============ -->
+  <section class="section" id="s3">
+    <div class="section-header">
+      <div class="section-num">Bagian 03</div>
+      <h2>Misi Sistem</h2>
+    </div>
+    <ol>
+      <li>Mengelola data kependetaan <strong>sepanjang siklus pelayanan</strong>.</li>
+      <li>Mendukung pembinaan dan pengembangan pendeta secara <strong>berkelanjutan</strong>.</li>
+      <li>Menjamin <strong>kesinambungan pelayanan</strong> dan regenerasi kepemimpinan.</li>
+      <li>Menyediakan sistem monitoring dan evaluasi yang <strong>objektif</strong>.</li>
+      <li>Mendukung pengambilan keputusan Sinodal <strong>berbasis data</strong>.</li>
+      <li>Membangun tata kelola kependetaan yang <strong>transparan dan akuntabel</strong>.</li>
+    </ol>
+  </section>
+
+  <!-- ============ §4 PRINSIP ============ -->
+  <section class="section" id="s4">
+    <div class="section-header">
+      <div class="section-num">Bagian 04</div>
+      <h2>Prinsip Dasar Sistem</h2>
+    </div>
+    <div class="principle-grid">
+      <div class="principle-col">
+        <h4>✝ Teologis</h4>
+        <ul>
+          <li>Berpusat pada Kristus</li>
+          <li>Berlandaskan Alkitab</li>
+          <li>Sejalan dengan Pemahaman Iman GPIB</li>
+          <li>Mendukung panggilan dan perutusan gereja</li>
+        </ul>
+      </div>
+      <div class="principle-col">
+        <h4>⚙ Organisatoris</h4>
+        <ul>
+          <li>Transparan</li>
+          <li>Akuntabel</li>
+          <li>Terintegrasi</li>
+          <li>Berkelanjutan</li>
+        </ul>
+      </div>
+      <div class="principle-col">
+        <h4>💻 Teknologis</h4>
+        <ul>
+          <li>Digital First</li>
+          <li>Data Driven</li>
+          <li>Mobile Friendly</li>
+          <li>Cloud Enabled</li>
+          <li>Secure by Design</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ §5 ARSITEKTUR ============ -->
+  <section class="section" id="s5">
+    <div class="section-header">
+      <div class="section-num">Bagian 05</div>
+      <h2>Arsitektur Sistem Kependetaan</h2>
+    </div>
+    <p>Berikut adalah peta modul utama Sistem Informasi Kependetaan GPIB yang terintegrasi dalam satu platform:</p>
+    <div class="arch-diagram">
+      <div class="arch-root">SISTEM INFORMASI KEPENDETAAN GPIB</div>
+      <div class="arch-branches">
+        <div class="arch-branch">Master Data Kependetaan</div>
+        <div class="arch-branch">Formasi & Pembinaan</div>
+        <div class="arch-branch">Penugasan & Mutasi</div>
+        <div class="arch-branch">Monitoring & Evaluasi</div>
+        <div class="arch-branch">Keluarga & Spouse</div>
+        <div class="arch-branch">Kesehatan & Kesejahteraan</div>
+        <div class="arch-branch">Tata Kelola & Disiplin</div>
+        <div class="arch-branch">Pengembangan Karier</div>
+        <div class="arch-branch">Emeritasi</div>
+        <div class="arch-branch">Dashboard Strategis Sinodal</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ §6 MASTER DATA ============ -->
+  <section class="section" id="s6">
+    <div class="section-header">
+      <div class="section-num">Bagian 06</div>
+      <h2>Master Data Kependetaan</h2>
+    </div>
+    <h3>Profil Personal — Identitas Dasar</h3>
+    <ul>
+      <li>Nomor Registrasi Kependetaan</li>
+      <li>Nama Lengkap & Nama Tahbisan</li>
+      <li>Tempat / Tanggal Lahir</li>
+      <li>Jenis Kelamin & Golongan Darah</li>
+      <li>Kewarganegaraan</li>
+    </ul>
+    <h3>Informasi Kontak</h3>
+    <ul>
+      <li>Alamat Domisili</li>
+      <li>Email & Nomor Telepon</li>
+      <li>Kontak Darurat</li>
+    </ul>
+    <h3>Foto dan Dokumen</h3>
+    <ul>
+      <li>Foto Resmi</li>
+      <li>KTP, NPWP, BPJS</li>
+      <li>SK Penempatan</li>
+    </ul>
+  </section>
+
+  <!-- ============ §7 DATA TEOLOGIS ============ -->
+  <section class="section" id="s7">
+    <div class="section-header">
+      <div class="section-num">Bagian 07</div>
+      <h2>Data Teologis dan Kependetaan</h2>
+    </div>
+    <h3>Riwayat Pendidikan Akademik</h3>
+    <ul>
+      <li>S1 Teologi</li>
+      <li>S2 / S3 (jika ada)</li>
+      <li>Pendidikan tambahan & sertifikasi</li>
+    </ul>
+    <h3>Sertifikasi Kompetensi</h3>
+    <ul>
+      <li>Konseling Pastoral</li>
+      <li>Liturgika</li>
+      <li>Kepemimpinan</li>
+      <li>Pendidikan lainnya</li>
+    </ul>
+    <h3>Status Kependetaan</h3>
+    <div class="status-list">
+      <div class="status-item">Mahasiswa Teologi</div>
+      <div class="status-item">Calon Vikaris</div>
+      <div class="status-item">Vikaris Tahun I</div>
+      <div class="status-item">Vikaris Tahun II</div>
+      <div class="status-item">Kandidat Pendeta</div>
+      <div class="status-item">Pendeta</div>
+      <div class="status-item">Pendeta Organik</div>
+      <div class="status-item">Pendeta Non-Organik</div>
+      <div class="status-item">Pendeta Emeritus</div>
+    </div>
+  </section>
+
+  <!-- ============ §8 VIKARIAT ============ -->
+  <section class="section" id="s8">
+    <div class="section-header">
+      <div class="section-num">Bagian 08</div>
+      <h2>Modul Vikariat</h2>
+    </div>
+    <h3>Vikariat Tahun I</h3>
+    <h4>Penempatan</h4>
+    <ul>
+      <li>Jemaat penugasan</li>
+      <li>Mentor pendamping</li>
+      <li>Tanggal mulai & selesai</li>
+    </ul>
+    <h4>Evaluasi</h4>
+    <ul>
+      <li>Spiritualitas</li>
+      <li>Integritas</li>
+      <li>Relasi jemaat</li>
+      <li>Liturgi</li>
+      <li>Administrasi</li>
+    </ul>
+    <h3>Vikariat Tahun II</h3>
+    <h4>Penempatan Baru</h4>
+    <ul>
+      <li>Jemaat berbeda</li>
+      <li>Mentor berbeda</li>
+    </ul>
+    <h4>Penilaian Lanjutan</h4>
+    <ul>
+      <li>Kepemimpinan</li>
+      <li>Penggembalaan</li>
+      <li>Pengajaran</li>
+      <li>Adaptasi</li>
+    </ul>
+  </section>
+
+  <!-- ============ §9 PENAHBISAN ============ -->
+  <section class="section" id="s9">
+    <div class="section-header">
+      <div class="section-num">Bagian 09</div>
+      <h2>Sistem Penahbisan</h2>
+    </div>
+    <h3>Persyaratan Penahbisan</h3>
+    <ul>
+      <li>Kelulusan vikariat</li>
+      <li>Rekomendasi mentor</li>
+      <li>Rekomendasi Majelis Jemaat</li>
+      <li>Rekomendasi MPP</li>
+      <li>Hasil evaluasi komprehensif</li>
+    </ul>
+    <h3>Dokumentasi</h3>
+    <ul>
+      <li>SK Tahbisan</li>
+      <li>Tata Ibadah Tahbisan</li>
+      <li>Riwayat Penahbisan</li>
+    </ul>
+  </section>
+
+  <!-- ============ §10 POS PELKES ============ -->
+  <section class="section" id="s10">
+    <div class="section-header">
+      <div class="section-num">Bagian 10</div>
+      <h2>Modul Pos Pelayanan dan Kesaksian</h2>
+    </div>
+    <h3>Profil Pos Pelkes</h3>
+    <ul>
+      <li>Lokasi & Klasifikasi</li>
+      <li>Kondisi Geografis</li>
+      <li>Tingkat Aksesibilitas</li>
+      <li>Tingkat Risiko</li>
+    </ul>
+    <h3>Penugasan Pendeta</h3>
+    <ul>
+      <li>Tanggal masuk & keluar</li>
+      <li>Masa pelayanan</li>
+      <li>Kondisi wilayah</li>
+    </ul>
+    <h3>Assessment Pos Pelkes</h3>
+    <div class="card-grid">
+      <div class="card">
+        <h5>Pelayanan</h5>
+        <ul>
+          <li>Pembinaan jemaat</li>
+          <li>Penginjilan</li>
+          <li>Diakonia</li>
+          <li>Pendidikan warga gereja</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h5>Ketahanan Pelayanan</h5>
+        <ul>
+          <li>Adaptasi</li>
+          <li>Resiliensi</li>
+          <li>Kepemimpinan lokal</li>
+          <li>Hubungan masyarakat</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ §11 PENUGASAN ============ -->
+  <section class="section" id="s11">
+    <div class="section-header">
+      <div class="section-num">Bagian 11</div>
+      <h2>Modul Penugasan Kependetaan</h2>
+    </div>
+    <h3>Pendeta Jemaat (PJ)</h3>
+    <p>Fokus pelayanan:</p>
+    <ul>
+      <li>Pemberitaan Firman</li>
+      <li>Pelayanan Sakramen</li>
+      <li>Penggembalaan</li>
+    </ul>
+    <h3>Ketua Majelis Jemaat (KMJ)</h3>
+    <p>Fokus pelayanan:</p>
+    <ul>
+      <li>Firman & Sakramen</li>
+      <li>Kepemimpinan Jemaat</li>
+      <li>Tata Kelola Jemaat</li>
+    </ul>
+    <h3>Pendeta Non-Organik</h3>
+    <p>Fokus pelayanan:</p>
+    <ul>
+      <li>Pelayanan khusus</li>
+      <li>Pendidikan</li>
+      <li>Rumah sakit</li>
+      <li>Lembaga mitra</li>
+      <li>Tugas sinodal</li>
+    </ul>
+  </section>
+
+  <!-- ============ §12 KELUARGA ============ -->
+  <section class="section" id="s12">
+    <div class="section-header">
+      <div class="section-num">Bagian 12</div>
+      <h2>Modul Keluarga Kependetaan</h2>
+    </div>
+    <h3>Data Pasangan (Spouse)</h3>
+    <ul>
+      <li>Nama, Pendidikan, Profesi</li>
+      <li>Kontak & informasi darurat</li>
+    </ul>
+    <h3>Program Berdasarkan Status Spouse</h3>
+    <div class="card-grid">
+      <div class="card">
+        <h5>Non-Pendeta</h5>
+        <ul>
+          <li>Pendampingan keluarga</li>
+          <li>Adaptasi pelayanan</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h5>Pendeta (Dual Clergy)</h5>
+        <ul>
+          <li>Dual Clergy Management</li>
+          <li>Penempatan pasangan</li>
+          <li>Perencanaan keluarga</li>
+          <li>Pengasuhan anak</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ §13 ANAK ============ -->
+  <section class="section" id="s13">
+    <div class="section-header">
+      <div class="section-num">Bagian 13</div>
+      <h2>Modul Anak Pendeta</h2>
+    </div>
+    <h3>Data Anak</h3>
+    <ul>
+      <li>Nama & Usia</li>
+      <li>Pendidikan</li>
+      <li>Lokasi tinggal</li>
+    </ul>
+    <h3>Monitoring</h3>
+    <ul>
+      <li>Perkembangan pendidikan</li>
+      <li>Mobilitas keluarga</li>
+      <li>Adaptasi akibat mutasi</li>
+    </ul>
+  </section>
+
+  <!-- ============ §14 FORMASI ============ -->
+  <section class="section" id="s14">
+    <div class="section-header">
+      <div class="section-num">Bagian 14</div>
+      <h2>Modul Pembinaan dan Formasi</h2>
+    </div>
+    <div class="card-grid">
+      <div class="card">
+        <div class="card-icon">✝</div>
+        <h5>Spiritualitas</h5>
+        <ul>
+          <li>Spiritualitas panggilan</li>
+          <li>Disiplin rohani</li>
+          <li>Spiritualitas pelayanan</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-icon">◈</div>
+        <h5>Karakter</h5>
+        <ul>
+          <li>Integritas</li>
+          <li>Etika</li>
+          <li>Kerendahan hati</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-icon">♡</div>
+        <h5>Pastoral</h5>
+        <ul>
+          <li>Konseling</li>
+          <li>Crisis care</li>
+          <li>Penggembalaan</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-icon">♪</div>
+        <h5>Liturgis</h5>
+        <ul>
+          <li>Homiletika</li>
+          <li>Sakramen</li>
+          <li>Liturgika</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-icon">★</div>
+        <h5>Kepemimpinan</h5>
+        <ul>
+          <li>Leadership</li>
+          <li>Organisasi</li>
+          <li>Transformasi jemaat</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ §15 LMS ============ -->
+  <section class="section" id="s15">
+    <div class="section-header">
+      <div class="section-num">Bagian 15</div>
+      <h2>Learning Management System (LMS)</h2>
+    </div>
+    <h3>Pembelajaran</h3>
+    <ul>
+      <li>Kelas daring</li>
+      <li>Webinar</li>
+      <li>Video pembelajaran</li>
+      <li>Podcast</li>
+      <li>Modul digital</li>
+    </ul>
+    <h3>Penilaian</h3>
+    <ul>
+      <li>Ujian</li>
+      <li>Refleksi</li>
+      <li>Portofolio</li>
+      <li>Studi kasus</li>
+    </ul>
+  </section>
+
+  <!-- ============ §16 MONEV ============ -->
+  <section class="section" id="s16">
+    <div class="section-header">
+      <div class="section-num">Bagian 16</div>
+      <h2>Monitoring dan Evaluasi Kependetaan</h2>
+    </div>
+    <h3>Model Evaluasi 360°</h3>
+    <div class="card-grid">
+      <div class="card">
+        <h5>Self Assessment</h5>
+        <ul>
+          <li>Spiritual</li>
+          <li>Emosional</li>
+          <li>Fisik</li>
+          <li>Keluarga</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h5>Mentor Assessment</h5>
+        <ul>
+          <li>Kinerja</li>
+          <li>Perkembangan</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h5>Evaluasi Institusional</h5>
+        <ul>
+          <li>Mupel</li>
+          <li>MPP</li>
+          <li>Majelis Jemaat</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h5>Evaluasi Pelayanan</h5>
+        <ul>
+          <li>Kehadiran pastoral</li>
+          <li>Kepemimpinan</li>
+          <li>Pengembangan jemaat</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ §17 DASHBOARD INDEKS ============ -->
+  <section class="section" id="s17">
+    <div class="section-header">
+      <div class="section-num">Bagian 17</div>
+      <h2>Dashboard Indeks Kependetaan</h2>
+    </div>
+    <div class="dashboard-preview">
+      <div class="dashboard-header">
+        <div class="dashboard-title">Indeks Kependetaan — Ringkasan</div>
+        <div class="dashboard-date">Periode: Desember 2026</div>
+      </div>
+      <div class="kpi-grid">
+        <div class="kpi">
+          <div class="kpi-label">Indeks Spiritualitas</div>
+          <div class="kpi-value">87.4</div>
+          <div class="kpi-delta">▲ +2.1 dari periode lalu</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Indeks Pelayanan</div>
+          <div class="kpi-value">82.1</div>
+          <div class="kpi-delta">▲ +1.4 dari periode lalu</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Indeks Kepemimpinan</div>
+          <div class="kpi-value">79.6</div>
+          <div class="kpi-delta">▲ +0.8 dari periode lalu</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Indeks Kesehatan</div>
+          <div class="kpi-value">84.9</div>
+          <div class="kpi-delta neg">▼ -0.3 dari periode lalu</div>
+        </div>
+      </div>
+    </div>
+    <h3>Komponen Pengukur</h3>
+    <ul>
+      <li><strong>Indeks Spiritualitas</strong> — Konsistensi layanan rohani & partisipasi pembinaan</li>
+      <li><strong>Indeks Pelayanan</strong> — Aktivitas pelayanan & capaian pembinaan</li>
+      <li><strong>Indeks Kepemimpinan</strong> — Kapasitas organisasi & supervisi</li>
+      <li><strong>Indeks Kesehatan</strong> — Fisik, mental, dan keluarga</li>
+    </ul>
+  </section>
+
+  <!-- ============ §18 KESEHATAN ============ -->
+  <section class="section" id="s18">
+    <div class="section-header">
+      <div class="section-num">Bagian 18</div>
+      <h2>Modul Kesehatan dan Kesejahteraan</h2>
+    </div>
+    <h3>Kesehatan Fisik</h3>
+    <ul>
+      <li>Medical check-up berkala</li>
+      <li>Riwayat kesehatan</li>
+      <li>Asuransi & jaminan kesehatan</li>
+    </ul>
+    <h3>Kesehatan Mental</h3>
+    <ul>
+      <li>Burnout assessment</li>
+      <li>Konseling profesional</li>
+      <li>Pendampingan psikologis</li>
+    </ul>
+  </section>
+
+  <!-- ============ §19 MUTASI ============ -->
+  <section class="section" id="s19">
+    <div class="section-header">
+      <div class="section-num">Bagian 19</div>
+      <h2>Sistem Mutasi dan Penempatan</h2>
+    </div>
+    <h3>Talent Pool Kependetaan</h3>
+    <p>Parameter pertimbangan:</p>
+    <ul>
+      <li>Kompetensi pendeta</li>
+      <li>Pengalaman pelayanan</li>
+      <li>Kebutuhan gereja</li>
+      <li>Kondisi keluarga</li>
+    </ul>
+    <h3>Rekomendasi Penplacement</h3>
+    <p>Keputusan berbasis data:</p>
+    <ul>
+      <li>Kebutuhan pelayanan</li>
+      <li>Kompetensi pendeta</li>
+      <li>Kondisi kesehatan</li>
+      <li>Kondisi keluarga</li>
+    </ul>
+  </section>
+
+  <!-- ============ §20 TATA KELOLA ============ -->
+  <section class="section" id="s20">
+    <div class="section-header">
+      <div class="section-num">Bagian 20</div>
+      <h2>Tata Kelola Kependetaan</h2>
+    </div>
+    <h3>Referensi Dokumen Gereja</h3>
+    <table class="data-table">
+      <thead>
+        <tr><th>Dokumen</th><th>Versi Aktif</th><th>Riwayat</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Tata Gereja</td><td>Versi terkini</td><td>Tersimpan lengkap</td></tr>
+        <tr><td>Pemahaman Iman</td><td>Versi terkini</td><td>Tersimpan lengkap</td></tr>
+        <tr><td>Pokok Kebijakan Umum (PKU)</td><td>Versi terkini</td><td>Tersimpan lengkap</td></tr>
+        <tr><td>Tata Ibadah</td><td>Versi terkini</td><td>Tersimpan lengkap</td></tr>
+      </tbody>
+    </table>
+    <h3>Compliance Tracking</h3>
+    <p>Mengukur kesesuaian pelayanan terhadap:</p>
+    <ul>
+      <li>Tata Gereja</li>
+      <li>PKU</li>
+      <li>Keputusan Persidangan Sinode</li>
+      <li>Aturan Organisasi</li>
+    </ul>
+  </section>
+
+  <!-- ============ §21 ETIKA & DISIPLIN ============ -->
+  <section class="section" id="s21">
+    <div class="section-header">
+      <div class="section-num">Bagian 21</div>
+      <h2>Modul Etika dan Disiplin Kependetaan</h2>
+    </div>
+    <h3>Klasifikasi Perkara</h3>
+    <table class="data-table">
+      <thead>
+        <tr><th>Tingkat</th><th>Kategori</th><th>Contoh</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Ringan</td><td>Administratif</td><td>Keterlambatan laporan, ketidakhadiran</td></tr>
+        <tr><td>Sedang</td><td>Pelanggaran Etika</td><td>Perilaku tidak pantas, konflik kepentingan</td></tr>
+        <tr><td>Berat</td><td>Disiplin Berat</td><td>Penyalahgunaan jabatan, penyimpangan serius</td></tr>
+      </tbody>
+    </table>
+    <h3>Alur Penanganan</h3>
+    <div class="flowchart">
+      <div class="flow-step">Laporan Masuk</div>
+      <div class="flow-arrow"></div>
+      <div class="flow-step">Verifikasi</div>
+      <div class="flow-arrow"></div>
+      <div class="flow-step">Investigasi</div>
+      <div class="flow-arrow"></div>
+      <div class="flow-step">Rekomendasi</div>
+      <div class="flow-arrow"></div>
+      <div class="flow-step">Keputusan</div>
+      <div class="flow-arrow"></div>
+      <div class="flow-step final">Pemulihan / Sanksi</div>
+    </div>
+  </section>
+
+  <!-- ============ §22 SENGKETA ============ -->
+  <section class="section" id="s22">
+    <div class="section-header">
+      <div class="section-num">Bagian 22</div>
+      <h2>Modul Sengketa dan Resolusi Konflik</h2>
+    </div>
+    <h3>Sengketa Internal</h3>
+    <ul>
+      <li>Pendeta dan Majelis</li>
+      <li>Pendeta dan Jemaat</li>
+      <li>Pendeta dan Pendeta</li>
+    </ul>
+    <h3>Mekanisme Resolusi</h3>
+    <div class="card-grid">
+      <div class="card"><h5>Mediasi</h5><p>Fasilitasi dialog oleh pihak netral</p></div>
+      <div class="card"><h5>Konsiliasi</h5><p>Penawaran solusi oleh pihak ketiga</p></div>
+      <div class="card"><h5>Arbitrase Gerejawi</h5><p>Keputusan mengikat oleh majelis gerejawi</p></div>
+      <div class="card"><h5>Persidangan Gerejawi</h5><p>Proses formal sesuai Tata Gereja</p></div>
+    </div>
+  </section>
+
+  <!-- ============ §23 PEMULIHAN ============ -->
+  <section class="section" id="s23">
+    <div class="section-header">
+      <div class="section-num">Bagian 23</div>
+      <h2>Modul Pemulihan Kependetaan</h2>
+    </div>
+    <div class="card-grid">
+      <div class="card">
+        <div class="card-icon">✝</div>
+        <h5>Spiritual Recovery</h5>
+        <ul>
+          <li>Retreat rohani</li>
+          <li>Konseling pastoral</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-icon">♡</div>
+        <h5>Personal Recovery</h5>
+        <ul>
+          <li>Pendampingan psikologis</li>
+          <li>Terapi profesional</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-icon">🤝</div>
+        <h5>Relational Recovery</h5>
+        <ul>
+          <li>Rekonsiliasi</li>
+          <li>Mediasi relasi</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-icon">⚙</div>
+        <h5>Ministerial Recovery</h5>
+        <ul>
+          <li>Pembinaan ulang</li>
+          <li>Supervisi pelayanan</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ §24 STATUS ============ -->
+  <section class="section" id="s24">
+    <div class="section-header">
+      <div class="section-num">Bagian 24</div>
+      <h2>Modul Status Kependetaan</h2>
+    </div>
+    <table class="data-table">
+      <thead>
+        <tr><th>Status</th><th>Keterangan</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Aktif</strong></td><td>Melayani aktif di jemaat / lembaga</td></tr>
+        <tr><td><strong>Non-Aktif</strong></td><td>Cuti, sakit, atau penugasan khusus</td></tr>
+        <tr><td><strong>Dalam Pembinaan</strong></td><td>Monitoring khusus oleh MPP</td></tr>
+        <tr><td><strong>Emeritus</strong></td><td>Purnatugas dari pelayanan organik</td></tr>
+        <tr><td><strong>Dicabut</strong></td><td>Sesuai keputusan gerejawi berkekuatan tetap & Tata Gereja</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ============ §25 RISIKO ============ -->
+  <section class="section" id="s25">
+    <div class="section-header">
+      <div class="section-num">Bagian 25</div>
+      <h2>Modul Manajemen Risiko Kependetaan</h2>
+    </div>
+    <h3>Risiko Pelayanan</h3>
+    <ul>
+      <li>Konflik sosial di jemaat</li>
+      <li>Bencana alam</li>
+      <li>Wabah penyakit</li>
+      <li>Gangguan keamanan</li>
+    </ul>
+    <h3>Risiko Personal</h3>
+    <ul>
+      <li>Burnout</li>
+      <li>Gangguan kesehatan</li>
+      <li>Krisis keluarga</li>
+    </ul>
+    <h3>Risiko Organisasional</h3>
+    <ul>
+      <li>Kekosongan pelayanan</li>
+      <li>Kekurangan pendeta</li>
+      <li>Pergantian kepemimpinan</li>
+    </ul>
+  </section>
+
+  <!-- ============ §26 EMERITASI ============ -->
+  <section class="section" id="s26">
+    <div class="section-header">
+      <div class="section-num">Bagian 26</div>
+      <h2>Modul Emeritasi</h2>
+    </div>
+    <h3>Persiapan Emeritasi</h3>
+    <ul>
+      <li>Perencanaan keuangan</li>
+      <li>Persiapan kesehatan</li>
+      <li>Perencanaan pelayanan pasca-emeritus</li>
+    </ul>
+    <h3>Pasca Emeritasi — Peran Strategis</h3>
+    <ul>
+      <li>Mentor bagi vikaris</li>
+      <li>Narasumber pembinaan</li>
+      <li>Konsultan gerejawi</li>
+    </ul>
+  </section>
+
+  <!-- ============ §27 EXECUTIVE DASHBOARD ============ -->
+  <section class="section" id="s27">
+    <div class="section-header">
+      <div class="section-num">Bagian 27</div>
+      <h2>Executive Dashboard Sinodal</h2>
+    </div>
+    <h3>Statistik Kependetaan Nasional</h3>
+    <div class="dashboard-preview">
+      <div class="dashboard-header">
+        <div class="dashboard-title">Overview Kependetaan GPIB</div>
+        <div class="dashboard-date">Snapshot: 15 Desember 2026</div>
+      </div>
+      <div class="kpi-grid">
+        <div class="kpi">
+          <div class="kpi-label">Pendeta Aktif</div>
+          <div class="kpi-value">—</div>
+          <div class="kpi-delta">Data real-time</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Vikaris</div>
+          <div class="kpi-value">—</div>
+          <div class="kpi-delta">Dalam pembinaan</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Emeritus</div>
+          <div class="kpi-value">—</div>
+          <div class="kpi-delta">Purnatugas</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Pos Pelkes</div>
+          <div class="kpi-value">—</div>
+          <div class="kpi-delta">Tersebar nasional</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Rasio Pelayan : Jemaat</div>
+          <div class="kpi-value">1 : —</div>
+          <div class="kpi-delta">Indikator beban</div>
+        </div>
+      </div>
+    </div>
+    <h3>Proyeksi & Analitik</h3>
+    <ul>
+      <li><strong>Proyeksi kebutuhan pendeta</strong> — 5, 10, dan 20 tahun ke depan</li>
+      <li><strong>Retensi pendeta</strong> — tingkat keberlanjutan pelayanan</li>
+      <li><strong>Mobilitas pelayanan</strong> — pola mutasi & rotasi</li>
+      <li><strong>Kesehatan organisasi</strong> — indeks vitalitas jemaat</li>
+    </ul>
+  </section>
+
+  <!-- ============ §28 ROADMAP ============ -->
+  <section class="section" id="s28">
+    <div class="section-header">
+      <div class="section-num">Bagian 28</div>
+      <h2>Roadmap 20 Tahun</h2>
+    </div>
+    <p>Perjalanan transformasi digital kependetaan GPIB dirancang dalam empat fase strategis:</p>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-year">2027 — 2032</div>
+        <div class="timeline-title">Fase I — Fondasi Digital</div>
+        <div class="timeline-desc">Digitalisasi data kependetaan nasional. Pembangunan infrastruktur data, migrasi arsip, dan standardisasi master data.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-year">2032 — 2037</div>
+        <div class="timeline-title">Fase II — Integrasi Formasi</div>
+        <div class="timeline-desc">Integrasi formasi, pembinaan, dan evaluasi. Penyatuan modul vikariat, penahbisan, dan pengembangan kompetensi dalam satu platform.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-year">2037 — 2042</div>
+        <div class="timeline-title">Fase III — Analitik Kompetensi</div>
+        <div class="timeline-desc">Analitik kependetaan berbasis kompetensi. Penerapan indeks kinerja, prediksi kebutuhan, dan talent pool cerdas.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-year">2042 — 2047</div>
+        <div class="timeline-title">Fase IV — Keputusan Strategis</div>
+        <div class="timeline-desc">Sistem pengambilan keputusan strategis berbasis data. Dukungan penuh bagi Sidang Sinode melalui dashboard eksekutif dan simulasi skenario.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CLOSING ============ -->
+  <section class="closing">
+    <h2>Penutup</h2>
+    <p>
+      <strong>Sistem Informasi Kependetaan GPIB (SIK-GPIB)</strong> bukan sekadar aplikasi administrasi pendeta, 
+      melainkan sebuah <em>platform pengelolaan siklus hidup kependetaan</em> yang mengintegrasikan formasi, 
+      pembinaan, penugasan, pengembangan karier, keluarga, kesehatan, tata kelola, disiplin, pemulihan, 
+      dan emeritasi.
+    </p>
+    <p>
+      Dengan pendekatan ini, GPIB memiliki fondasi yang kuat untuk menjaga kesinambungan kualitas kependetaan 
+      sekaligus tetap adaptif terhadap perkembangan gereja dan perubahan konteks misi di masa depan.
+    </p>
+    <div class="closing-sig">
+      Soli Deo Gloria &nbsp;·&nbsp; GPIB &nbsp;·&nbsp; 2026
+    </div>
+  </section>
+
+</div>
+
+<script>
+  // Smooth scroll for TOC
+  document.querySelectorAll('.toc-item').forEach(link => {
+    link.addEventListener('click', function(e) {
+      e.preventDefault();
+      const target = document.querySelector(this.getAttribute('href'));
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+</script>
+
+</body>
+</html>

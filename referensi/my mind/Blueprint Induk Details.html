@@ -1,0 +1,1908 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pengembangan Blueprint Induk Sistem Kependetaan GPIB 2027–2047</title>
+<style>
+  /* ====== RESET & BASE ====== */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+    color: #2a2a2a;
+    background: #f4f1ea;
+    line-height: 1.7;
+    font-size: 15px;
+  }
+
+  /* ====== PALETTE ====== */
+  :root {
+    --navy: #1e3a5f;
+    --navy-dark: #142842;
+    --gold: #c9a961;
+    --gold-dark: #a8884a;
+    --cream: #faf8f3;
+    --paper: #ffffff;
+    --muted: #6b7280;
+    --line: #e5e1d6;
+    --accent: #8b2635;
+    --green: #2d8659;
+  }
+
+  /* ====== LAYOUT ====== */
+  .page {
+    max-width: 900px;
+    margin: 0 auto;
+    background: var(--paper);
+    box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+  }
+
+  /* ====== COVER ====== */
+  .cover {
+    background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 60%, #2a4d7a 100%);
+    color: #fff;
+    padding: 80px 60px 60px;
+    position: relative;
+    overflow: hidden;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .cover::before {
+    content: "";
+    position: absolute;
+    top: -100px; right: -100px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(201,169,97,0.25) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .cover::after {
+    content: "";
+    position: absolute;
+    bottom: -150px; left: -150px;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(201,169,97,0.15) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .cover-top {
+    position: relative; z-index: 2;
+    display: flex; align-items: center; gap: 20px;
+    padding-bottom: 40px;
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+  }
+  .logo-mark {
+    width: 70px; height: 70px;
+    border: 2px solid var(--gold);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Georgia', serif;
+    font-size: 28px;
+    color: var(--gold);
+    font-weight: bold;
+  }
+  .cover-brand {
+    font-size: 14px;
+    letter-spacing: 4px;
+    color: var(--gold);
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+  .cover-brand-sub {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: rgba(255,255,255,0.7);
+    margin-top: 4px;
+  }
+  .cover-main {
+    position: relative; z-index: 2;
+    padding: 40px 0;
+  }
+  .cover-eyebrow {
+    font-size: 12px;
+    letter-spacing: 6px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    font-weight: 600;
+  }
+  .cover h1 {
+    font-family: 'Georgia', 'Playfair Display', serif;
+    font-size: 46px;
+    line-height: 1.1;
+    font-weight: 400;
+    margin-bottom: 24px;
+    letter-spacing: -1px;
+  }
+  .cover h1 .gold { color: var(--gold); font-style: italic; }
+  .cover-subtitle {
+    font-size: 16px;
+    color: rgba(255,255,255,0.85);
+    max-width: 620px;
+    line-height: 1.6;
+    font-weight: 300;
+  }
+  .cover-divider {
+    width: 80px; height: 3px;
+    background: var(--gold);
+    margin: 30px 0;
+  }
+  .cover-meta {
+    position: relative; z-index: 2;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+    padding-top: 40px;
+    border-top: 1px solid rgba(255,255,255,0.2);
+  }
+  .cover-meta-item .label {
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .cover-meta-item .value {
+    font-size: 14px;
+    color: #fff;
+    font-weight: 500;
+  }
+
+  /* ====== PRINT BUTTON ====== */
+  .print-bar {
+    position: fixed;
+    top: 20px; right: 20px;
+    z-index: 1000;
+    display: flex; gap: 10px;
+  }
+  .btn-print {
+    background: var(--navy);
+    color: #fff;
+    border: none;
+    padding: 12px 22px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    border-radius: 4px;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(30,58,95,0.3);
+    transition: all 0.2s;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .btn-print:hover {
+    background: var(--gold);
+    color: var(--navy-dark);
+    transform: translateY(-2px);
+  }
+
+  /* ====== TOC ====== */
+  .toc-section {
+    padding: 70px 60px;
+    background: var(--cream);
+  }
+  .toc-title {
+    font-family: 'Georgia', serif;
+    font-size: 32px;
+    color: var(--navy);
+    margin-bottom: 8px;
+    font-weight: 400;
+  }
+  .toc-subtitle {
+    color: var(--muted);
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 40px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid var(--gold);
+  }
+  .toc-group-title {
+    font-family: 'Georgia', serif;
+    font-size: 14px;
+    color: var(--gold-dark);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin: 25px 0 10px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--line);
+    grid-column: 1 / -1;
+  }
+  .toc-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 6px 40px;
+  }
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8px 0;
+    border-bottom: 1px dotted var(--line);
+    text-decoration: none;
+    color: var(--navy);
+    transition: all 0.2s;
+  }
+  .toc-item:hover {
+    color: var(--gold-dark);
+    padding-left: 8px;
+  }
+  .toc-item .num {
+    font-family: 'Georgia', serif;
+    color: var(--gold);
+    font-weight: bold;
+    margin-right: 12px;
+    font-size: 13px;
+  }
+  .toc-item .title { flex: 1; font-size: 13px; }
+  .toc-item .page-num {
+    font-family: 'Georgia', serif;
+    color: var(--muted);
+    font-size: 12px;
+    font-style: italic;
+  }
+
+  /* ====== SECTIONS ====== */
+  .section {
+    padding: 60px 60px;
+    border-bottom: 1px solid var(--line);
+  }
+  .section:last-of-type { border-bottom: none; }
+  .section-header {
+    margin-bottom: 35px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--line);
+    position: relative;
+  }
+  .section-header::after {
+    content: "";
+    position: absolute;
+    bottom: -1px; left: 0;
+    width: 60px; height: 3px;
+    background: var(--gold);
+  }
+  .section-num {
+    font-family: 'Georgia', serif;
+    font-size: 13px;
+    color: var(--gold);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    font-weight: 600;
+  }
+  .section h2 {
+    font-family: 'Georgia', serif;
+    font-size: 28px;
+    color: var(--navy);
+    font-weight: 400;
+    line-height: 1.2;
+  }
+  .section h3 {
+    font-family: 'Georgia', serif;
+    font-size: 19px;
+    color: var(--navy);
+    margin: 28px 0 14px;
+    font-weight: 400;
+    padding-left: 14px;
+    border-left: 3px solid var(--gold);
+  }
+  .section h4 {
+    font-size: 14px;
+    color: var(--navy);
+    margin: 20px 0 10px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+  .section p {
+    margin-bottom: 14px;
+    color: #3a3a3a;
+  }
+  .section ul, .section ol {
+    margin: 10px 0 16px 24px;
+    color: #3a3a3a;
+  }
+  .section li {
+    margin-bottom: 6px;
+    padding-left: 4px;
+  }
+
+  /* ====== QUOTE / NOTE ====== */
+  .quote-block {
+    background: linear-gradient(135deg, var(--cream) 0%, #f0ebe0 100%);
+    border-left: 4px solid var(--gold);
+    padding: 25px 30px;
+    margin: 20px 0;
+    font-family: 'Georgia', serif;
+    font-size: 16px;
+    line-height: 1.7;
+    color: var(--navy);
+    font-style: italic;
+    position: relative;
+  }
+  .quote-block::before {
+    content: "“";
+    position: absolute;
+    top: -10px; left: 15px;
+    font-size: 60px;
+    color: var(--gold);
+    font-family: 'Georgia', serif;
+    line-height: 1;
+  }
+
+  .note-block {
+    background: #fff8e8;
+    border: 1px solid #f0d890;
+    border-left: 4px solid var(--gold);
+    padding: 18px 22px;
+    margin: 20px 0;
+    border-radius: 4px;
+    font-size: 14px;
+    color: #5a4a20;
+  }
+  .note-block strong {
+    color: var(--navy);
+    display: block;
+    margin-bottom: 6px;
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+
+  /* ====== CARDS GRID ====== */
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 18px;
+    margin: 20px 0;
+  }
+  .card {
+    background: var(--cream);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 22px;
+    position: relative;
+    overflow: hidden;
+  }
+  .card::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 3px;
+    background: var(--gold);
+  }
+  .card-icon {
+    width: 40px; height: 40px;
+    background: var(--navy);
+    color: var(--gold);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+    margin-bottom: 14px;
+    font-weight: bold;
+    font-family: 'Georgia', serif;
+  }
+  .card h5 {
+    font-family: 'Georgia', serif;
+    color: var(--navy);
+    font-size: 16px;
+    margin-bottom: 8px;
+    font-weight: 600;
+  }
+  .card p, .card ul {
+    font-size: 13px;
+    color: #555;
+    margin: 0;
+  }
+  .card ul { margin-left: 16px; margin-top: 6px; }
+  .card li { margin-bottom: 3px; }
+
+  /* ====== CHAPTER STRUCTURE ====== */
+  .chapter-block {
+    background: var(--cream);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 24px 28px;
+    margin: 20px 0;
+    position: relative;
+  }
+  .chapter-block::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0;
+    width: 4px; height: 100%;
+    background: var(--gold);
+    border-radius: 8px 0 0 8px;
+  }
+  .chapter-block h4 {
+    font-family: 'Georgia', serif;
+    color: var(--navy);
+    font-size: 16px;
+    margin: 0 0 12px 0;
+    text-transform: none;
+    letter-spacing: 0;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--line);
+  }
+  .chapter-block ul {
+    margin: 0 0 0 18px;
+    font-size: 14px;
+  }
+  .chapter-block li { margin-bottom: 4px; }
+
+  /* ====== DATA TABLE ====== */
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    font-size: 13px;
+  }
+  .data-table th {
+    background: var(--navy);
+    color: #fff;
+    padding: 11px 14px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 12px;
+    letter-spacing: 0.5px;
+  }
+  .data-table td {
+    padding: 11px 14px;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+  }
+  .data-table tr:nth-child(even) td {
+    background: var(--cream);
+  }
+
+  /* ====== PRINCIPLE COLUMNS ====== */
+  .principle-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    margin: 25px 0;
+  }
+  .principle-col {
+    background: var(--cream);
+    padding: 20px;
+    border-radius: 6px;
+    border-top: 4px solid var(--gold);
+  }
+  .principle-col h4 {
+    color: var(--navy);
+    font-family: 'Georgia', serif;
+    font-size: 14px;
+    margin-bottom: 10px;
+    text-transform: none;
+    letter-spacing: 0;
+  }
+  .principle-col ul {
+    margin-left: 16px;
+    font-size: 13px;
+  }
+  .principle-col li { margin-bottom: 3px; }
+
+  /* ====== TIMELINE ====== */
+  .timeline {
+    position: relative;
+    padding: 20px 0;
+    margin: 30px 0;
+  }
+  .timeline::before {
+    content: "";
+    position: absolute;
+    left: 50px;
+    top: 0; bottom: 0;
+    width: 3px;
+    background: linear-gradient(to bottom, var(--gold), var(--navy));
+  }
+  .timeline-item {
+    position: relative;
+    padding-left: 100px;
+    margin-bottom: 35px;
+  }
+  .timeline-dot {
+    position: absolute;
+    left: 40px;
+    top: 0;
+    width: 22px; height: 22px;
+    background: var(--gold);
+    border: 4px solid var(--paper);
+    border-radius: 50%;
+    box-shadow: 0 0 0 2px var(--gold);
+  }
+  .timeline-year {
+    font-family: 'Georgia', serif;
+    font-size: 22px;
+    color: var(--navy);
+    font-weight: bold;
+    margin-bottom: 6px;
+  }
+  .timeline-title {
+    font-size: 15px;
+    color: var(--navy);
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+  .timeline-desc {
+    font-size: 13px;
+    color: #555;
+    line-height: 1.6;
+  }
+
+  /* ====== LIFECYCLE ====== */
+  .lifecycle-list {
+    position: relative;
+    padding: 10px 0;
+    margin: 25px 0;
+  }
+  .lifecycle-list::before {
+    content: "";
+    position: absolute;
+    left: 30px;
+    top: 0; bottom: 0;
+    width: 2px;
+    background: var(--gold);
+  }
+  .lc-item {
+    position: relative;
+    padding-left: 70px;
+    margin-bottom: 18px;
+  }
+  .lc-item::before {
+    content: "";
+    position: absolute;
+    left: 22px;
+    top: 6px;
+    width: 18px; height: 18px;
+    background: var(--paper);
+    border: 3px solid var(--gold);
+    border-radius: 50%;
+  }
+  .lc-stage {
+    font-family: 'Georgia', serif;
+    font-size: 12px;
+    color: var(--gold-dark);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 2px;
+  }
+  .lc-title {
+    font-size: 15px;
+    color: var(--navy);
+    font-weight: 600;
+  }
+
+  /* ====== HIERARCHY ====== */
+  .hier-level {
+    background: var(--cream);
+    border-left: 4px solid var(--gold);
+    padding: 18px 22px;
+    margin-bottom: 12px;
+    border-radius: 4px;
+  }
+  .hier-level h4 {
+    font-family: 'Georgia', serif;
+    color: var(--navy);
+    font-size: 15px;
+    margin-bottom: 8px;
+    text-transform: none;
+    letter-spacing: 0;
+  }
+  .hier-level ul {
+    margin-left: 18px;
+    font-size: 13px;
+    color: #444;
+  }
+  .hier-level li { margin-bottom: 4px; }
+
+  /* ====== APPENDIX ====== */
+  .appendix-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+  }
+  .appendix-badge {
+    background: var(--navy);
+    color: var(--gold);
+    width: 50px; height: 50px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Georgia', serif;
+    font-size: 22px;
+    font-weight: bold;
+    flex-shrink: 0;
+  }
+  .appendix-title {
+    font-family: 'Georgia', serif;
+    font-size: 22px;
+    color: var(--navy);
+    font-weight: 400;
+  }
+
+  /* ====== CLOSING ====== */
+  .closing {
+    background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 100%);
+    color: #fff;
+    padding: 70px 60px;
+    text-align: center;
+  }
+  .closing h2 {
+    font-family: 'Georgia', serif;
+    font-size: 30px;
+    color: var(--gold);
+    margin-bottom: 20px;
+    font-weight: 400;
+  }
+  .closing p {
+    max-width: 700px;
+    margin: 0 auto 16px;
+    color: rgba(255,255,255,0.85);
+    font-size: 15px;
+    line-height: 1.8;
+  }
+  .closing-sig {
+    margin-top: 40px;
+    padding-top: 30px;
+    border-top: 1px solid rgba(201,169,97,0.3);
+    font-size: 12px;
+    letter-spacing: 3px;
+    color: var(--gold);
+    text-transform: uppercase;
+  }
+
+  /* ====== PRINT STYLES ====== */
+  @page {
+    size: A4 portrait;
+    margin: 18mm 15mm;
+  }
+  @media print {
+    body {
+      background: #fff;
+      font-size: 10.5pt;
+      color: #000;
+    }
+    .page {
+      box-shadow: none;
+      max-width: 100%;
+    }
+    .print-bar { display: none !important; }
+    .cover {
+      min-height: auto;
+      padding: 40px 30px;
+      page-break-after: always;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .cover h1 { font-size: 32pt; }
+    .toc-section {
+      page-break-after: always;
+      padding: 30px;
+    }
+    .section {
+      padding: 20px 0;
+      page-break-inside: avoid;
+    }
+    .section h2 { font-size: 16pt; }
+    .section h3 { font-size: 12pt; }
+    .card, .chapter-block, .timeline, .quote-block, .principle-col, .hier-level, .data-table, .note-block {
+      page-break-inside: avoid;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .closing {
+      page-break-before: always;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    a { color: inherit; text-decoration: none; }
+  }
+
+  /* ====== RESPONSIVE ====== */
+  @media (max-width: 720px) {
+    .cover, .section, .toc-section, .closing { padding-left: 25px; padding-right: 25px; }
+    .cover h1 { font-size: 30px; }
+    .toc-grid { grid-template-columns: 1fr; }
+    .cover-meta { grid-template-columns: repeat(2, 1fr); gap: 15px; }
+    .timeline::before { left: 20px; }
+    .timeline-item { padding-left: 60px; }
+    .timeline-dot { left: 10px; }
+    .lifecycle-list::before { left: 15px; }
+    .lc-item { padding-left: 50px; }
+    .lc-item::before { left: 7px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- PRINT BUTTON -->
+<div class="print-bar">
+  <button class="btn-print" onclick="window.print()">
+    <span>⎙</span> <span>Cetak PDF (A4)</span>
+  </button>
+</div>
+
+<div class="page">
+
+  <!-- ============ COVER ============ -->
+  <section class="cover">
+    <div class="cover-top">
+      <div class="logo-mark">✝</div>
+      <div>
+        <div class="cover-brand">GPIB</div>
+        <div class="cover-brand-sub">Gereja Protestan di Indonesia bagian Barat</div>
+      </div>
+    </div>
+
+    <div class="cover-main">
+      <div class="cover-eyebrow">Dokumen Pengembangan</div>
+      <h1>Pengembangan<br><span class="gold">Blueprint Induk</span><br>Sistem Kependetaan GPIB</h1>
+      <div class="cover-divider"></div>
+      <p class="cover-subtitle">
+        Kerangka Strategis Formasi, Pembinaan, Penugasan, Tata Kelola, Pengembangan, 
+        dan Keberlanjutan Kependetaan GPIB — Periode 2027–2047. Naskah pengembangan 
+        untuk pembahasan, konsultasi, dan validasi melalui mekanisme gerejawi GPIB.
+      </p>
+    </div>
+
+    <div class="cover-meta">
+      <div class="cover-meta-item">
+        <div class="label">Dokumen</div>
+        <div class="value">Naskah Pengembangan v1.0</div>
+      </div>
+      <div class="cover-meta-item">
+        <div class="label">Terbit</div>
+        <div class="value">15 Desember 2026</div>
+      </div>
+      <div class="cover-meta-item">
+        <div class="label">Periode</div>
+        <div class="value">2027 — 2047</div>
+      </div>
+      <div class="cover-meta-item">
+        <div class="label">Cakupan</div>
+        <div class="value">17 Bab + 12 Lampiran</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TABLE OF CONTENTS ============ -->
+  <section class="toc-section">
+    <h2 class="toc-title">Daftar Isi</h2>
+    <div class="toc-subtitle">Table of Contents</div>
+    <div class="toc-grid">
+      <div class="toc-group-title">Bagian Pembuka</div>
+      <a class="toc-item" href="#preface"><span class="num">—</span><span class="title">Keterangan & Status Dokumen</span><span class="page-num">§0</span></a>
+      <a class="toc-item" href="#howto"><span class="num">—</span><span class="title">Cara Menggunakan Dokumen</span><span class="page-num">§0</span></a>
+      <a class="toc-item" href="#assumptions"><span class="num">—</span><span class="title">Asumsi, Batasan, Validasi</span><span class="page-num">§0</span></a>
+
+      <div class="toc-group-title">17 Bab Utama</div>
+      <a class="toc-item" href="#b1"><span class="num">I</span><span class="title">Landasan Filosofis, Teologis, Eklesiologis</span><span class="page-num">§1</span></a>
+      <a class="toc-item" href="#b2"><span class="num">II</span><span class="title">Visi, Misi, dan Profil Pendeta GPIB</span><span class="page-num">§2</span></a>
+      <a class="toc-item" href="#b3"><span class="num">III</span><span class="title">Siklus Kehidupan Kependetaan</span><span class="page-num">§3</span></a>
+      <a class="toc-item" href="#b4"><span class="num">IV</span><span class="title">Sistem Formasi dan Pembinaan</span><span class="page-num">§4</span></a>
+      <a class="toc-item" href="#b5"><span class="num">V</span><span class="title">Kurikulum Nasional Kependetaan</span><span class="page-num">§5</span></a>
+      <a class="toc-item" href="#b6"><span class="num">VI</span><span class="title">Keluarga Pendeta</span><span class="page-num">§6</span></a>
+      <a class="toc-item" href="#b7"><span class="num">VII</span><span class="title">Penugasan & Pengembangan Pelayanan</span><span class="page-num">§7</span></a>
+      <a class="toc-item" href="#b8"><span class="num">VIII</span><span class="title">Pemantauan dan Evaluasi</span><span class="page-num">§8</span></a>
+      <a class="toc-item" href="#b9"><span class="num">IX</span><span class="title">Tata Kelola, Etika, Akuntabilitas</span><span class="page-num">§9</span></a>
+      <a class="toc-item" href="#b10"><span class="num">X</span><span class="title">Disiplin dan Pemulihan</span><span class="page-num">§10</span></a>
+      <a class="toc-item" href="#b11"><span class="num">XI</span><span class="title">Manajemen Risiko & Keberlanjutan</span><span class="page-num">§11</span></a>
+      <a class="toc-item" href="#b12"><span class="num">XII</span><span class="title">Sistem Informasi Kependetaan</span><span class="page-num">§12</span></a>
+      <a class="toc-item" href="#b13"><span class="num">XIII</span><span class="title">Pembiayaan Kependetaan</span><span class="page-num">§13</span></a>
+      <a class="toc-item" href="#b14"><span class="num">XIV</span><span class="title">Manajemen Pengetahuan</span><span class="page-num">§14</span></a>
+      <a class="toc-item" href="#b15"><span class="num">XV</span><span class="title">Regenerasi & Suksesi Kepemimpinan</span><span class="page-num">§15</span></a>
+      <a class="toc-item" href="#b16"><span class="num">XVI</span><span class="title">Peta Jalan 2027–2047</span><span class="page-num">§16</span></a>
+      <a class="toc-item" href="#b17"><span class="num">XVII</span><span class="title">Struktur Dokumen Turunan</span><span class="page-num">§17</span></a>
+
+      <div class="toc-group-title">Kerangka Implementasi</div>
+      <a class="toc-item" href="#impl"><span class="num">—</span><span class="title">Kerangka Implementasi 2027–2047</span><span class="page-num">§18</span></a>
+      <a class="toc-item" href="#gov"><span class="num">—</span><span class="title">Tata Kelola Program</span><span class="page-num">§19</span></a>
+      <a class="toc-item" href="#social"><span class="num">—</span><span class="title">Strategi Sosialisasi & Adopsi</span><span class="page-num">§20</span></a>
+      <a class="toc-item" href="#eval"><span class="num">—</span><span class="title">Rencana Evaluasi Strategis</span><span class="page-num">§21</span></a>
+
+      <div class="toc-group-title">Lampiran</div>
+      <a class="toc-item" href="#la"><span class="num">A</span><span class="title">Matriks Keterkaitan 17 Bab</span><span class="page-num">§A</span></a>
+      <a class="toc-item" href="#lb"><span class="num">B</span><span class="title">Contoh RACI Proses Sistem</span><span class="page-num">§B</span></a>
+      <a class="toc-item" href="#lc"><span class="num">C</span><span class="title">Template Rencana Kerja Tahunan</span><span class="page-num">§C</span></a>
+      <a class="toc-item" href="#ld"><span class="num">D</span><span class="title">Template Register Risiko</span><span class="page-num">§D</span></a>
+      <a class="toc-item" href="#le"><span class="num">E</span><span class="title">Kerangka Standar Kompetensi</span><span class="page-num">§E</span></a>
+      <a class="toc-item" href="#lf"><span class="num">F</span><span class="title">Kerangka Program Mentoring</span><span class="page-num">§F</span></a>
+      <a class="toc-item" href="#lg"><span class="num">G</span><span class="title">Kerangka Evaluasi Tahunan</span><span class="page-num">§G</span></a>
+      <a class="toc-item" href="#lh"><span class="num">H</span><span class="title">Prinsip Perlindungan Data</span><span class="page-num">§H</span></a>
+      <a class="toc-item" href="#li"><span class="num">I</span><span class="title">Kerangka Pembiayaan Program</span><span class="page-num">§I</span></a>
+      <a class="toc-item" href="#lj"><span class="num">J</span><span class="title">Arsitektur Dokumen Turunan</span><span class="page-num">§J</span></a>
+      <a class="toc-item" href="#lk"><span class="num">K</span><span class="title">Daftar Keputusan yang Dibutuhkan</span><span class="page-num">§K</span></a>
+      <a class="toc-item" href="#ll"><span class="num">L</span><span class="title">Glosarium Kerja</span><span class="page-num">§L</span></a>
+    </div>
+  </section>
+
+  <!-- ============ KETERANGAN DOKUMEN ============ -->
+  <section class="section" id="preface">
+    <div class="section-header">
+      <div class="section-num">Pembuka</div>
+      <h2>Keterangan & Status Dokumen</h2>
+    </div>
+    <div class="quote-block">
+      Dokumen ini merupakan pengembangan substantif atas Blueprint Induk Sistem Kependetaan GPIB. 
+      Struktur 17 bab, istilah pokok, rentang waktu 2027–2047, tahapan kehidupan Kependetaan, 
+      empat fase peta jalan, serta daftar dokumen turunan dipertahankan sebagai kerangka dasar.
+    </div>
+    <p>
+      Uraian proses, contoh instrumen, usulan indikator, rancangan tata kelola, dan tahapan implementasi 
+      dalam dokumen ini adalah <strong>elaborasi pengembangan</strong>. Bagian tersebut tidak otomatis 
+      menjadi ketentuan resmi GPIB. Pengesahan, penetapan kewenangan, dan penyesuaian dengan dokumen 
+      gerejawi yang berlaku tetap menjadi ranah organ GPIB yang berwenang.
+    </p>
+    <div class="note-block">
+      <strong>Catatan Penggunaan</strong>
+      Pembaca dianjurkan menandai setiap bagian sebagai: (a) sudah memiliki dasar resmi, (b) perlu harmonisasi, 
+      (c) usulan baru, atau (d) membutuhkan data pendukung. Klasifikasi ini akan membantu proses konsultasi 
+      dan mencegah rancangan teknis dipahami sebagai keputusan yang telah berlaku.
+    </div>
+  </section>
+
+  <!-- ============ CARA MENGGUNAKAN ============ -->
+  <section class="section" id="howto">
+    <div class="section-header">
+      <div class="section-num">Pembuka</div>
+      <h2>Cara Menggunakan Dokumen</h2>
+    </div>
+    <div class="card-grid">
+      <div class="card"><div class="card-icon">I</div><h5>Bab I–II</h5><p>Menyepakati dasar dan profil yang hendak dibentuk</p></div>
+      <div class="card"><div class="card-icon">II</div><h5>Bab III–VI</h5><p>Membangun jalur perkembangan dan pembinaan</p></div>
+      <div class="card"><div class="card-icon">III</div><h5>Bab VII–X</h5><p>Mengelola penugasan, evaluasi, etika, disiplin, pemulihan</p></div>
+      <div class="card"><div class="card-icon">IV</div><h5>Bab XI–XV</h5><p>Ketahanan, data, pembiayaan, pengetahuan, regenerasi</p></div>
+      <div class="card"><div class="card-icon">V</div><h5>Bab XVI–XVII</h5><p>Mengarahkan implementasi dan konsistensi dokumen turunan</p></div>
+    </div>
+    <h3>Pola Setiap Bab</h3>
+    <p>Setiap bab disusun dengan pola yang konsisten untuk memudahkan pembaca membedakan:</p>
+    <ul>
+      <li><strong>Tujuan & orientasi</strong> — alasan teologis dan kebijakan</li>
+      <li><strong>Prinsip desain</strong> — keputusan manajerial</li>
+      <li><strong>Proses inti</strong> — alur kerja</li>
+      <li><strong>Peran & kewenangan</strong> — pembagian tanggung jawab</li>
+      <li><strong>Indikator & bukti</strong> — cara mengukur keberhasilan</li>
+      <li><strong>Risiko & perbaikan</strong> — antisipasi masalah</li>
+    </ul>
+  </section>
+
+  <!-- ============ ASUMSI ============ -->
+  <section class="section" id="assumptions">
+    <div class="section-header">
+      <div class="section-num">Pembuka</div>
+      <h2>Asumsi, Batasan, dan Hal yang Harus Divalidasi</h2>
+    </div>
+    <p>
+      Naskah sumber memberikan kerangka dan daftar ruang lingkup, tetapi belum memuat seluruh rumusan 
+      normatif, rincian kewenangan, standar numerik, besaran anggaran, formulir resmi, maupun prosedur perkara.
+    </p>
+    <div class="note-block">
+      <strong>Batasan Dokumen</strong>
+      Dokumen ini tidak mengarang nomor pasal, keputusan, struktur jabatan, masa jabatan, nominal pembiayaan, 
+      atau ketentuan disiplin yang belum diberikan. Sebelum ditetapkan, tim validasi perlu memeriksa 
+      kesesuaian dengan Alkitab, Pemahaman Iman GPIB, Tata Gereja, Tata Ibadah, PKU, keputusan Persidangan 
+      Sinode, peraturan internal, ketentuan perlindungan data, dan peraturan perundang-undangan yang relevan.
+    </div>
+  </section>
+
+  <!-- ============ BAB I ============ -->
+  <section class="section" id="b1">
+    <div class="section-header">
+      <div class="section-num">Bab I</div>
+      <h2>Landasan Filosofis, Teologis, dan Eklesiologis Kependetaan</h2>
+    </div>
+    <div class="quote-block">
+      Mengembangkan fondasi panggilan Allah, perutusan gereja, pelayanan, dan kesaksian hidup — 
+      rumusan hakikat Kependetaan yang konsisten, dapat dipertanggungjawabkan secara teologis, 
+      dan selaras dengan dokumen gerejawi.
+    </div>
+    <h3>Ruang Lingkup Utama</h3>
+    <div class="principle-grid">
+      <div class="principle-col">
+        <h4>✝ Dasar Teologis</h4>
+        <ul>
+          <li>Alkitab</li>
+          <li>Kristologi</li>
+          <li>Pneumatologi</li>
+          <li>Eklesiologi</li>
+          <li>Missiologi</li>
+        </ul>
+      </div>
+      <div class="principle-col">
+        <h4>⛪ Dasar Eklesiologis GPIB</h4>
+        <ul>
+          <li>Pemahaman Iman GPIB</li>
+          <li>Tata Gereja GPIB</li>
+          <li>Tata Ibadah GPIB</li>
+          <li>Pokok Kebijakan Umum (PKU)</li>
+          <li>Keputusan Persidangan Sinode</li>
+        </ul>
+      </div>
+      <div class="principle-col">
+        <h4>📜 Hasil yang Diharapkan</h4>
+        <ul>
+          <li>Rumusan hakikat kependetaan</li>
+          <li>Dokumen turunan selaras</li>
+          <li>Kebijakan konsisten</li>
+        </ul>
+      </div>
+    </div>
+    <h3>Siklus Kerja Pengembangan</h3>
+    <table class="data-table">
+      <thead><tr><th>Tahap</th><th>Aktivitas Pokok</th><th>Bukti Minimum</th></tr></thead>
+      <tbody>
+        <tr><td>Pemetaan</td><td>Mengumpulkan kondisi, kebutuhan, praktik</td><td>Peta kondisi dan isu</td></tr>
+        <tr><td>Perancangan</td><td>Menyusun standar, alur, peran</td><td>Naskah rancangan</td></tr>
+        <tr><td>Uji Terbatas</td><td>Menguji keterpahaman & kelayakan</td><td>Catatan uji & umpan balik</td></tr>
+        <tr><td>Penetapan</td><td>Membawa rancangan kepada otoritas</td><td>Keputusan resmi</td></tr>
+        <tr><td>Penerapan</td><td>Sosialisasi & pelaksanaan</td><td>Laporan implementasi</td></tr>
+        <tr><td>Perbaikan</td><td>Menilai hasil & tindak lanjut</td><td>Laporan evaluasi</td></tr>
+      </tbody>
+    </table>
+    <h3>Indikator & Sumber Bukti</h3>
+    <table class="data-table">
+      <thead><tr><th>Dimensi</th><th>Contoh Indikator</th><th>Sumber Bukti</th></tr></thead>
+      <tbody>
+        <tr><td>Ketersediaan</td><td>Standar/pedoman tersedia & disahkan</td><td>Daftar dokumen terkendali</td></tr>
+        <tr><td>Pelaksanaan</td><td>Proporsi proses sesuai alur</td><td>Catatan pelaksanaan</td></tr>
+        <tr><td>Mutu</td><td>Umpan balik pengguna</td><td>Survei, wawancara, telaah</td></tr>
+        <tr><td>Tindak Lanjut</td><td>Rekomendasi ditangani sesuai tenggat</td><td>Register tindak lanjut</td></tr>
+        <tr><td>Dampak</td><td>Perubahan relevan terhadap tujuan</td><td>Evaluasi berkala</td></tr>
+      </tbody>
+    </table>
+    <h3>Risiko & Pengendalian</h3>
+    <table class="data-table">
+      <thead><tr><th>Risiko Utama</th><th>Pengendalian</th></tr></thead>
+      <tbody>
+        <tr><td>Perbedaan tafsir & ketidaksinkronan dokumen</td><td>Pemetaan risiko, jalur eskalasi, peninjauan berkala</td></tr>
+        <tr><td>Ketidakjelasan peran</td><td>Matriks kewenangan, dokumentasi keputusan</td></tr>
+        <tr><td>Ketimpangan penerapan</td><td>Panduan minimum nasional + adaptasi kontekstual</td></tr>
+        <tr><td>Beban administrasi berlebihan</td><td>Penyederhanaan formulir</td></tr>
+      </tbody>
+    </table>
+    <h3>Keluaran Minimum Bab</h3>
+    <ul>
+      <li>Rumusan kebijakan/standar yang telah divalidasi</li>
+      <li>Pedoman pelaksanaan & alur koordinasi</li>
+      <li>Instrumen pencatatan, pemantauan, evaluasi</li>
+      <li>Rencana sosialisasi & siklus reviu</li>
+    </ul>
+  </section>
+
+  <!-- ============ BAB II ============ -->
+  <section class="section" id="b2">
+    <div class="section-header">
+      <div class="section-num">Bab II</div>
+      <h2>Visi, Misi, dan Profil Pendeta GPIB</h2>
+    </div>
+    <div class="quote-block">
+      Mengembangkan profil Pendeta yang matang secara spiritual, berkarakter, kompeten, melayani, 
+      dan mampu memimpin — profil nasional yang menjadi acuan formasi, penugasan, pembinaan, dan evaluasi.
+    </div>
+    <h3>8 Dimensi Profil Pendeta GPIB</h3>
+    <div class="card-grid">
+      <div class="card"><div class="card-icon">✝</div><h5>Spiritual</h5><p>Kedalaman hidup rohani dan persekutuan dengan Allah</p></div>
+      <div class="card"><div class="card-icon">◈</div><h5>Karakter</h5><p>Integritas, keteladanan, kematangan moral</p></div>
+      <div class="card"><div class="card-icon">📖</div><h5>Teologis</h5><p>Kompetensi biblikal, dogmatikal, historis</p></div>
+      <div class="card"><div class="card-icon">♡</div><h5>Pastoral</h5><p>Menggembalakan dan merawat jiwa</p></div>
+      <div class="card"><div class="card-icon">👑</div><h5>Kepemimpinan</h5><p>Memimpin transformasi jemaat</p></div>
+      <div class="card"><div class="card-icon">🌍</div><h5>Misional</h5><p>Perutusan dan kesaksian</p></div>
+      <div class="card"><div class="card-icon">🧍</div><h5>Personal</h5><p>Kesehatan fisik, mental, keseimbangan diri</p></div>
+      <div class="card"><div class="card-icon">🏡</div><h5>Keluarga</h5><p>Keutuhan rumah tangga</p></div>
+    </div>
+    <h3>Indikator & Risiko Strategis</h3>
+    <table class="data-table">
+      <thead><tr><th>Aspek</th><th>Detail</th></tr></thead>
+      <tbody>
+        <tr><td>Indikator Keberhasilan</td><td>Profil menjadi acuan nasional; seluruh formasi & evaluasi mengacu pada profil yang sama</td></tr>
+        <tr><td>Risiko Strategis</td><td>Standar terlalu abstrak, penilaian subjektif, kesenjangan profil ideal vs dukungan organisasi</td></tr>
+        <tr><td>Dokumen Turunan</td><td>Standar Kompetensi Pendeta GPIB</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ============ BAB III ============ -->
+  <section class="section" id="b3">
+    <div class="section-header">
+      <div class="section-num">Bab III</div>
+      <h2>Siklus Kehidupan Kependetaan GPIB</h2>
+    </div>
+    <div class="quote-block">
+      Mengelola perjalanan Kependetaan sejak pendidikan teologi hingga emeritasi — 
+      jalur pembinaan sepanjang kehidupan dengan transisi yang terdokumentasi.
+    </div>
+    <h3>11 Tahapan Kependetaan</h3>
+    <div class="lifecycle-list">
+      <div class="lc-item"><div class="lc-stage">Tahap 1</div><div class="lc-title">Mahasiswa Teologi</div></div>
+      <div class="lc-item"><div class="lc-stage">Tahap 2</div><div class="lc-title">Calon Vikaris</div></div>
+      <div class="lc-item"><div class="lc-stage">Tahap 3</div><div class="lc-title">Vikaris Tahun I</div></div>
+      <div class="lc-item"><div class="lc-stage">Tahap 4</div><div class="lc-title">Vikaris Tahun II</div></div>
+      <div class="lc-item"><div class="lc-stage">Tahap 5</div><div class="lc-title">Penahbisan</div></div>
+      <div class="lc-item"><div class="lc-stage">Tahap 6</div><div class="lc-title">Pendeta Pos Pelkes</div></div>
+      <div class="lc-item"><div class="lc-stage">Tahap 7</div><div class="lc-title">Pendeta Jemaat (PJ)</div></div>
+      <div class="lc-item"><div class="lc-stage">Tahap 8</div><div class="lc-title">Ketua Majelis Jemaat (KMJ)</div></div>
+      <div class="lc-item"><div class="lc-stage">Tahap 9</div><div class="lc-title">Pendeta Nonorganik</div></div>
+      <div class="lc-item"><div class="lc-stage">Tahap 10</div><div class="lc-title">Pendeta Senior</div></div>
+      <div class="lc-item"><div class="lc-stage">Tahap 11</div><div class="lc-title">Pendeta Emeritus</div></div>
+    </div>
+    <h3>Indikator & Risiko</h3>
+    <table class="data-table">
+      <thead><tr><th>Aspek</th><th>Detail</th></tr></thead>
+      <tbody>
+        <tr><td>Indikator Keberhasilan</td><td>Seluruh fase memiliki standar pembinaan; transisi terdokumentasi; tidak ada fase tanpa pembinaan</td></tr>
+        <tr><td>Risiko Strategis</td><td>Kesenjangan pembinaan, transisi tanpa orientasi, hilangnya kesinambungan pengembangan</td></tr>
+        <tr><td>Dokumen Turunan</td><td>Peta Jalan Kehidupan Kependetaan</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ============ BAB IV ============ -->
+  <section class="section" id="b4">
+    <div class="section-header">
+      <div class="section-num">Bab IV</div>
+      <h2>Sistem Formasi dan Pembinaan Kependetaan</h2>
+    </div>
+    <div class="quote-block">
+      Membentuk Pendeta yang utuh dan bertumbuh sepanjang masa pelayanan — 
+      sistem formasi yang terencana, berjenjang, kontekstual, dan dievaluasi.
+    </div>
+    <h3>5 Pilar Formasi</h3>
+    <div class="card-grid">
+      <div class="card"><div class="card-icon">✝</div><h5>Spiritualitas</h5><ul><li>Kehidupan doa</li><li>Disiplin rohani</li><li>Spiritualitas pelayanan</li></ul></div>
+      <div class="card"><div class="card-icon">◈</div><h5>Karakter</h5><ul><li>Integritas</li><li>Keteladanan</li><li>Etika</li></ul></div>
+      <div class="card"><div class="card-icon">📖</div><h5>Kompetensi</h5><ul><li>Teologi</li><li>Liturgi</li><li>Penggembalaan</li></ul></div>
+      <div class="card"><div class="card-icon">👑</div><h5>Kepemimpinan</h5><ul><li>Kepemimpinan gerejawi</li><li>Pengambilan keputusan</li><li>Tata kelola</li></ul></div>
+      <div class="card"><div class="card-icon">🌍</div><h5>Misional</h5><ul><li>Kesaksian</li><li>Pelayanan sosial</li><li>Pengembangan jemaat</li></ul></div>
+    </div>
+    <h3>Indikator & Risiko</h3>
+    <table class="data-table">
+      <thead><tr><th>Aspek</th><th>Detail</th></tr></thead>
+      <tbody>
+        <tr><td>Indikator Keberhasilan</td><td>Tingkat penyelesaian formasi, pertumbuhan kompetensi & spiritualitas, peningkatan kualitas pelayanan</td></tr>
+        <tr><td>Risiko Strategis</td><td>Program seremonial, beban pembinaan tidak realistis, minimnya tindak lanjut</td></tr>
+        <tr><td>Dokumen Turunan</td><td>Sistem Formasi Kependetaan; Sistem Pembinaan Kependetaan</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ============ BAB V ============ -->
+  <section class="section" id="b5">
+    <div class="section-header">
+      <div class="section-num">Bab V</div>
+      <h2>Kurikulum Nasional Kependetaan GPIB</h2>
+    </div>
+    <div class="quote-block">
+      Pembelajaran sepanjang hayat yang menjaga inti teologi sekaligus tanggap terhadap perubahan — 
+      kurikulum nasional, modul, silabus, bahan ajar, dan reviu lima tahunan.
+    </div>
+    <h3>3 Struktur Kurikulum</h3>
+    <div class="card-grid">
+      <div class="card"><div class="card-icon">I</div><h5>Kurikulum Inti</h5><ul><li>Alkitab</li><li>Teologi</li><li>Spiritualitas</li><li>Etika</li><li>Liturgi</li></ul></div>
+      <div class="card"><div class="card-icon">II</div><h5>Kurikulum Pengembangan</h5><ul><li>Kepemimpinan</li><li>Penggembalaan</li><li>Konseling</li><li>Organisasi</li></ul></div>
+      <div class="card"><div class="card-icon">III</div><h5>Kurikulum Adaptif</h5><ul><li>Teknologi</li><li>Kecerdasan Buatan</li><li>Media Digital</li><li>Isu Masyarakat</li><li>Lingkungan Hidup</li></ul></div>
+    </div>
+    <h3>Indikator & Risiko</h3>
+    <table class="data-table">
+      <thead><tr><th>Aspek</th><th>Detail</th></tr></thead>
+      <tbody>
+        <tr><td>Indikator Keberhasilan</td><td>Kurikulum nasional tersedia; reviu setiap 5 tahun; relevansi meningkat</td></tr>
+        <tr><td>Risiko Strategis</td><td>Kurikulum terlalu padat, tidak kontekstual, tidak terhubung kebutuhan pelayanan</td></tr>
+        <tr><td>Dokumen Turunan</td><td>Modul Pembelajaran; Silabus; Bahan Ajar</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ============ BAB VI ============ -->
+  <section class="section" id="b6">
+    <div class="section-header">
+      <div class="section-num">Bab VI</div>
+      <h2>Keluarga Pendeta dalam Sistem Kependetaan GPIB</h2>
+    </div>
+    <div class="quote-block">
+      Keluarga sebagai bagian integral ekosistem pelayanan — pendampingan yang menjaga martabat, 
+      privasi, kesehatan relasi, dan keberlanjutan pelayanan.
+    </div>
+    <h3>Ruang Lingkup</h3>
+    <div class="card-grid">
+      <div class="card"><h5>Pasangan Pendeta</h5><p>Pendampingan dan peran dalam pelayanan</p></div>
+      <div class="card"><h5>Pasangan yang Juga Pendeta</h5><p>Dual Clergy Management</p></div>
+      <div class="card"><h5>Anak Pendeta</h5><p>Pendidikan, adaptasi, kesejahteraan</p></div>
+      <div class="card"><h5>Adaptasi Mutasi</h5><p>Transisi keluarga pada setiap penugasan</p></div>
+      <div class="card"><h5>Ketahanan Keluarga</h5><p>Resiliensi menghadapi tekanan pelayanan</p></div>
+    </div>
+    <h3>Indikator & Risiko</h3>
+    <table class="data-table">
+      <thead><tr><th>Aspek</th><th>Detail</th></tr></thead>
+      <tbody>
+        <tr><td>Indikator Keberhasilan</td><td>Program pendampingan tersedia; ketahanan keluarga meningkat; krisis tertangani</td></tr>
+        <tr><td>Risiko Strategis</td><td>Beban peran tidak adil, pelanggaran privasi, anggapan keluarga harus selalu tersedia bagi gereja</td></tr>
+        <tr><td>Dokumen Turunan</td><td>Pedoman Pendampingan Keluarga Pendeta</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ============ BAB VII ============ -->
+  <section class="section" id="b7">
+    <div class="section-header">
+      <div class="section-num">Bab VII</div>
+      <h2>Penugasan dan Pengembangan Pelayanan Kependetaan</h2>
+    </div>
+    <div class="quote-block">
+      Penempatan Pendeta secara adil, kontekstual, transparan, dan berkelanjutan — 
+      mekanisme kebutuhan pelayanan, pemetaan kompetensi, penempatan, orientasi, pendampingan, peninjauan.
+    </div>
+    <h3>Ruang Lingkup Penugasan</h3>
+    <div class="card-grid">
+      <div class="card"><div class="card-icon">📍</div><h5>Pos Pelkes</h5><p>Pos Pelayanan dan Kesaksian di wilayah khusus</p></div>
+      <div class="card"><div class="card-icon">⛪</div><h5>Pendeta Jemaat</h5><p>Pelayanan organik di jemaat lokal</p></div>
+      <div class="card"><div class="card-icon">👑</div><h5>Ketua Majelis Jemaat</h5><p>Kepemimpinan jemaat dan tata kelola</p></div>
+      <div class="card"><div class="card-icon">🌐</div><h5>Pendeta Nonorganik</h5><p>Pelayanan khusus, pendidikan, lembaga mitra</p></div>
+      <div class="card"><div class="card-icon">🏛</div><h5>Pelayanan Sinodal</h5><p>Tugas tingkat sinode dan gereja luas</p></div>
+    </div>
+    <h3>Indikator & Risiko</h3>
+    <table class="data-table">
+      <thead><tr><th>Aspek</th><th>Detail</th></tr></thead>
+      <tbody>
+        <tr><td>Indikator Keberhasilan</td><td>Kebutuhan pelayanan terpenuhi; penempatan berbasis kompetensi; mempertimbangkan kondisi keluarga</td></tr>
+        <tr><td>Risiko Strategis</td><td>Ketidakcocokan kompetensi, ketimpangan beban, konflik kepentingan, dampak mutasi pada keluarga</td></tr>
+        <tr><td>Dokumen Turunan</td><td>Pedoman Penugasan Pendeta</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ============ BAB VIII ============ -->
+  <section class="section" id="b8">
+    <div class="section-header">
+      <div class="section-num">Bab VIII</div>
+      <h2>Pemantauan dan Evaluasi Kependetaan</h2>
+    </div>
+    <div class="quote-block">
+      Pembelajaran dan peningkatan mutu pelayanan melalui evaluasi yang berimbang — 
+      instrumen tahunan, dialog evaluasi, rencana pengembangan, dan basis data yang aman.
+    </div>
+    <h3>Sistem Evaluasi Multi-Sumber</h3>
+    <div class="card-grid">
+      <div class="card"><div class="card-icon">1</div><h5>Evaluasi Diri</h5><p>Refleksi personal dan spiritual</p></div>
+      <div class="card"><div class="card-icon">2</div><h5>Evaluasi Mentor</h5><p>Penilaian oleh mentor pendamping</p></div>
+      <div class="card"><div class="card-icon">3</div><h5>Evaluasi Sejawat</h5><p>Umpan balik dari rekan pelayanan</p></div>
+      <div class="card"><div class="card-icon">4</div><h5>Evaluasi Kelembagaan</h5><p>Penilaian oleh MPP / Mupel</p></div>
+      <div class="card"><div class="card-icon">5</div><h5>Umpan Balik Jemaat</h5><p>Respons dari warga gereja</p></div>
+    </div>
+    <h3>Indikator & Risiko</h3>
+    <table class="data-table">
+      <thead><tr><th>Aspek</th><th>Detail</th></tr></thead>
+      <tbody>
+        <tr><td>Indikator Keberhasilan</td><td>Evaluasi tahunan terlaksana; basis data tersedia; rencana tindak lanjut disusun</td></tr>
+        <tr><td>Risiko Strategis</td><td>Evaluasi menjadi alat menghukum, bias penilai, penggunaan data di luar tujuan</td></tr>
+        <tr><td>Dokumen Turunan</td><td>Instrumen Evaluasi Kependetaan</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ============ BAB IX ============ -->
+  <section class="section" id="b9">
+    <div class="section-header">
+      <div class="section-num">Bab IX</div>
+      <h2>Tata Kelola, Etika, dan Akuntabilitas Kependetaan</h2>
+    </div>
+    <div class="quote-block">
+      Integritas, kepercayaan, kepatuhan, dan kejelasan pertanggungjawaban — 
+      standar perilaku, pembagian kewenangan, pelaporan, pengawasan, dan mekanisme koreksi.
+    </div>
+    <h3>4 Pilar Tata Kelola</h3>
+    <div class="principle-grid">
+      <div class="principle-col"><h4>⚙ Tata Kelola</h4><ul><li>Struktur jelas</li><li>Alur wewenang terdefinisi</li><li>Mekanisme keputusan</li></ul></div>
+      <div class="principle-col"><h4>◈ Etika</h4><ul><li>Kode etik pelayan</li><li>Standar perilaku</li><li>Batasan pastoral</li></ul></div>
+      <div class="principle-col"><h4>📊 Akuntabilitas</h4><ul><li>Pertanggungjawaban</li><li>Transparansi</li><li>Audit berkala</li></ul></div>
+      <div class="principle-col"><h4>✓ Kepatuhan</h4><ul><li>Tata Gereja</li><li>PKU</li><li>Keputusan Sinode</li></ul></div>
+    </div>
+    <h3>Indikator & Risiko</h3>
+    <table class="data-table">
+      <thead><tr><th>Aspek</th><th>Detail</th></tr></thead>
+      <tbody>
+        <tr><td>Indikator Keberhasilan</td><td>Penurunan pelanggaran etika; peningkatan kepatuhan; transparansi pengelolaan perkara</td></tr>
+        <tr><td>Risiko Strategis</td><td>Aturan tidak jelas, penerapan tidak konsisten, lemahnya perlindungan pihak rentan</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ============ BAB X ============ -->
+  <section class="section" id="b10">
+    <div class="section-header">
+      <div class="section-num">Bab X</div>
+      <h2>Disiplin dan Pemulihan Kependetaan</h2>
+    </div>
+    <div class="quote-block">
+      Keadilan gerejawi yang menjaga martabat, kebenaran, perlindungan, dan kemungkinan pemulihan — 
+      alur penanganan perkara yang adil, rahasia, terdokumentasi, dan sesuai kewenangan gerejawi.
+    </div>
+    <h3>Alur Penanganan Perkara</h3>
+    <div class="card-grid">
+      <div class="card"><h5>1. Mediasi</h5><p>Fasilitasi dialog oleh pihak netral</p></div>
+      <div class="card"><h5>2. Konsiliasi</h5><p>Penawaran solusi oleh pihak ketiga</p></div>
+      <div class="card"><h5>3. Pemeriksaan</h5><p>Investigasi formal sesuai prosedur</p></div>
+      <div class="card"><h5>4. Disiplin Gerejawi</h5><p>Keputusan berdasarkan kewenangan</p></div>
+      <div class="card"><h5>5. Pemulihan</h5><p>Program pemulihan pastoral</p></div>
+      <div class="card"><h5>6. Pencabutan Status</h5><p>Jika diperlukan sesuai Tata Gereja</p></div>
+    </div>
+    <h3>Indikator & Risiko</h3>
+    <table class="data-table">
+      <thead><tr><th>Aspek</th><th>Detail</th></tr></thead>
+      <tbody>
+        <tr><td>Indikator Keberhasilan</td><td>Seluruh perkara diproses sesuai prosedur; mekanisme pemulihan tersedia; terdokumentasi</td></tr>
+        <tr><td>Risiko Strategis</td><td>Konflik kepentingan, reviktimisasi, kebocoran informasi, proses tidak imparsial</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ============ BAB XI ============ -->
+  <section class="section" id="b11">
+    <div class="section-header">
+      <div class="section-num">Bab XI</div>
+      <h2>Manajemen Risiko dan Keberlanjutan Kependetaan</h2>
+    </div>
+    <div class="quote-block">
+      Ketahanan sistem dalam menghadapi gangguan personal, keluarga, pelayanan, organisasi, dan keadaan kahar — 
+      register risiko, rencana kontinjensi, protokol komunikasi, dan latihan kesiapsiagaan.
+    </div>
+    <h3>5 Dimensi Risiko</h3>
+    <div class="card-grid">
+      <div class="card"><div class="card-icon">🧍</div><h5>Risiko Personal</h5><p>Kesehatan, burnout, krisis pribadi</p></div>
+      <div class="card"><div class="card-icon">🏡</div><h5>Risiko Keluarga</h5><p>Konflik rumah tangga, adaptasi mutasi</p></div>
+      <div class="card"><div class="card-icon">⛪</div><h5>Risiko Pelayanan</h5><p>Konflik jemaat, tekanan pastoral</p></div>
+      <div class="card"><div class="card-icon">🏛</div><h5>Risiko Organisasi</h5><p>Kekosongan, pergantian kepemimpinan</p></div>
+      <div class="card"><div class="card-icon">⚡</div><h5>Keadaan Kahar</h5><p>Bencana, wabah, gangguan keamanan</p></div>
+    </div>
+    <h3>Indikator & Risiko</h3>
+    <table class="data-table">
+      <thead><tr><th>Aspek</th><th>Detail</th></tr></thead>
+      <tbody>
+        <tr><td>Indikator Keberhasilan</td><td>Rencana kontinjensi tersedia; respons krisis terstandarisasi; gangguan pelayanan diminimalkan</td></tr>
+        <tr><td>Risiko Strategis</td><td>Risiko tidak terdeteksi, respons terlambat, ketergantungan pada satu orang</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ============ BAB XII ============ -->
+  <section class="section" id="b12">
+    <div class="section-header">
+      <div class="section-num">Bab XII</div>
+      <h2>Sistem Informasi Kependetaan GPIB</h2>
+    </div>
+    <div class="quote-block">
+      Pengelolaan data dan pengetahuan untuk mendukung keputusan yang tepat — 
+      arsitektur data, hak akses, kualitas data, keamanan, interoperabilitas, dan tata kelola digital.
+    </div>
+    <h3>7 Komponen Sistem</h3>
+    <div class="card-grid">
+      <div class="card"><h5>Registri Nasional</h5><p>Data kependetaan terintegrasi</p></div>
+      <div class="card"><h5>Sistem Pembelajaran</h5><p>LMS kependetaan</p></div>
+      <div class="card"><h5>Pengelolaan Talenta</h5><p>Talent pool kependetaan</p></div>
+      <div class="card"><h5>Pemantauan & Evaluasi</h5><p>Dashboard kinerja</p></div>
+      <div class="card"><h5>Manajemen Penugasan</h5><p>Penempatan berbasis data</p></div>
+      <div class="card"><h5>Manajemen Risiko</h5><p>Register risiko digital</p></div>
+      <div class="card"><h5>Dasbor Kependetaan</h5><p>Executive dashboard sinodal</p></div>
+    </div>
+    <h3>Indikator & Risiko</h3>
+    <table class="data-table">
+      <thead><tr><th>Aspek</th><th>Detail</th></tr></thead>
+      <tbody>
+        <tr><td>Indikator Keberhasilan</td><td>Seluruh data terintegrasi; dasbor nasional aktif; laporan strategis berkala</td></tr>
+        <tr><td>Risiko Strategis</td><td>Kebocoran data, data tidak akurat, sistem tidak digunakan, ketergantungan vendor</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ============ BAB XIII ============ -->
+  <section class="section" id="b13">
+    <div class="section-header">
+      <div class="section-num">Bab XIII</div>
+      <h2>Pembiayaan Kependetaan</h2>
+    </div>
+    <div class="quote-block">
+      Pendanaan yang memadai, transparan, dan berkelanjutan — 
+      perencanaan biaya, prioritas, sumber pendanaan, pengendalian, dan pelaporan.
+    </div>
+    <h3>Ruang Lingkup Pembiayaan</h3>
+    <table class="data-table">
+      <thead><tr><th>Area</th><th>Fokus Pendanaan</th></tr></thead>
+      <tbody>
+        <tr><td>Formasi Kependetaan</td><td>Pendidikan teologi, vikariat, sertifikasi</td></tr>
+        <tr><td>Pembinaan Kependetaan</td><td>Program pengembangan berkelanjutan</td></tr>
+        <tr><td>Pos Pelkes</td><td>Penugasan wilayah khusus</td></tr>
+        <tr><td>Pemulihan Kependetaan</td><td>Program pemulihan & pendampingan</td></tr>
+        <tr><td>Sistem Informasi</td><td>Infrastruktur digital & dasbor</td></tr>
+      </tbody>
+    </table>
+    <h3>Indikator & Risiko</h3>
+    <table class="data-table">
+      <thead><tr><th>Aspek</th><th>Detail</th></tr></thead>
+      <tbody>
+        <tr><td>Indikator Keberhasilan</td><td>Skema pembiayaan jangka panjang tersedia; keberlanjutan program terjamin</td></tr>
+        <tr><td>Risiko Strategis</td><td>Ketidakpastian pendanaan, ketimpangan alokasi, program tanpa biaya pemeliharaan</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ============ BAB XIV ============ -->
+  <section class="section" id="b14">
+    <div class="section-header">
+      <div class="section-num">Bab XIV</div>
+      <h2>Manajemen Pengetahuan Kependetaan</h2>
+    </div>
+    <div class="quote-block">
+      Pemeliharaan dan pewarisan pengetahuan lintas generasi — 
+      standar dokumentasi, kurasi, validasi, akses, dan pemanfaatan pengetahuan.
+    </div>
+    <h3>Ruang Lingkup</h3>
+    <div class="card-grid">
+      <div class="card"><div class="card-icon">📚</div><h5>Praktik Baik</h5><p>Dokumentasi pengalaman pelayanan berhasil</p></div>
+      <div class="card"><div class="card-icon">📖</div><h5>Teologi Kontekstual</h5><p>Karya teologis relevan konteks Indonesia</p></div>
+      <div class="card"><div class="card-icon">🗂</div><h5>Repositori</h5><p>Bank data pengetahuan kependetaan</p></div>
+      <div class="card"><div class="card-icon">🤝</div><h5>Pembelajaran Lintas Generasi</h5><p>Mentoring senior-junior & transfer wisdom</p></div>
+    </div>
+    <h3>Indikator & Risiko</h3>
+    <table class="data-table">
+      <thead><tr><th>Aspek</th><th>Detail</th></tr></thead>
+      <tbody>
+        <tr><td>Indikator Keberhasilan</td><td>Basis pengetahuan nasional tersedia; dokumentasi praktik baik bertambah tiap tahun</td></tr>
+        <tr><td>Risiko Strategis</td><td>Hilangnya pengetahuan tacit, dokumentasi tidak konsisten, masalah hak cipta/privasi</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ============ BAB XV ============ -->
+  <section class="section" id="b15">
+    <div class="section-header">
+      <div class="section-num">Bab XV</div>
+      <h2>Regenerasi dan Suksesi Kepemimpinan Kependetaan</h2>
+    </div>
+    <div class="quote-block">
+      Kesinambungan kepemimpinan melalui mentoring, kaderisasi, dan perencanaan suksesi — 
+      jalur pengembangan pemimpin yang terbuka, adil, dan berbasis kompetensi.
+    </div>
+    <h3>4 Pilar Regenerasi</h3>
+    <div class="card-grid">
+      <div class="card"><div class="card-icon">🎓</div><h5>Mentoring</h5><p>Pendampingan intensif oleh senior</p></div>
+      <div class="card"><div class="card-icon">🌱</div><h5>Kaderisasi</h5><p>Pembibitan pemimpin masa depan</p></div>
+      <div class="card"><div class="card-icon">🚀</div><h5>Pengembangan Pemimpin</h5><p>Program leadership khusus</p></div>
+      <div class="card"><div class="card-icon">📋</div><h5>Perencanaan Suksesi</h5><p>Peta suksesi terstruktur</p></div>
+    </div>
+    <h3>Indikator & Risiko</h3>
+    <table class="data-table">
+      <thead><tr><th>Aspek</th><th>Detail</th></tr></thead>
+      <tbody>
+        <tr><td>Indikator Keberhasilan</td><td>Calon pemimpin tersedia di setiap jenjang; kaderisasi berjalan berkelanjutan</td></tr>
+        <tr><td>Risiko Strategis</td><td>Favoritisme, kaderisasi elitis, suksesi yang hanya reaktif</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ============ BAB XVI ============ -->
+  <section class="section" id="b16">
+    <div class="section-header">
+      <div class="section-num">Bab XVI</div>
+      <h2>Peta Jalan Kependetaan GPIB 2027–2047</h2>
+    </div>
+    <div class="quote-block">
+      Perubahan bertahap dari konsolidasi menuju integrasi, optimalisasi, dan transformasi — 
+      portofolio program, tonggak capaian, evaluasi lima tahunan, dan mekanisme adaptasi.
+    </div>
+    <h3>4 Fase Strategis</h3>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-year">2027 — 2032</div>
+        <div class="timeline-title">Fase 1 — Konsolidasi</div>
+        <div class="timeline-desc">Penyamaan definisi, inventarisasi kebijakan, pemetaan data, penetapan tata kelola program, dan penyusunan standar prioritas.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-year">2032 — 2037</div>
+        <div class="timeline-title">Fase 2 — Integrasi</div>
+        <div class="timeline-desc">Menghubungkan proses pembinaan, penugasan, evaluasi, dan sistem informasi dalam satu platform terpadu.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-year">2037 — 2042</div>
+        <div class="timeline-title">Fase 3 — Optimalisasi</div>
+        <div class="timeline-desc">Memperbaiki mutu berbasis bukti, penerapan dasbor nasional, talent pool cerdas, dan pengambilan keputusan berbasis data.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-year">2042 — 2047</div>
+        <div class="timeline-title">Fase 4 — Transformasi</div>
+        <div class="timeline-desc">Mengembangkan kemampuan adaptasi jangka panjang. Sistem Kependetaan yang adaptif, berkelanjutan, dan menjadi rujukan.</div>
+      </div>
+    </div>
+    <h3>Indikator & Risiko</h3>
+    <table class="data-table">
+      <thead><tr><th>Aspek</th><th>Detail</th></tr></thead>
+      <tbody>
+        <tr><td>Indikator Keberhasilan</td><td>Seluruh tahapan tercapai; evaluasi strategis setiap 5 tahun; sistem terintegrasi, adaptif, berkelanjutan</td></tr>
+        <tr><td>Risiko Strategis</td><td>Target tidak realistis, pergantian prioritas, implementasi tanpa pemilik program</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ============ BAB XVII ============ -->
+  <section class="section" id="b17">
+    <div class="section-header">
+      <div class="section-num">Bab XVII</div>
+      <h2>Struktur Dokumen Turunan</h2>
+    </div>
+    <div class="quote-block">
+      Penerjemahan blueprint menjadi kebijakan, standar, pedoman, SOP, dan instrumen — 
+      arsitektur dokumen, pengendalian versi, pemilik dokumen, dan siklus reviu.
+    </div>
+    <h3>4 Tingkat Dokumen</h3>
+    <div class="hier-level">
+      <h4>🏛 Tingkat Kebijakan</h4>
+      <ul>
+        <li>Blueprint Induk Sistem Kependetaan GPIB</li>
+        <li>Kebijakan Sistem Kependetaan GPIB</li>
+      </ul>
+    </div>
+    <div class="hier-level">
+      <h4>📊 Tingkat Manajerial</h4>
+      <ul>
+        <li>Standar Kompetensi Pendeta</li>
+        <li>Kurikulum Nasional Kependetaan</li>
+        <li>Sistem Pemantauan dan Evaluasi Kependetaan</li>
+      </ul>
+    </div>
+    <div class="hier-level">
+      <h4>⚙ Tingkat Operasional</h4>
+      <ul>
+        <li>Modul Pembelajaran</li>
+        <li>Pedoman Mentor</li>
+        <li>Pedoman Penugasan</li>
+        <li>Pedoman Disiplin Kependetaan</li>
+      </ul>
+    </div>
+    <div class="hier-level">
+      <h4>📋 Tingkat Teknis</h4>
+      <ul>
+        <li>SOP (Standar Operasional Prosedur)</li>
+        <li>Formulir</li>
+        <li>Instrumen Evaluasi</li>
+        <li>Panduan Sistem Informasi</li>
+      </ul>
+    </div>
+    <h3>Indikator & Risiko</h3>
+    <table class="data-table">
+      <thead><tr><th>Aspek</th><th>Detail</th></tr></thead>
+      <tbody>
+        <tr><td>Indikator Keberhasilan</td><td>Arsitektur dokumen jelas; pengendalian versi; siklus reviu berjalan</td></tr>
+        <tr><td>Risiko Strategis</td><td>Duplikasi aturan, konflik antar dokumen, dokumen tidak diperbarui</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ============ KERANGKA IMPLEMENTASI ============ -->
+  <section class="section" id="impl">
+    <div class="section-header">
+      <div class="section-num">Kerangka Implementasi</div>
+      <h2>Kerangka Implementasi 2027–2047</h2>
+    </div>
+    <p>
+      Peta jalan 20 tahun perlu diterjemahkan menjadi portofolio program lima tahunan dan rencana kerja tahunan. 
+      Setiap fase memiliki hasil antara yang dapat diverifikasi.
+    </p>
+    <div class="card-grid">
+      <div class="card"><h5>Konsolidasi (2027–2032)</h5><p>Penyamaan definisi, inventarisasi kebijakan, pemetaan data, tata kelola program</p></div>
+      <div class="card"><h5>Integrasi (2032–2037)</h5><p>Menghubungkan pembinaan, penugasan, evaluasi, dan sistem informasi</p></div>
+      <div class="card"><h5>Optimalisasi (2037–2042)</h5><p>Memperbaiki mutu berbasis bukti</p></div>
+      <div class="card"><h5>Transformasi (2042–2047)</h5><p>Mengembangkan kemampuan adaptasi jangka panjang</p></div>
+    </div>
+    <h3>Perangkat Kerja</h3>
+    <ul>
+      <li>Piagam program dan penanggung jawab yang ditetapkan</li>
+      <li>Rencana kerja tahunan beserta sumber daya dan dependensi</li>
+      <li>Register risiko, isu, keputusan, dan tindak lanjut</li>
+      <li>Laporan berkala yang memuat capaian, kendala, dan pembelajaran</li>
+    </ul>
+  </section>
+
+  <!-- ============ TATA KELOLA ============ -->
+  <section class="section" id="gov">
+    <div class="section-header">
+      <div class="section-num">Kerangka Implementasi</div>
+      <h2>Tata Kelola Program dan Pengendalian Perubahan</h2>
+    </div>
+    <p>
+      Implementasi memerlukan sponsor kebijakan, pengarah, pemilik program, tim pelaksana, 
+      dan mekanisme konsultasi yang diselaraskan dengan struktur resmi GPIB.
+    </p>
+    <div class="note-block">
+      <strong>Prinsip Pengendalian</strong>
+      Perubahan ruang lingkup, jadwal, anggaran, atau standar harus melalui pencatatan dan persetujuan 
+      sesuai tingkat kewenangan. Gunakan daftar keputusan, register isu, register risiko, rencana komunikasi, 
+      dan laporan kemajuan. Hindari mengukur kemajuan hanya dari rapat atau jumlah dokumen; ukur pula 
+      pemakaian, mutu, dan perubahan yang dihasilkan.
+    </div>
+  </section>
+
+  <!-- ============ SOSIALISASI ============ -->
+  <section class="section" id="social">
+    <div class="section-header">
+      <div class="section-num">Kerangka Implementasi</div>
+      <h2>Strategi Sosialisasi dan Adopsi</h2>
+    </div>
+    <p>
+      Sosialisasi tidak cukup dilakukan dengan mengirim dokumen. Kelompok sasaran perlu memahami 
+      alasan perubahan, dampaknya terhadap peran, dukungan yang tersedia, serta tempat menyampaikan 
+      pertanyaan dan keberatan.
+    </p>
+    <h3>Materi Komunikasi yang Diferensiasi</h3>
+    <div class="card-grid">
+      <div class="card"><h5>Pengambil Keputusan</h5><p>Dasar strategis dan implikasi kebijakan</p></div>
+      <div class="card"><h5>Para Pendeta</h5><p>Dampak pada peran dan dukungan yang tersedia</p></div>
+      <div class="card"><h5>Keluarga Pendeta</h5><p>Program pendampingan dan hak privasi</p></div>
+      <div class="card"><h5>Mentor & Pengelola Data</h5><p>Pedoman teknis dan prosedur</p></div>
+      <div class="card"><h5>Jemaat</h5><p>Informasi umum dan manfaat sistem</p></div>
+    </div>
+  </section>
+
+  <!-- ============ EVALUASI STRATEGIS ============ -->
+  <section class="section" id="eval">
+    <div class="section-header">
+      <div class="section-num">Kerangka Implementasi</div>
+      <h2>Rencana Evaluasi Strategis Lima Tahunan</h2>
+    </div>
+    <p>
+      Evaluasi lima tahunan menilai relevansi arah, kemajuan hasil, kecukupan sumber daya, risiko baru, 
+      dan keselarasan dengan dokumen gerejawi terkini.
+    </p>
+    <h3>Dimensi Evaluasi</h3>
+    <ul>
+      <li>Relevansi arah strategis</li>
+      <li>Kemajuan hasil yang terukur</li>
+      <li>Kecukupan sumber daya</li>
+      <li>Risiko baru yang muncul</li>
+      <li>Keselarasan dengan dokumen gerejawi terkini</li>
+    </ul>
+    <h3>Keputusan Hasil Evaluasi</h3>
+    <div class="card-grid">
+      <div class="card"><h5>Melanjutkan</h5><p>Program berjalan sesuai rencana</p></div>
+      <div class="card"><h5>Memperbaiki</h5><p>Perlu penyesuaian proses</p></div>
+      <div class="card"><h5>Memperluas</h5><p>Siap untuk skala lebih besar</p></div>
+      <div class="card"><h5>Menunda</h5><p>Perlu prasyarat tambahan</p></div>
+      <div class="card"><h5>Menghentikan</h5><p>Tidak lagi relevan atau efektif</p></div>
+    </div>
+  </section>
+
+  <!-- ============ LAMPIRAN A ============ -->
+  <section class="section" id="la">
+    <div class="section-header">
+      <div class="section-num">Lampiran</div>
+      <h2>Lampiran A — Matriks Keterkaitan 17 Bab</h2>
+    </div>
+    <div class="appendix-header">
+      <div class="appendix-badge">A</div>
+      <div class="appendix-title">Keterkaitan Antar Bab</div>
+    </div>
+    <p>Matriks ini memastikan bahwa setiap bidang tidak berjalan sendiri. Fondasi teologis dan profil Pendeta menjadi acuan bagi siklus kehidupan, formasi, kurikulum, serta penugasan.</p>
+    <table class="data-table">
+      <thead><tr><th>Komponen</th><th>Hubungan Utama</th><th>Pertanyaan Uji</th></tr></thead>
+      <tbody>
+        <tr><td>Fondasi & profil</td><td>Dasar seluruh standar</td><td>Apakah definisi dan profil konsisten?</td></tr>
+        <tr><td>Siklus & formasi</td><td>Menghubungkan tahap dengan pembinaan</td><td>Apakah transisi memiliki dukungan?</td></tr>
+        <tr><td>Kurikulum & keluarga</td><td>Mendukung pertumbuhan & ketahanan</td><td>Apakah pembelajaran relevan dan manusiawi?</td></tr>
+        <tr><td>Penugasan & evaluasi</td><td>Menghubungkan kompetensi dengan konteks</td><td>Apakah keputusan berbasis bukti?</td></tr>
+        <tr><td>Tata kelola & pemulihan</td><td>Menjaga integritas & keadilan</td><td>Apakah proses aman & akuntabel?</td></tr>
+        <tr><td>Enabler sistem</td><td>Data, dana, pengetahuan, suksesi</td><td>Apakah keberlanjutan terjamin?</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ============ LAMPIRAN B ============ -->
+  <section class="section" id="lb">
+    <div class="section-header">
+      <div class="section-num">Lampiran</div>
+      <h2>Lampiran B — Contoh RACI untuk Proses Sistem</h2>
+    </div>
+    <div class="appendix-header">
+      <div class="appendix-badge">B</div>
+      <div class="appendix-title">Matriks RACI</div>
+    </div>
+    <p>RACI memperjelas siapa yang melaksanakan (Responsible), siapa yang memegang akuntabilitas akhir (Accountable), siapa yang dikonsultasikan (Consulted), dan siapa yang diinformasikan (Informed).</p>
+    <table class="data-table">
+      <thead><tr><th>Aktivitas</th><th>R</th><th>A</th><th>C</th><th>I</th></tr></thead>
+      <tbody>
+        <tr><td>Penyusunan standar</td><td>Tim perumus</td><td>Otoritas berwenang</td><td>Ahli terkait</td><td>Pihak terdampak</td></tr>
+        <tr><td>Uji coba</td><td>Pelaksana uji</td><td>Pemilik program</td><td>Pengguna</td><td>Pengarah</td></tr>
+        <tr><td>Penetapan</td><td>Sekretariat proses</td><td>Otoritas berwenang</td><td>Penasihat</td><td>Seluruh sasaran</td></tr>
+        <tr><td>Evaluasi</td><td>Tim evaluasi</td><td>Pemilik kebijakan</td><td>Pelaksana/pengguna</td><td>Pihak terkait</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ============ LAMPIRAN C ============ -->
+  <section class="section" id="lc">
+    <div class="section-header">
+      <div class="section-num">Lampiran</div>
+      <h2>Lampiran C — Template Rencana Kerja Tahunan</h2>
+    </div>
+    <div class="appendix-header">
+      <div class="appendix-badge">C</div>
+      <div class="appendix-title">Template RKT</div>
+    </div>
+    <p>Rencana kerja tahunan menurunkan sasaran strategis menjadi aktivitas yang memiliki keluaran, jadwal, pemilik, kebutuhan biaya, risiko, dan indikator.</p>
+    <table class="data-table">
+      <thead><tr><th>Elemen</th><th>Isian yang Perlu Dilengkapi</th></tr></thead>
+      <tbody>
+        <tr><td>Sasaran</td><td>Hasil yang hendak dicapai dan kaitannya dengan bab blueprint</td></tr>
+        <tr><td>Keluaran</td><td>Produk atau perubahan yang dapat diverifikasi</td></tr>
+        <tr><td>Aktivitas</td><td>Langkah kerja dan urutan pelaksanaan</td></tr>
+        <tr><td>Pemilik</td><td>Organ/pejabat/tim sesuai kewenangan</td></tr>
+        <tr><td>Waktu</td><td>Mulai, selesai, dan tonggak antara</td></tr>
+        <tr><td>Sumber daya</td><td>SDM, biaya, fasilitas, teknologi</td></tr>
+        <tr><td>Indikator</td><td>Definisi, baseline, target, sumber data</td></tr>
+        <tr><td>Risiko</td><td>Peristiwa, dampak, mitigasi, pemilik risiko</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ============ LAMPIRAN D ============ -->
+  <section class="section" id="ld">
+    <div class="section-header">
+      <div class="section-num">Lampiran</div>
+      <h2>Lampiran D — Template Register Risiko</h2>
+    </div>
+    <div class="appendix-header">
+      <div class="appendix-badge">D</div>
+      <div class="appendix-title">Register Risiko</div>
+    </div>
+    <p>Register risiko dipakai untuk mencatat ketidakpastian yang dapat menghambat tujuan. Risiko dengan dampak terhadap keselamatan, martabat, kerahasiaan, atau perlindungan pihak rentan memerlukan perhatian khusus.</p>
+    <table class="data-table">
+      <thead><tr><th>Kolom</th><th>Deskripsi</th></tr></thead>
+      <tbody>
+        <tr><td>ID dan tanggal</td><td>Identitas unik dan tanggal pembaruan</td></tr>
+        <tr><td>Pernyataan risiko</td><td>Sebab, peristiwa, dan konsekuensi</td></tr>
+        <tr><td>Kategori</td><td>Personal, keluarga, pelayanan, organisasi, teknologi, eksternal</td></tr>
+        <tr><td>Kemungkinan/dampak</td><td>Skala dan alasan penilaian</td></tr>
+        <tr><td>Pengendalian</td><td>Kontrol yang sudah ada</td></tr>
+        <tr><td>Rencana mitigasi</td><td>Tindakan, pemilik, tenggat</td></tr>
+        <tr><td>Status</td><td>Terbuka, dalam penanganan, diterima, ditutup</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ============ LAMPIRAN E ============ -->
+  <section class="section" id="le">
+    <div class="section-header">
+      <div class="section-num">Lampiran</div>
+      <h2>Lampiran E — Kerangka Standar Kompetensi</h2>
+    </div>
+    <div class="appendix-header">
+      <div class="appendix-badge">E</div>
+      <div class="appendix-title">Standar Kompetensi</div>
+    </div>
+    <p>Standar kompetensi menerjemahkan profil Pendeta ke perilaku yang dapat diamati tanpa mereduksi panggilan menjadi skor mekanis.</p>
+    <table class="data-table">
+      <thead><tr><th>Dimensi</th><th>Contoh Area Kompetensi</th><th>Contoh Bukti</th></tr></thead>
+      <tbody>
+        <tr><td>Spiritual</td><td>Disiplin rohani dan refleksi panggilan</td><td>Refleksi terarah, praktik pembinaan</td></tr>
+        <tr><td>Karakter</td><td>Integritas, keteladanan, etika</td><td>Konsistensi tindakan & akuntabilitas</td></tr>
+        <tr><td>Teologis</td><td>Penafsiran dan refleksi teologis</td><td>Khotbah, pengajaran, tulisan</td></tr>
+        <tr><td>Pastoral</td><td>Penggembalaan dan pendampingan</td><td>Rencana pelayanan & supervisi</td></tr>
+        <tr><td>Kepemimpinan</td><td>Kolaborasi & pengambilan keputusan</td><td>Evaluasi program & umpan balik</td></tr>
+        <tr><td>Misional</td><td>Kesaksian dan pelayanan sosial</td><td>Inisiatif kontekstual & kemitraan</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ============ LAMPIRAN F ============ -->
+  <section class="section" id="lf">
+    <div class="section-header">
+      <div class="section-num">Lampiran</div>
+      <h2>Lampiran F — Kerangka Program Mentoring</h2>
+    </div>
+    <div class="appendix-header">
+      <div class="appendix-badge">F</div>
+      <div class="appendix-title">Program Mentoring</div>
+    </div>
+    <p>Mentoring adalah relasi pembelajaran yang terarah, aman, dan disepakati. Mentor tidak menggantikan kewenangan formal, konselor profesional, atau mekanisme penanganan perkara.</p>
+    <table class="data-table">
+      <thead><tr><th>Tahap</th><th>Fokus</th><th>Hasil</th></tr></thead>
+      <tbody>
+        <tr><td>Kesepakatan</td><td>Tujuan, peran, batas, kerahasiaan</td><td>Kesepakatan mentoring</td></tr>
+        <tr><td>Pemetaan</td><td>Kekuatan, kebutuhan, konteks</td><td>Peta perkembangan</td></tr>
+        <tr><td>Rencana</td><td>Sasaran belajar dan aktivitas</td><td>Rencana pembinaan</td></tr>
+        <tr><td>Pertemuan</td><td>Refleksi, umpan balik, dukungan</td><td>Catatan ringkas yang disepakati</td></tr>
+        <tr><td>Tinjauan</td><td>Kemajuan, hambatan, perubahan tujuan</td><td>Evaluasi & tindak lanjut</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ============ LAMPIRAN G ============ -->
+  <section class="section" id="lg">
+    <div class="section-header">
+      <div class="section-num">Lampiran</div>
+      <h2>Lampiran G — Kerangka Evaluasi Tahunan</h2>
+    </div>
+    <div class="appendix-header">
+      <div class="appendix-badge">G</div>
+      <div class="appendix-title">Evaluasi Tahunan</div>
+    </div>
+    <p>Evaluasi tahunan sebaiknya berorientasi pada pembelajaran dan peningkatan mutu. Umpan balik jemaat perlu dirancang agar tidak menjadi popularitas atau pemungutan suara atas pribadi Pendeta.</p>
+    <table class="data-table">
+      <thead><tr><th>Komponen</th><th>Pertanyaan Panduan</th></tr></thead>
+      <tbody>
+        <tr><td>Evaluasi diri</td><td>Apa yang dipelajari dan area pertumbuhan apa yang dikenali?</td></tr>
+        <tr><td>Mentor</td><td>Dukungan dan kemajuan apa yang terlihat?</td></tr>
+        <tr><td>Sejawat</td><td>Bagaimana kolaborasi dan kontribusi lintas pelayanan?</td></tr>
+        <tr><td>Kelembagaan</td><td>Apakah tanggung jawab dan proses dijalankan dengan baik?</td></tr>
+        <tr><td>Jemaat</td><td>Bagaimana pengalaman pelayanan dan kebutuhan yang muncul?</td></tr>
+        <tr><td>Tindak lanjut</td><td>Dukungan, pembinaan, atau perbaikan apa yang disepakati?</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ============ LAMPIRAN H ============ -->
+  <section class="section" id="lh">
+    <div class="section-header">
+      <div class="section-num">Lampiran</div>
+      <h2>Lampiran H — Prinsip Perlindungan Data</h2>
+    </div>
+    <div class="appendix-header">
+      <div class="appendix-badge">H</div>
+      <div class="appendix-title">Perlindungan Data</div>
+    </div>
+    <p>Data Kependetaan dapat memuat informasi personal, keluarga, evaluasi, dan perkara. Data sensitif tidak boleh dibuka hanya karena tersedia secara teknis.</p>
+    <table class="data-table">
+      <thead><tr><th>Prinsip</th><th>Penerapan Minimum</th></tr></thead>
+      <tbody>
+        <tr><td>Tujuan terbatas</td><td>Kumpulkan hanya data yang diperlukan untuk tujuan sah</td></tr>
+        <tr><td>Akses berbasis peran</td><td>Berikan akses sesuai tugas dan kebutuhan</td></tr>
+        <tr><td>Keamanan</td><td>Autentikasi, pencatatan akses, pencadangan, enkripsi sesuai risiko</td></tr>
+        <tr><td>Akurasi</td><td>Mekanisme pembaruan dan koreksi data</td></tr>
+        <tr><td>Retensi</td><td>Jadwal simpan dan pemusnahan yang disahkan</td></tr>
+        <tr><td>Akuntabilitas</td><td>Penanggung jawab data dan prosedur insiden</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ============ LAMPIRAN I ============ -->
+  <section class="section" id="li">
+    <div class="section-header">
+      <div class="section-num">Lampiran</div>
+      <h2>Lampiran I — Kerangka Pembiayaan Program</h2>
+    </div>
+    <div class="appendix-header">
+      <div class="appendix-badge">I</div>
+      <div class="appendix-title">Pembiayaan Program</div>
+    </div>
+    <p>Pembiayaan perlu mencakup biaya awal dan biaya berulang. Program digital, misalnya, tidak selesai pada pengadaan; pemeliharaan, keamanan, pelatihan, dukungan pengguna, dan pembaruan harus dihitung.</p>
+    <table class="data-table">
+      <thead><tr><th>Kategori Biaya</th><th>Contoh Komponen</th></tr></thead>
+      <tbody>
+        <tr><td>Pengembangan</td><td>Kajian, perumusan, desain, uji coba</td></tr>
+        <tr><td>Pelaksanaan</td><td>Fasilitator, perjalanan, materi, tempat</td></tr>
+        <tr><td>Operasional</td><td>Administrasi, komunikasi, dukungan</td></tr>
+        <tr><td>Teknologi</td><td>Lisensi, hosting, keamanan, integrasi</td></tr>
+        <tr><td>Pemantauan</td><td>Pengumpulan data, evaluasi, audit</td></tr>
+        <tr><td>Keberlanjutan</td><td>Pemeliharaan, pelatihan ulang, pembaruan</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ============ LAMPIRAN J ============ -->
+  <section class="section" id="lj">
+    <div class="section-header">
+      <div class="section-num">Lampiran</div>
+      <h2>Lampiran J — Arsitektur Dokumen Turunan</h2>
+    </div>
+    <div class="appendix-header">
+      <div class="appendix-badge">J</div>
+      <div class="appendix-title">Arsitektur Dokumen</div>
+    </div>
+    <p>Dokumen turunan perlu memiliki hubungan hierarkis yang jelas. Dokumen teknis tidak boleh mengubah maksud kebijakan induk. Setiap dokumen memiliki pemilik, nomor versi, tanggal berlaku, riwayat perubahan, dan jadwal reviu.</p>
+    <table class="data-table">
+      <thead><tr><th>Tingkat</th><th>Contoh Dokumen</th><th>Fungsi</th></tr></thead>
+      <tbody>
+        <tr><td>Kebijakan</td><td>Blueprint & Kebijakan Sistem Kependetaan</td><td>Arah dan prinsip</td></tr>
+        <tr><td>Manajerial</td><td>Standar kompetensi, kurikulum, sistem evaluasi</td><td>Desain sistem & standar</td></tr>
+        <tr><td>Operasional</td><td>Pedoman mentor, penugasan, disiplin</td><td>Cara menjalankan proses</td></tr>
+        <tr><td>Teknis</td><td>SOP, formulir, instrumen, panduan aplikasi</td><td>Langkah & bukti pelaksanaan</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ============ LAMPIRAN K ============ -->
+  <section class="section" id="lk">
+    <div class="section-header">
+      <div class="section-num">Lampiran</div>
+      <h2>Lampiran K — Daftar Keputusan yang Dibutuhkan</h2>
+    </div>
+    <div class="appendix-header">
+      <div class="appendix-badge">K</div>
+      <div class="appendix-title">Daftar Keputusan</div>
+    </div>
+    <p>Daftar ini menjadi agenda validasi. Setiap isu harus diberi pemilik pembahasan, dasar dokumen yang perlu diperiksa, pihak yang dikonsultasikan, dan otoritas penetap.</p>
+    <table class="data-table">
+      <thead><tr><th>Isu Keputusan</th><th>Hal yang Perlu Dipastikan</th></tr></thead>
+      <tbody>
+        <tr><td>Definisi dan profil</td><td>Rumusan final serta relasinya dengan dokumen resmi</td></tr>
+        <tr><td>Kewenangan</td><td>Organ yang menetapkan, mengawasi, melaksanakan tiap proses</td></tr>
+        <tr><td>Standar kompetensi</td><td>Dimensi, tingkat, metode asesmen, penggunaan hasil</td></tr>
+        <tr><td>Penugasan</td><td>Kriteria, proses konsultasi, keberatan, peninjauan</td></tr>
+        <tr><td>Evaluasi</td><td>Tujuan, kerahasiaan, akses, konsekuensi</td></tr>
+        <tr><td>Disiplin/pemulihan</td><td>Prosedur, perlindungan, hak pihak, kewenangan</td></tr>
+        <tr><td>Data dan biaya</td><td>Pemilik data, akses, retensi, sumber & kontrol dana</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ============ LAMPIRAN L ============ -->
+  <section class="section" id="ll">
+    <div class="section-header">
+      <div class="section-num">Lampiran</div>
+      <h2>Lampiran L — Glosarium Kerja</h2>
+    </div>
+    <div class="appendix-header">
+      <div class="appendix-badge">L</div>
+      <div class="appendix-title">Glosarium</div>
+    </div>
+    <p>Glosarium berikut merupakan definisi kerja untuk menjaga konsistensi pembahasan. Definisi final harus diselaraskan dengan istilah yang digunakan dalam dokumen resmi GPIB.</p>
+    <table class="data-table">
+      <thead><tr><th>Istilah</th><th>Pengertian Kerja</th></tr></thead>
+      <tbody>
+        <tr><td>Blueprint Induk</td><td>Kerangka strategis jangka panjang bagi keseluruhan sistem Kependetaan</td></tr>
+        <tr><td>Formasi</td><td>Proses pembentukan spiritual, karakter, pengetahuan, dan keterampilan</td></tr>
+        <tr><td>Pembinaan</td><td>Dukungan pertumbuhan berkelanjutan sepanjang kehidupan pelayanan</td></tr>
+        <tr><td>Penugasan</td><td>Proses penempatan dan pengembangan tanggung jawab pelayanan</td></tr>
+        <tr><td>Evaluasi</td><td>Pengumpulan dan penelaahan bukti untuk pembelajaran & perbaikan</td></tr>
+        <tr><td>Pemulihan</td><td>Proses pemulihan yang adil dan sesuai ketentuan gerejawi</td></tr>
+        <tr><td>Emeritus</td><td>Tahap kehidupan Kependetaan purnatugas</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ============ CLOSING ============ -->
+  <section class="closing">
+    <h2>Penutup</h2>
+    <p>
+      <strong>Dari Kerangka Strategis Menjadi Sistem yang Hidup</strong>
+    </p>
+    <p>
+      Blueprint Induk Sistem Kependetaan GPIB menempatkan Kependetaan sebagai perjalanan panggilan 
+      yang berkelanjutan, mulai dari persiapan, vikariat, penahbisan, pelayanan, pengembangan 
+      kepemimpinan, hingga emeritasi.
+    </p>
+    <p>
+      Pengembangan sistem harus menjaga <em>mutu, integritas, keberlanjutan, dan relevansi</em> 
+      tanpa kehilangan identitas teologis dan eklesiologis gereja. Keberhasilan tidak diukur dari 
+      banyaknya dokumen yang diterbitkan, melainkan dari konsistensi antara keyakinan, kebijakan, 
+      praktik, pengalaman pelayanan, dan kemampuan gereja belajar.
+    </p>
+    <p>
+      Dokumen ini disiapkan sebagai bahan pengembangan dan pembahasan. Langkah berikutnya adalah 
+      membentuk proses validasi lintas bidang, memeriksa seluruh rujukan resmi, menetapkan prioritas 
+      fase pertama, menyusun dokumen turunan prioritas, dan melakukan uji implementasi sebelum 
+      penerapan lebih luas.
+    </p>
+    <div class="closing-sig">
+      Soli Deo Gloria &nbsp;·&nbsp; GPIB &nbsp;·&nbsp; 2026 — 2047
+    </div>
+  </section>
+
+</div>
+
+<script>
+  // Smooth scroll for TOC
+  document.querySelectorAll('.toc-item').forEach(link => {
+    link.addEventListener('click', function(e) {
+      e.preventDefault();
+      const target = document.querySelector(this.getAttribute('href'));
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
