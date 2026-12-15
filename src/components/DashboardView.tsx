@@ -112,7 +112,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
             className="inline-flex items-center gap-2 rounded-lg bg-[#1E3A8A] px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#172554] whitespace-nowrap shrink-0"
           >
             <Plus className="h-4 w-4" aria-hidden="true" />
-            Buat Form Kelompok
+            Tambah Materi
           </button>
         </div>
       </section>
@@ -123,7 +123,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
         className="grid grid-cols-2 divide-y divide-slate-200 border-b border-slate-200 py-5 sm:grid-cols-4 sm:divide-x sm:divide-y-0"
       >
         <div className="px-4 py-2 first:pl-0">
-          <p className="text-xs font-medium text-slate-500">Total Form Kelompok</p>
+          <p className="text-xs font-medium text-slate-500">Total Materi Kelompok</p>
           <p className="mt-1 font-mono text-2xl font-semibold text-slate-900 tabular-nums">
             {stats.total}
           </p>
@@ -234,10 +234,10 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
           <div className="flex flex-col items-center justify-center px-6 py-16 text-center">
             <FileText className="h-10 w-10 text-slate-300" aria-hidden="true" />
             <h2 className="mt-4 font-display text-lg font-semibold text-slate-900">
-              Belum ada form yang cocok
+              Belum ada materi yang cocok
             </h2>
             <p className="mt-1 max-w-md text-sm text-slate-500">
-              Ubah kata kunci pencarian atau filter, atau mulai form kerja kelompok baru untuk
+              Ubah kata kunci pencarian atau filter, atau mulai materi kerja kelompok baru untuk
               materi bina GPIB.
             </p>
             <button
@@ -246,7 +246,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
               className="mt-5 inline-flex items-center gap-2 rounded-lg bg-[#1E3A8A] px-4 py-2 text-sm font-medium text-white hover:bg-[#172554]"
             >
               <Plus className="h-4 w-4" aria-hidden="true" />
-              Buat Form Pertama
+              Buat Materi Pertama
             </button>
           </div>
         ) : (

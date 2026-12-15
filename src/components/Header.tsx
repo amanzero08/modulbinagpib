@@ -102,8 +102,8 @@ export const Header: React.FC<HeaderProps> = ({
                 className="inline-flex items-center gap-1.5 rounded-lg bg-[#1E3A8A] px-3 py-2 text-xs font-medium text-white transition-colors hover:bg-[#172554] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-900 whitespace-nowrap shrink-0 sm:gap-2 sm:px-4 sm:text-sm"
               >
                 <Plus className="h-3.5 w-3.5 sm:h-4 sm:w-4" aria-hidden="true" />
-                <span className="sm:hidden">Buat Baru</span>
-                <span className="hidden sm:inline">Buat Form Baru</span>
+                <span className="sm:hidden">Buat Materi</span>
+                <span className="hidden sm:inline">Buat Materi</span>
               </button>
             )}
           </div>

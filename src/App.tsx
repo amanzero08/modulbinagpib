@@ -125,7 +125,7 @@ export default function App() {
       const created = json.data as WorkshopForm;
       setForms((prev) => [created, ...prev]);
       navigateTo(`/form/${created.id}`, created.id);
-      notify('Form kerja kelompok baru telah dibuat.', 'success');
+      notify('Materi kerja kelompok baru telah dibuat.', 'success');
     } catch {
       const localNew = createBlankForm();
       setForms((prev) => [localNew, ...prev]);
