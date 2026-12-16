@@ -94,7 +94,7 @@ export const Langkah2Form: React.FC<Langkah2FormProps> = ({
             : null;
           return (
             <div key={key} className="space-y-3 py-5 first:pt-0 last:pb-0">
-              <div className="flex items-baseline justify-between gap-4">
+              <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
                 <label htmlFor={`select-${key}`} className="text-sm font-semibold text-ink">
                   {label} {required && <span className="text-danger">*</span>}
                 </label>
@@ -145,7 +145,7 @@ export const Langkah2Form: React.FC<Langkah2FormProps> = ({
       {/* Interactive Kamus Karakter Kristus Browser (Hover / Click Preview) */}
       <section
         aria-labelledby="kamus-karakter-heading"
-        className="rounded-lg border border-line bg-surface-muted p-5 space-y-4"
+        className="space-y-4 rounded-lg border border-line bg-surface-muted p-4 sm:p-5"
       >
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-2">
@@ -198,7 +198,7 @@ export const Langkah2Form: React.FC<Langkah2FormProps> = ({
           </div>
         )}
 
-        <div className="grid max-h-56 grid-cols-2 gap-1.5 overflow-y-auto pr-1 sm:grid-cols-3">
+        <div className="grid max-h-64 grid-cols-1 gap-1.5 overflow-y-auto pr-1 min-[400px]:grid-cols-2 sm:max-h-56 sm:grid-cols-3">
           {filteredKamus.map((k) => {
             const isPicked = selectedIds.includes(k.id);
             const isFocused = activePreview?.id === k.id;

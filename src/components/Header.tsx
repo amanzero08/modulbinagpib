@@ -23,17 +23,17 @@ export const Header: React.FC<HeaderProps> = ({
 
   return (
     <>
-      <header className="sticky top-0 z-30 border-b border-line bg-surface/90 shadow-xs backdrop-blur-md">
-        <div className="mx-auto flex h-16 max-w-app items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+      <header className="safe-top sticky top-0 z-30 border-b border-line bg-surface/90 shadow-xs backdrop-blur-md">
+        <div className="mx-auto flex h-14 max-w-app items-center justify-between gap-3 px-4 sm:h-16 sm:gap-4 sm:px-6 lg:px-8">
           {/* Zone 1: Brand lockup */}
           <button
             type="button"
             onClick={onGoDashboard}
-            className="group flex min-w-0 shrink-0 items-center gap-3 rounded-lg text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
+            className="group flex min-h-11 min-w-0 shrink-0 items-center gap-2.5 rounded-xl text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand sm:gap-3"
           >
             <svg
               aria-hidden="true"
-              className="h-9 w-9 shrink-0 transition-transform duration-300 group-hover:-rotate-3"
+              className="h-8 w-8 shrink-0 transition-transform duration-300 group-hover:-rotate-3 sm:h-9 sm:w-9"
               viewBox="0 0 64 64"
               fill="none"
             >
@@ -53,7 +53,7 @@ export const Header: React.FC<HeaderProps> = ({
               <circle cx="32" cy="27" r="3.5" fill={COLORS.accent} />
             </svg>
             <span className="min-w-0">
-              <span className="block font-display text-lg leading-tight font-semibold tracking-tight text-ink whitespace-nowrap">
+              <span className="block font-display text-[17px] leading-tight font-semibold tracking-tight text-ink whitespace-nowrap sm:text-lg">
                 Modul Bina GPIB
               </span>
               <span className="hidden text-nano font-medium tracking-widest text-faint uppercase sm:block">
@@ -95,9 +95,9 @@ export const Header: React.FC<HeaderProps> = ({
               <button
                 type="button"
                 onClick={onCreateNew}
-                className="btn-primary px-3 py-2 text-xs sm:px-4 sm:text-sm"
+                className="btn-primary hidden px-4 py-2 text-sm sm:inline-flex"
               >
-                <Plus className="h-3.5 w-3.5 sm:h-4 sm:w-4" aria-hidden="true" />
+                <Plus className="h-4 w-4" aria-hidden="true" />
                 Buat Materi
               </button>
             )}
@@ -110,9 +110,10 @@ export const Header: React.FC<HeaderProps> = ({
           role="dialog"
           aria-modal="true"
           aria-labelledby="ios-install-title"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-overlay p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-end justify-center bg-overlay p-0 backdrop-blur-sm sm:items-center sm:p-4"
         >
-          <div className="w-full max-w-sm rounded-2xl border border-line bg-surface p-6 shadow-xl">
+          <div className="pb-safe-bar w-full max-w-sm rounded-t-3xl border border-line bg-surface p-5 shadow-xl sm:rounded-2xl sm:p-6">
+            <div className="mx-auto mb-4 h-1.5 w-10 rounded-full bg-line-strong sm:hidden" />
             <div className="flex items-start justify-between gap-4">
               <h3 id="ios-install-title" className="font-display text-xl font-semibold text-ink">
                 Pasang di iPhone / iPad
@@ -153,7 +154,7 @@ export const OfflineIndicator: React.FC<{ pendingSync?: boolean }> = ({ pendingS
   return (
     <div
       role="status"
-      className="fixed bottom-20 left-4 z-40 flex items-center gap-2 rounded-xl border border-warning-line-strong bg-warning-soft px-4 py-2.5 text-xs font-medium text-warning-ink shadow-md"
+      className="fixed left-3 right-3 bottom-[calc(5.25rem+env(safe-area-inset-bottom))] z-40 flex items-center gap-2 rounded-2xl border border-warning-line-strong bg-warning-soft px-4 py-3 text-xs font-medium text-warning-ink shadow-md sm:right-auto sm:bottom-20 sm:rounded-xl sm:py-2.5"
     >
       <WifiOff className="h-4 w-4 text-warning-strong" aria-hidden="true" />
       {!isOnline

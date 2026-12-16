@@ -8,6 +8,7 @@ import {
   Plus,
   Search,
   Trash2,
+  Users,
 } from 'lucide-react';
 import { computeCompletionPercent, runStructuralCrosscheck } from '../lib/form-logic.ts';
 import { downloadFormJson } from '../lib/json-export.ts';
@@ -99,17 +100,24 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
   }, [forms, deferredSearch, jalurFilter, statusFilter]);
 
   return (
-    <main className="mx-auto max-w-app px-4 py-8 sm:px-6 lg:px-8">
+    <main className="mx-auto max-w-app px-4 py-5 pb-24 sm:px-6 sm:py-8 sm:pb-8 lg:px-8">
       {/* Institutional Hero Header */}
-      <section className="flex flex-col justify-between gap-6 rounded-2xl border border-brand-line/70 bg-gradient-to-br from-surface via-surface to-brand-soft/70 p-6 shadow-xs sm:p-8 lg:flex-row lg:items-end">
+      <section className="flex flex-col justify-between gap-4 rounded-2xl border border-brand-line/70 bg-gradient-to-br from-surface via-surface to-brand-soft/70 p-4 shadow-xs sm:gap-6 sm:p-8 lg:flex-row lg:items-end">
         <div className="max-w-3xl">
-          <p className="inline-flex items-center gap-2 rounded-full border border-brand-line bg-surface px-3 py-1 text-micro font-semibold text-brand">
-            Departemen PPSDI-PPK · Bidang IV Majelis Sinode GPIB · PKUPPG III (2026–2046)
+          <p className="inline-flex max-w-full items-start gap-2 rounded-xl border border-brand-line bg-surface px-2.5 py-1 text-[10px] leading-snug font-semibold text-brand sm:items-center sm:rounded-full sm:px-3 sm:text-micro">
+            <span className="sm:hidden">PPSDI-PPK GPIB · PKUPPG III (2026–2046)</span>
+            <span className="hidden sm:inline">
+              Departemen PPSDI-PPK · Bidang IV Majelis Sinode GPIB · PKUPPG III (2026–2046)
+            </span>
           </p>
-          <h1 className="mt-3 font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl">
+          <h1 className="mt-3 font-display text-[26px] leading-tight font-bold tracking-tight text-ink sm:text-4xl">
             Lokakarya Kolaboratif Modul–Materi Bina GPIB
           </h1>
-          <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-body">
+          <p className="mt-2.5 max-w-2xl text-sm leading-relaxed text-body sm:hidden">
+            Ruang kerja kelompok untuk merancang Modul–Materi Bina GPIB secara kolaboratif dengan
+            Asisten AI, ekspor PDF/JSON, dan akses offline.
+          </p>
+          <p className="mt-3 hidden max-w-2xl text-[15px] leading-relaxed text-body sm:block">
             Ruang kerja digital kelompok untuk merancang keterkaitan Kemampuan Utama, Karakter
             Kristus, Perilaku Kunci, Tujuan Instruksional Khusus (TIK), hingga usulan Tim Penulis
             secara real-time dengan dukungan Asisten AI dan penyimpanan Supabase Cloud.
@@ -121,10 +129,10 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
             <button
               type="button"
               onClick={() => void install()}
-              className="btn-secondary px-4 py-2.5"
+              className="btn-secondary w-full px-4 py-2.5 sm:w-auto"
             >
               <Download className="h-4 w-4 text-brand" aria-hidden="true" />
-              Pasang Aplikasi Desktop
+              Pasang Aplikasi
             </button>
           )}
         </div>
@@ -133,36 +141,36 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
       {/* 4-Column KPI Cards */}
       <section
         aria-label="Ringkasan progres lokakarya"
-        className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4"
+        className="mt-4 grid grid-cols-2 gap-2.5 sm:mt-6 sm:grid-cols-4 sm:gap-4"
       >
-        <div className="card-panel p-4">
-          <p className="text-xs font-medium text-faint">Total Materi Kelompok</p>
-          <p className="mt-1.5 font-mono text-2xl font-bold text-ink tabular-nums">
+        <div className="card-panel p-3.5 sm:p-4">
+          <p className="text-[11px] font-medium text-faint sm:text-xs">Total Materi Kelompok</p>
+          <p className="mt-1 font-mono text-xl font-bold text-ink tabular-nums sm:mt-1.5 sm:text-2xl">
             {stats.total}
           </p>
         </div>
-        <div className="card-panel p-4">
-          <p className="text-xs font-medium text-faint">Draft Aktif</p>
-          <p className="mt-1.5 font-mono text-2xl font-bold text-warning-strong tabular-nums">
+        <div className="card-panel p-3.5 sm:p-4">
+          <p className="text-[11px] font-medium text-faint sm:text-xs">Draft Aktif</p>
+          <p className="mt-1 font-mono text-xl font-bold text-warning-strong tabular-nums sm:mt-1.5 sm:text-2xl">
             {stats.draft}
           </p>
         </div>
-        <div className="card-panel p-4">
-          <p className="text-xs font-medium text-faint">Telah Disubmit</p>
-          <p className="mt-1.5 font-mono text-2xl font-bold text-success-strong tabular-nums">
+        <div className="card-panel p-3.5 sm:p-4">
+          <p className="text-[11px] font-medium text-faint sm:text-xs">Telah Disubmit</p>
+          <p className="mt-1 font-mono text-xl font-bold text-success-strong tabular-nums sm:mt-1.5 sm:text-2xl">
             {stats.submitted}
           </p>
         </div>
-        <div className="card-panel p-4">
-          <p className="text-xs font-medium text-faint">Rata-rata Konsistensi</p>
-          <p className="mt-1.5 font-mono text-2xl font-bold text-brand tabular-nums">
+        <div className="card-panel p-3.5 sm:p-4">
+          <p className="text-[11px] font-medium text-faint sm:text-xs">Rata-rata Konsistensi</p>
+          <p className="mt-1 font-mono text-xl font-bold text-brand tabular-nums sm:mt-1.5 sm:text-2xl">
             {stats.avgScore}%
           </p>
         </div>
       </section>
 
       {/* Filter & Search Toolbar */}
-      <section className="mt-6 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+      <section className="mt-4 flex flex-col gap-3 sm:mt-6 sm:gap-4 lg:flex-row lg:items-center lg:justify-between">
         <div className="relative w-full max-w-md">
           <Search
             className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-subtle"
@@ -174,15 +182,15 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Cari kode modul (F4), nama materi, atau anggota tim..."
-            className="field py-2 pl-9 pr-3"
+            className="field py-2.5 pl-9 pr-3 sm:py-2"
           />
         </div>
 
-        <div className="flex flex-wrap items-center gap-3">
+        <div className="flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
           <div
             role="group"
             aria-label="Filter jalur materi"
-            className="flex items-center gap-1 rounded-md bg-surface-sunken p-1"
+            className="scrollbar-none flex w-full items-center gap-1 overflow-x-auto rounded-xl bg-surface-sunken p-1 sm:w-auto sm:rounded-md"
           >
             {JALUR_OPTIONS.map((jalur) => (
               <button
@@ -203,7 +211,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
           <div
             role="group"
             aria-label="Filter status pengajuan"
-            className="flex items-center gap-1 rounded-md bg-surface-sunken p-1"
+            className="scrollbar-none flex w-full items-center gap-1 overflow-x-auto rounded-xl bg-surface-sunken p-1 sm:w-auto sm:rounded-md"
           >
             {(
               [
@@ -229,17 +237,17 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
         </div>
       </section>
 
-      {/* Form List Table (Desktop-First High Density) */}
-      <section className="mt-6 overflow-hidden rounded-lg border border-line bg-surface">
+      {/* Form List — mobile cards + desktop table */}
+      <section className="mt-4 overflow-hidden rounded-2xl border border-line bg-surface sm:mt-6 lg:rounded-lg">
         {loading ? (
-          <div className="divide-y divide-line p-6">
+          <div className="divide-y divide-line p-4 sm:p-6">
             {[1, 2, 3].map((row) => (
-              <div key={row} className="flex items-center justify-between py-4 animate-pulse">
-                <div className="space-y-2">
-                  <div className="h-4 w-56 rounded bg-skeleton" />
-                  <div className="h-3 w-80 rounded bg-surface-sunken" />
+              <div key={row} className="flex items-center justify-between gap-4 py-4 animate-pulse">
+                <div className="min-w-0 flex-1 space-y-2">
+                  <div className="h-4 w-40 rounded bg-skeleton sm:w-56" />
+                  <div className="h-3 w-full max-w-[220px] rounded bg-surface-sunken sm:w-80" />
                 </div>
-                <div className="h-8 w-28 rounded bg-skeleton" />
+                <div className="hidden h-8 w-28 rounded bg-skeleton sm:block" />
               </div>
             ))}
           </div>
@@ -263,7 +271,216 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
             </button>
           </div>
         ) : (
-          <div className="overflow-x-auto">
+          <>
+            {/* Mobile-native card list */}
+            <div className="divide-y divide-line lg:hidden">
+              {filteredForms.map((form) => {
+                const derived = derivedByForm.get(form.id);
+                const progress = derived?.progress ?? computeCompletionPercent(form);
+                const crosscheck =
+                  derived?.crosscheck ?? form.lastCrosscheck ?? runStructuralCrosscheck(form);
+                const activeMembers =
+                  derived?.activeMembers ?? form.anggotaTim.filter((m) => m.nama.trim());
+                const isSubmitted = form.step5.status === 'submitted';
+                const score = crosscheck.overallScore;
+
+                return (
+                  <article key={form.id} className="p-4">
+                    <div className="flex items-start justify-between gap-3">
+                      <button
+                        type="button"
+                        onClick={() => onOpenForm(form.id)}
+                        className="min-w-0 flex-1 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+                      >
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          <span className="rounded-md bg-brand-soft px-2 py-0.5 font-mono text-[11px] font-bold tracking-wide text-brand">
+                            {form.kode || 'TANPA KODE'}
+                          </span>
+                          <span className="text-[11px] font-medium text-faint">{form.jalur}</span>
+                          {form.status === 'Dihapus' && (
+                            <span className="rounded-full bg-danger-soft px-2 py-0.5 text-[10px] font-semibold text-danger-strong">
+                              Dihapus
+                            </span>
+                          )}
+                        </div>
+                        <h2 className="mt-2 font-display text-[19px] leading-snug font-semibold tracking-tight text-ink">
+                          {form.namaMateri || 'Materi Belum Diberi Nama'}
+                        </h2>
+                        <p className="mt-1 text-[11px] text-faint">
+                          Diperbarui{' '}
+                          {new Date(form.updatedAt).toLocaleDateString('id-ID', {
+                            day: '2-digit',
+                            month: 'short',
+                            year: 'numeric',
+                            hour: '2-digit',
+                            minute: '2-digit',
+                          })}
+                        </p>
+                      </button>
+                      <span
+                        className={`badge shrink-0 ${isSubmitted ? 'badge-success' : 'badge-warning'}`}
+                      >
+                        {isSubmitted ? 'Submitted' : 'Draft'}
+                      </span>
+                    </div>
+
+                    <div className="mt-3 flex items-center gap-2 text-xs text-muted">
+                      <Users className="h-3.5 w-3.5 shrink-0 text-subtle" aria-hidden="true" />
+                      {activeMembers.length > 0 ? (
+                        <span className="min-w-0 truncate">
+                          <span className="font-medium text-ink-soft">
+                            {activeMembers[0].nama}
+                            {activeMembers.length > 1
+                              ? ` +${activeMembers.length - 1} lainnya`
+                              : ''}
+                          </span>
+                          {activeMembers[0].jemaat ? (
+                            <span className="text-faint"> · {activeMembers[0].jemaat}</span>
+                          ) : null}
+                        </span>
+                      ) : (
+                        <span className="text-subtle">Belum ada anggota tim</span>
+                      )}
+                    </div>
+
+                    <div className="mt-3 grid grid-cols-2 gap-2">
+                      <div className="rounded-xl border border-line bg-surface-muted/60 px-3 py-2.5">
+                        <div className="flex items-baseline justify-between gap-2">
+                          <span className="text-[10px] font-semibold tracking-wider text-faint uppercase">
+                            Progres
+                          </span>
+                          <span className="font-mono text-xs font-semibold text-ink tabular-nums">
+                            {progress}%
+                          </span>
+                        </div>
+                        <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-surface-sunken">
+                          <div
+                            className="h-full rounded-full bg-brand transition-[width] duration-500"
+                            style={{ width: `${progress}%` }}
+                          />
+                        </div>
+                      </div>
+
+                      <div className="rounded-xl border border-line bg-surface-muted/60 px-3 py-2.5">
+                        <div className="flex items-baseline justify-between gap-2">
+                          <span className="text-[10px] font-semibold tracking-wider text-faint uppercase">
+                            Konsistensi
+                          </span>
+                          <span
+                            className={`font-mono text-xs font-semibold tabular-nums ${
+                              score >= 80
+                                ? 'text-success-strong'
+                                : score >= 60
+                                ? 'text-warning-strong'
+                                : 'text-danger-strong'
+                            }`}
+                          >
+                            {score}%
+                          </span>
+                        </div>
+                        <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-surface-sunken">
+                          <div
+                            className={`h-full rounded-full ${
+                              score >= 80
+                                ? 'bg-success'
+                                : score >= 60
+                                ? 'bg-warning-fill'
+                                : 'bg-danger'
+                            }`}
+                            style={{ width: `${score}%` }}
+                          />
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="mt-3 flex items-center gap-1.5">
+                      <button
+                        type="button"
+                        onClick={() => onOpenForm(form.id)}
+                        className="btn-primary min-h-10 flex-1 px-3 text-xs active:scale-[0.98]"
+                      >
+                        Buka
+                        <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                      </button>
+
+                      <button
+                        type="button"
+                        aria-label={`Unduh PDF untuk ${form.kode || form.namaMateri}`}
+                        title="Unduh PDF"
+                        onClick={() => {
+                          void import('../lib/pdf-export.ts').then((mod) =>
+                            mod.downloadFormPdf(form)
+                          );
+                        }}
+                        className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-line bg-surface text-faint transition-colors active:bg-surface-sunken"
+                      >
+                        <FileDown className="h-4 w-4" />
+                      </button>
+
+                      <button
+                        type="button"
+                        aria-label={`Ekspor JSON untuk ${form.kode || form.namaMateri}`}
+                        title="Ekspor JSON"
+                        onClick={() => downloadFormJson(form)}
+                        className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-line bg-surface text-faint transition-colors active:bg-surface-sunken"
+                      >
+                        <Download className="h-4 w-4" />
+                      </button>
+
+                      <button
+                        type="button"
+                        aria-label={`Duplikat form ${form.kode || form.namaMateri}`}
+                        title="Duplikat Form"
+                        onClick={() => onDuplicateForm(form)}
+                        className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-line bg-surface text-faint transition-colors active:bg-surface-sunken"
+                      >
+                        <Copy className="h-4 w-4" />
+                      </button>
+
+                      <button
+                        type="button"
+                        aria-label={`Hapus form ${form.kode || form.namaMateri}`}
+                        title="Hapus Form"
+                        onClick={() =>
+                          setPendingDeleteId(pendingDeleteId === form.id ? null : form.id)
+                        }
+                        className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-line bg-surface text-subtle transition-colors active:bg-danger-soft active:text-danger-strong"
+                      >
+                        <Trash2 className="h-4 w-4" />
+                      </button>
+                    </div>
+
+                    {pendingDeleteId === form.id && (
+                      <div className="mt-2.5 flex items-center justify-between gap-2 rounded-xl border border-danger-line bg-danger-soft px-3 py-2.5 text-xs text-danger-ink">
+                        <span className="font-medium">Hapus materi ini?</span>
+                        <div className="flex shrink-0 items-center gap-1.5">
+                          <button
+                            type="button"
+                            onClick={() => {
+                              onDeleteForm(form.id);
+                              setPendingDeleteId(null);
+                            }}
+                            className="rounded-lg bg-danger px-3 py-1.5 font-semibold text-white active:scale-95"
+                          >
+                            Hapus
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => setPendingDeleteId(null)}
+                            className="rounded-lg border border-line bg-surface px-3 py-1.5 font-medium text-muted active:scale-95"
+                          >
+                            Batal
+                          </button>
+                        </div>
+                      </div>
+                    )}
+                  </article>
+                );
+              })}
+            </div>
+
+            {/* Desktop table */}
+            <div className="hidden overflow-x-auto lg:block">
             <table className="w-full border-collapse text-left text-sm">
               <thead>
                 <tr className="border-b border-line bg-surface-muted text-micro font-semibold tracking-wider text-faint uppercase">
@@ -457,9 +674,20 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                 })}
               </tbody>
             </table>
-          </div>
+            </div>
+          </>
         )}
       </section>
+
+      {/* Mobile-native extended FAB */}
+      <button
+        type="button"
+        onClick={onCreateNew}
+        className="fixed right-4 bottom-[calc(1.25rem+env(safe-area-inset-bottom))] z-30 inline-flex items-center gap-2 rounded-2xl bg-brand px-4 py-3.5 text-sm font-semibold text-surface shadow-lg shadow-brand/25 transition-transform active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand sm:hidden"
+      >
+        <Plus className="h-5 w-5" aria-hidden="true" />
+        Buat Materi
+      </button>
     </main>
   );
 };

@@ -80,10 +80,10 @@ export const AiAssistantPanel: React.FC<AiAssistantPanelProps> = ({
   return (
     <aside
       aria-label="Panel Asisten AI dan Crosscheck Konsistensi"
-      className="space-y-6 lg:sticky lg:top-24"
+      className="space-y-4 sm:space-y-6 lg:sticky lg:top-24"
     >
       {/* Recommendations Card */}
-      <section className="ai-panel p-5">
+      <section className="ai-panel p-4 sm:p-5">
         <div className="flex items-start justify-between gap-3 border-b border-brand-line/70 pb-3.5">
           <div>
             <p className="inline-flex items-center gap-1.5 text-micro font-semibold uppercase tracking-wider text-brand">
@@ -214,7 +214,7 @@ export const AiAssistantPanel: React.FC<AiAssistantPanelProps> = ({
       </section>
 
       {/* Crosscheck Konsistensi Card */}
-      <section className="rounded-lg border border-line bg-surface p-5">
+      <section className="rounded-lg border border-line bg-surface p-4 sm:p-5">
         <div className="flex items-start justify-between gap-3 border-b border-line pb-3.5">
           <div>
             <p className="text-xs font-medium text-faint">

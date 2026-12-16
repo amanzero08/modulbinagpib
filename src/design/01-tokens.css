@@ -99,3 +99,22 @@
   --color-danger-line: #eccfcb;
   --color-danger-line-strong: #dda8a2;
 }
+
+/*
+ * Runtime CSS variables for hand-written CSS (base elements, scrollbars,
+ * custom motion and layout rules). Tailwind inlines theme values into
+ * generated utilities, so raw `var(--…)` references in plain CSS need
+ * these declarations. Keep values in sync with the @theme block above.
+ */
+:root {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-serif: "Newsreader", ui-serif, Georgia, Cambria, "Times New Roman", serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --color-brand: #1e3a5f;
+  --color-surface-muted: #f6f4ef;
+  --color-ink: #1a2230;
+  --color-line-strong: #cfc9be;
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --radius-lg: 0.75rem;
+  --spacing: 0.25rem;
+}

@@ -7,7 +7,10 @@ import {
   CloudOff,
   Loader2,
   Save,
+  Share2,
+  Sparkles,
   Users,
+  X,
 } from 'lucide-react';
 import { useOnlineStatus } from '../hooks/useOnlineStatus.ts';
 import { useRealtimeForm } from '../hooks/useRealtimeForm.ts';
@@ -64,6 +67,7 @@ interface FormWorkspaceProps {
   onSavedForm: (saved: WorkshopForm) => void;
   onNotify: (message: string, variant?: 'success' | 'info' | 'error') => void;
   onBackToDashboard: () => void;
+  onShareLink?: () => void;
 }
 
 const LOCAL_DRAFT_PREFIX = 'gpib-form-draft:';
@@ -74,9 +78,11 @@ export const FormWorkspace: React.FC<FormWorkspaceProps> = ({
   onSavedForm,
   onNotify,
   onBackToDashboard,
+  onShareLink,
 }) => {
   const [form, setForm] = useState<WorkshopForm>(initialForm);
   const [currentStep, setCurrentStep] = useState<number>(0);
+  const [aiSheetOpen, setAiSheetOpen] = useState(false);
   const [validationErrors, setValidationErrors] = useState<
     Array<{ field: string; message: string }>
   >([]);
@@ -197,6 +203,21 @@ export const FormWorkspace: React.FC<FormWorkspaceProps> = ({
     },
     [clientId, onNotify, onSavedForm]
   );
+
+  // Lock page scroll & allow Escape to close the mobile AI bottom sheet.
+  useEffect(() => {
+    if (!aiSheetOpen) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setAiSheetOpen(false);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [aiSheetOpen]);
 
   // Auto-save every 5 seconds when dirty
   useEffect(() => {
@@ -523,10 +544,111 @@ export const FormWorkspace: React.FC<FormWorkspaceProps> = ({
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [currentStep, goToStep, persistForm]);
 
+  const savedTimeLabel = new Date(lastSavedAt).toLocaleTimeString('id-ID', {
+    hour: '2-digit',
+    minute: '2-digit',
+  });
+
+  const renderAiAssistant = () => (
+    <AiAssistantPanel
+      currentStep={currentStep}
+      recommendations={recommendationsByStep[currentStep] ?? []}
+      loadingRecommendations={loadingRec}
+      recommendationError={recError}
+      selectedIdsForStep={selectedIdsForStep}
+      onFetchRecommendations={() => void handleFetchRecommendations()}
+      onApplyRecommendation={handleApplyRecommendation}
+      crosscheck={activeCrosscheck}
+      loadingCrosscheck={loadingCrosscheck}
+      crosscheckError={crosscheckError}
+      onRunAiCrosscheck={() => void handleRunAiCrosscheck()}
+      hasEnrichedContext={Boolean(
+        form.deskripsiSingkat?.trim() || form.tujuanUmum?.trim()
+      )}
+    />
+  );
+
   return (
     <div className="app-shell flex flex-col">
+      {/* Mobile-native app bar (replaces global header on mobile form view) */}
+      <div className="safe-top sticky top-0 z-30 border-b border-line bg-surface/90 backdrop-blur-md lg:hidden">
+        <div className="flex h-14 items-center gap-1 px-2">
+          <button
+            type="button"
+            onClick={onBackToDashboard}
+            aria-label="Kembali ke daftar materi"
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-ink transition-colors active:bg-surface-sunken focus-visible:outline-2 focus-visible:outline-brand"
+          >
+            <ArrowLeft className="h-5 w-5" aria-hidden="true" />
+          </button>
+
+          <div className="min-w-0 flex-1 px-1">
+            <div className="flex items-center gap-1.5">
+              <span className="rounded-md bg-brand-soft px-1.5 py-0.5 font-mono text-[10px] font-bold tracking-wide text-brand">
+                {form.kode || 'BARU'}
+              </span>
+              <span
+                className={`badge ${
+                  form.step5.status === 'submitted' ? 'badge-success' : 'badge-warning'
+                }`}
+              >
+                {form.step5.status === 'submitted' ? 'Submitted' : 'Draft'}
+              </span>
+              <span className="truncate text-[11px] text-faint">{form.jalur}</span>
+            </div>
+            <p className="truncate font-display text-[15px] leading-tight font-semibold text-ink">
+              {form.namaMateri || 'Materi Baru'}
+            </p>
+          </div>
+
+          {onShareLink && (
+            <button
+              type="button"
+              onClick={onShareLink}
+              aria-label="Bagikan tautan kolaborasi"
+              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-muted transition-colors active:bg-surface-sunken focus-visible:outline-2 focus-visible:outline-brand"
+            >
+              <Share2 className="h-[18px] w-[18px]" aria-hidden="true" />
+            </button>
+          )}
+        </div>
+
+        <div className="flex items-center justify-between gap-2 px-4 pb-2 text-[11px] text-faint">
+          <span className="inline-flex min-w-0 items-center gap-1.5 font-medium">
+            {saveState === 'saving' && (
+              <>
+                <Loader2 className="h-3 w-3 animate-spin text-brand" aria-hidden="true" />
+                Menyimpan...
+              </>
+            )}
+            {saveState === 'saved' && (
+              <>
+                <Check className="h-3 w-3 text-success-strong" aria-hidden="true" />
+                Tersimpan {savedTimeLabel}
+              </>
+            )}
+            {saveState === 'dirty' && (
+              <>
+                <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-warning" />
+                Perubahan belum disimpan
+              </>
+            )}
+            {saveState === 'offline' && (
+              <>
+                <CloudOff className="h-3 w-3 text-warning-strong" aria-hidden="true" />
+                Tersimpan lokal (Offline)
+              </>
+            )}
+          </span>
+          <span className="inline-flex shrink-0 items-center gap-1 tabular-nums">
+            <Users className="h-3 w-3 text-subtle" aria-hidden="true" />
+            {activeUsers} kolaborator
+          </span>
+        </div>
+      </div>
+
       {/* Context bar: form identity, status, collaboration & save state */}
-      <div className="border-b border-line bg-surface/70">
+      <div className="hidden border-b border-line bg-surface/70 lg:block">
         <div className="mx-auto flex max-w-app flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-3 text-xs text-muted sm:px-6 lg:px-8">
           <div className="flex min-w-0 flex-wrap items-center gap-x-2.5 gap-y-1.5">
             <button
@@ -611,7 +733,7 @@ export const FormWorkspace: React.FC<FormWorkspaceProps> = ({
       />
 
       {/* Main 65 / 35 Desktop Grid */}
-      <main className="mx-auto w-full max-w-app flex-1 px-4 py-7 sm:px-6 sm:py-8 lg:px-8">
+      <main className="mx-auto w-full max-w-app flex-1 px-3 py-4 pb-20 sm:px-6 sm:py-8 sm:pb-8 lg:px-8">
         {validationErrors.length > 0 && (
           <div
             role="alert"
@@ -634,7 +756,7 @@ export const FormWorkspace: React.FC<FormWorkspaceProps> = ({
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start lg:gap-8">
           {/* Form Area: 65% (8 of 12 cols) */}
           <div className="lg:col-span-8">
-            <div className="card-elevated p-6 sm:p-8">
+            <div className="card-elevated p-4 sm:p-8">
               <Suspense fallback={<StepLoadingFallback />}>
                 {currentStep === 0 && (
                   <Bagian0Form
@@ -686,35 +808,66 @@ export const FormWorkspace: React.FC<FormWorkspaceProps> = ({
           </div>
 
           {/* AI Assistant Panel: 35% (4 of 12 cols) */}
-          <div className="lg:col-span-4">
-            <AiAssistantPanel
-              currentStep={currentStep}
-              recommendations={recommendationsByStep[currentStep] ?? []}
-              loadingRecommendations={loadingRec}
-              recommendationError={recError}
-              selectedIdsForStep={selectedIdsForStep}
-              onFetchRecommendations={() => void handleFetchRecommendations()}
-              onApplyRecommendation={handleApplyRecommendation}
-              crosscheck={activeCrosscheck}
-              loadingCrosscheck={loadingCrosscheck}
-              crosscheckError={crosscheckError}
-              onRunAiCrosscheck={() => void handleRunAiCrosscheck()}
-              hasEnrichedContext={Boolean(
-                form.deskripsiSingkat?.trim() || form.tujuanUmum?.trim()
-              )}
-            />
+          <div className="hidden lg:col-span-4 lg:block">
+            {renderAiAssistant()}
           </div>
         </div>
       </main>
 
+      {/* Mobile AI Floating Action Button + Bottom Sheet */}
+      <button
+        type="button"
+        onClick={() => setAiSheetOpen(true)}
+        className="fixed right-4 bottom-[calc(5.4rem+env(safe-area-inset-bottom))] z-30 inline-flex items-center gap-2 rounded-full bg-brand py-3 pr-4 pl-4 text-xs font-semibold text-surface shadow-lg shadow-brand/25 transition-transform active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand lg:hidden"
+      >
+        <Sparkles className="h-4 w-4 text-accent" aria-hidden="true" />
+        Asisten AI
+      </button>
+
+      {aiSheetOpen && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Asisten AI dan Crosscheck"
+          onClick={() => setAiSheetOpen(false)}
+          className="fixed inset-0 z-50 flex items-end bg-overlay backdrop-blur-sm lg:hidden"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="max-h-[88dvh] w-full overflow-y-auto rounded-t-3xl border-t border-line bg-surface-muted px-4 pt-3 pb-[calc(1rem+env(safe-area-inset-bottom))] shadow-2xl"
+          >
+            <div className="mx-auto mb-3 h-1.5 w-10 rounded-full bg-line-strong" aria-hidden="true" />
+            <div className="mb-4 flex items-center justify-between gap-3">
+              <div>
+                <p className="text-micro font-semibold tracking-wider text-faint uppercase">
+                  Panel Pendamping
+                </p>
+                <h2 className="font-display text-xl font-semibold text-ink">
+                  Asisten AI &amp; Crosscheck
+                </h2>
+              </div>
+              <button
+                type="button"
+                onClick={() => setAiSheetOpen(false)}
+                aria-label="Tutup panel AI"
+                className="btn-icon h-10 w-10 rounded-full bg-surface"
+              >
+                <X className="h-5 w-5" />
+              </button>
+            </div>
+            {renderAiAssistant()}
+          </div>
+        </div>
+      )}
+
       {/* Bottom Sticky Navigation Footer */}
-      <footer className="sticky bottom-0 z-20 border-t border-line bg-surface/90 backdrop-blur-md">
-        <div className="mx-auto grid max-w-app grid-cols-[1fr_auto_1fr] items-center gap-3 px-4 py-3 sm:px-6 lg:px-8">
+      <footer className="safe-bottom sticky bottom-0 z-20 border-t border-line bg-surface/90 backdrop-blur-md">
+        <div className="mx-auto grid max-w-app grid-cols-[1fr_auto_1fr] items-center gap-2 px-3 py-2.5 sm:gap-3 sm:px-6 sm:py-3 lg:px-8">
           <button
             type="button"
             disabled={currentStep === 0}
             onClick={() => void goToStep(currentStep - 1)}
-            className="btn-secondary justify-self-start px-3 py-2 text-xs sm:px-4 sm:text-sm"
+            className="btn-secondary justify-self-start px-3 text-xs active:scale-[0.97] sm:px-4 sm:text-sm"
           >
             <ArrowLeft className="h-3.5 w-3.5 sm:h-4 sm:w-4" aria-hidden="true" />
             Sebelumnya
@@ -733,7 +886,7 @@ export const FormWorkspace: React.FC<FormWorkspaceProps> = ({
             <button
               type="button"
               onClick={() => void persistForm(form, false)}
-              className="btn-secondary px-3 py-2 text-xs sm:px-4 sm:text-sm"
+              className="btn-secondary px-3 text-xs active:scale-[0.97] sm:px-4 sm:text-sm"
             >
               <Save className="h-3.5 w-3.5 text-muted sm:h-4 sm:w-4" aria-hidden="true" />
               <span className="hidden sm:inline">Simpan Draft</span>
@@ -744,7 +897,7 @@ export const FormWorkspace: React.FC<FormWorkspaceProps> = ({
               <button
                 type="button"
                 onClick={() => void goToStep(currentStep + 1)}
-                className="btn-primary px-3 py-2 text-xs sm:px-4 sm:text-sm"
+                className="btn-primary px-3 text-xs active:scale-[0.97] sm:px-4 sm:text-sm"
               >
                 Selanjutnya
                 <ArrowRight className="h-3.5 w-3.5 sm:h-4 sm:w-4" aria-hidden="true" />

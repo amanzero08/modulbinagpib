@@ -9,9 +9,11 @@
     scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
+    -webkit-text-size-adjust: 100%;
   }
 
   body {
+    min-height: 100dvh;
     background-color: var(--color-surface-muted);
     background-image: radial-gradient(
       1100px 320px at 50% -140px,
@@ -20,6 +22,19 @@
     );
     background-repeat: no-repeat;
     color: var(--color-ink);
+    overscroll-behavior-y: contain;
+  }
+
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    touch-action: manipulation;
   }
 
   /* Editorial serif for landmark headings; UI copy stays in the sans. */

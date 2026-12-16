@@ -20,7 +20,7 @@ function ViewLoadingFallback() {
       aria-busy="true"
       aria-label="Memuat tampilan"
     >
-      <div className="card-elevated space-y-4 p-6 sm:p-8">
+      <div className="card-elevated space-y-4 p-4 sm:p-8">
         <div className="h-3 w-32 animate-pulse rounded bg-skeleton" />
         <div className="h-7 w-72 max-w-full animate-pulse rounded bg-surface-sunken" />
         <div className="h-3 w-full max-w-xl animate-pulse rounded bg-surface-sunken" />
@@ -260,13 +260,15 @@ export default function App() {
   );
 
   return (
-    <div className="min-h-screen text-ink">
-      <Header
-        activeView={activeForm ? 'form' : 'dashboard'}
-        onGoDashboard={() => navigateTo('/', null)}
-        onCreateNew={() => void handleCreateNew()}
-        onShareLink={activeForm ? () => void handleShareLink() : undefined}
-      />
+    <div className="min-h-dvh text-ink">
+      <div className={activeForm ? 'hidden lg:block' : ''}>
+        <Header
+          activeView={activeForm ? 'form' : 'dashboard'}
+          onGoDashboard={() => navigateTo('/', null)}
+          onCreateNew={() => void handleCreateNew()}
+          onShareLink={activeForm ? () => void handleShareLink() : undefined}
+        />
+      </div>
 
       <Suspense fallback={<ViewLoadingFallback />}>
         {activeForm ? (
@@ -276,6 +278,7 @@ export default function App() {
             onSavedForm={handleSavedForm}
             onNotify={notify}
             onBackToDashboard={() => navigateTo('/', null)}
+            onShareLink={() => void handleShareLink()}
           />
         ) : (
           <DashboardView
@@ -295,12 +298,12 @@ export default function App() {
       {toasts.length > 0 && (
         <div
           aria-live="polite"
-          className="fixed bottom-20 right-4 z-50 flex max-w-sm flex-col gap-2"
+          className="fixed left-3 right-3 bottom-[calc(5.25rem+env(safe-area-inset-bottom))] z-50 flex flex-col gap-2 sm:left-auto sm:right-4 sm:bottom-20 sm:max-w-sm"
         >
           {toasts.map((toast) => (
             <div
               key={toast.id}
-              className={`flex items-start gap-2.5 rounded-xl border px-4 py-3 text-xs font-medium shadow-lg ${
+              className={`flex items-start gap-2.5 rounded-2xl border px-4 py-3 text-xs font-medium shadow-lg sm:rounded-xl ${
                 toast.variant === 'success'
                   ? 'border-success-line bg-success-soft text-success-ink'
                   : toast.variant === 'error'

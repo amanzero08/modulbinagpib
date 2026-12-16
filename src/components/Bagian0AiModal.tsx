@@ -93,17 +93,21 @@ export const Bagian0AiModal: React.FC<Bagian0AiModalProps> = ({
       role="dialog"
       aria-modal="true"
       aria-labelledby="bagian0-ai-modal-title"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-overlay p-4"
+      className="fixed inset-0 z-50 flex items-end justify-center bg-overlay p-0 sm:items-center sm:p-4"
     >
-      <div className="flex modal-box w-full max-w-3xl flex-col overflow-hidden rounded-lg border border-line bg-surface shadow-xl">
+      <div className="flex modal-box w-full max-w-3xl flex-col overflow-hidden rounded-t-3xl border border-line bg-surface shadow-xl sm:rounded-lg">
+        <div
+          className="mx-auto mt-3 h-1.5 w-10 shrink-0 rounded-full bg-line-strong sm:hidden"
+          aria-hidden="true"
+        />
         {/* Header */}
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line px-5 py-4">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line px-4 py-3 sm:px-5 sm:py-4">
           <div>
             <div className="flex items-center gap-2">
               <Sparkles className="h-4 w-4 text-subtle" aria-hidden="true" />
               <h2
                 id="bagian0-ai-modal-title"
-                className="text-lg font-semibold text-ink"
+                className="text-base font-semibold text-ink sm:text-lg"
               >
                 Review Saran Konteks Bagian 0
               </h2>
@@ -152,7 +156,7 @@ export const Bagian0AiModal: React.FC<Bagian0AiModalProps> = ({
         </div>
 
         {/* Tabs */}
-        <div className="flex gap-1 border-b border-line bg-surface-muted px-5 pt-2">
+        <div className="scrollbar-none flex gap-1 overflow-x-auto border-b border-line bg-surface-muted px-4 pt-2 sm:px-5">
           {tabs.map((tab) => {
             const active = activeTab === tab.id;
             return (
@@ -160,7 +164,7 @@ export const Bagian0AiModal: React.FC<Bagian0AiModalProps> = ({
                 key={tab.id}
                 type="button"
                 onClick={() => setActiveTab(tab.id)}
-                className={`inline-flex items-center gap-1.5 rounded-t-lg border-x border-t px-3.5 py-2 text-xs font-medium transition-colors ${
+                className={`inline-flex shrink-0 items-center gap-1.5 rounded-t-lg border-x border-t px-3.5 py-2 text-xs font-medium transition-colors ${
                   active
                     ? 'border-line bg-surface text-brand'
                     : 'border-transparent text-muted hover:text-ink'
@@ -179,7 +183,7 @@ export const Bagian0AiModal: React.FC<Bagian0AiModalProps> = ({
         </div>
 
         {/* Body */}
-        <div className="flex-1 overflow-y-auto p-5">
+        <div className="flex-1 overflow-y-auto p-4 sm:p-5">
           {loading && !data ? (
             <div className="flex flex-col items-center justify-center py-12 text-center">
               <Loader2 className="h-7 w-7 animate-spin text-brand" aria-hidden="true" />
@@ -377,7 +381,7 @@ export const Bagian0AiModal: React.FC<Bagian0AiModalProps> = ({
         </div>
 
         {/* Footer */}
-        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-line bg-surface-muted px-5 py-3.5">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-line bg-surface-muted px-4 py-3.5 pb-[calc(0.875rem+env(safe-area-inset-bottom))] sm:px-5">
           <p className="text-xs text-faint">
             Data baru akan tersimpan ke Supabase setelah Anda klik Terapkan.
           </p>

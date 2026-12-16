@@ -119,7 +119,7 @@ export const Langkah4Form: React.FC<Langkah4FormProps> = ({
         </div>
       )}
 
-      <div className="flex items-center justify-between text-xs text-faint">
+      <div className="flex flex-wrap items-start justify-between gap-2 text-xs text-faint">
         <span>
           Sumber rumusan saat ini:{' '}
           <strong className="text-ink-soft">
@@ -135,7 +135,7 @@ export const Langkah4Form: React.FC<Langkah4FormProps> = ({
                 step4: { ...prev.step4, aiGenerated: false },
               }))
             }
-            className="text-xs text-faint underline hover:text-ink-soft"
+            className="shrink-0 whitespace-nowrap text-xs text-faint underline hover:text-ink-soft"
           >
             Tandai sebagai Manual
           </button>
@@ -178,7 +178,7 @@ export const Langkah4Form: React.FC<Langkah4FormProps> = ({
               <div className="flex flex-wrap items-center gap-2 pt-1">
                 <label
                   htmlFor={`param-${field.key}`}
-                  className="text-xs font-medium text-faint"
+                  className="w-full text-xs font-medium text-faint sm:w-auto"
                 >
                   Parameter Pemimpin Perubahan (opsional):
                 </label>
@@ -197,7 +197,7 @@ export const Langkah4Form: React.FC<Langkah4FormProps> = ({
                       },
                     }))
                   }
-                  className="rounded-lg border border-line bg-white px-2.5 py-1 text-xs text-ink focus:border-brand focus:outline-none"
+                  className="field mt-1 w-full py-2 text-xs sm:mt-0 sm:w-auto sm:py-1.5"
                 >
                   <option value="">— Pilih Parameter (P1–P7) —</option>
                   {PARAMETER_PEMIMPIN.map((p) => (

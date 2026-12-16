@@ -114,7 +114,7 @@ export const Langkah3Form: React.FC<Langkah3FormProps> = ({
 
           return (
             <div key={key} className="space-y-3 py-5 first:pt-0 last:pb-0">
-              <div className="flex items-baseline justify-between gap-4">
+              <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
                 <label htmlFor={`select-${key}`} className="text-sm font-semibold text-ink">
                   {label} {required && <span className="text-danger">*</span>}
                 </label>

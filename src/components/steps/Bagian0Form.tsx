@@ -271,7 +271,7 @@ export const Bagian0Form: React.FC<Bagian0FormProps> = ({
           {form.anggotaTim.map((member, idx) => (
             <div
               key={idx}
-              className="grid grid-cols-1 gap-3 sm:grid-cols-12 sm:items-end"
+              className="grid grid-cols-1 gap-3 rounded-xl border border-line bg-surface-muted/40 p-3 sm:grid-cols-12 sm:items-end sm:rounded-none sm:border-0 sm:bg-transparent sm:p-0"
             >
               <div className="sm:col-span-5">
                 <label
@@ -313,7 +313,7 @@ export const Bagian0Form: React.FC<Bagian0FormProps> = ({
                   disabled={form.anggotaTim.length <= 1}
                   aria-label={`Hapus anggota ${idx + 1}`}
                   onClick={() => handleRemoveMember(idx)}
-                  className="rounded-md border border-line p-2 text-faint transition-colors hover:border-danger-line hover:bg-danger-soft hover:text-danger-strong disabled:cursor-not-allowed disabled:opacity-35"
+                  className="flex h-10 w-10 items-center justify-center rounded-xl border border-line bg-surface text-faint transition-colors hover:border-danger-line hover:bg-danger-soft hover:text-danger-strong disabled:cursor-not-allowed disabled:opacity-35 sm:h-auto sm:w-auto sm:rounded-md sm:bg-transparent sm:p-2"
                 >
                   <Trash2 className="h-4 w-4" />
                 </button>
