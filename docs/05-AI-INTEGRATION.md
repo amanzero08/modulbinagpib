@@ -153,7 +153,7 @@ Konteks:
 - Karakter yang dipilih: {{karakterList}}
 
 Tugas:
-Dari Perilaku Kunci berikut (hanya dari profil yang dipilih, sudah dihitung keterhubungannya terhadap Karakter Kristus lewat matriks resmi T1↔T2: L=Langsung, P=Penunjang), pilih 3 yang PALING NYATA terlihat setelah peserta mengikuti materi. Prioritaskan yang memiliki tautan L (Langsung) tinggi.
+Dari Perilaku Kunci berikut (hanya dari profil yang dipilih, sudah dihitung keterhubungannya terhadap Karakter Kristus lewat matriks resmi T1↔T2: L=Langsung, P=Penguat), pilih 3 yang PALING NYATA terlihat setelah peserta mengikuti materi. Prioritaskan yang memiliki tautan L (Langsung) tinggi.
 
 Daftar Perilaku Kunci (filtered by profil + skor matriks L/P):
 {{#each pkList}}
@@ -195,7 +195,7 @@ Tugas:
 Validasi konsistensi antar-langkah dengan memeriksa:
 
 1. **PK-Profil Match**: Apakah semua PK berasal dari profil yang dipilih di Langkah 1?
-2. **Karakter-KU & Matriks L/P/T Alignment**: Apakah Karakter Kristus mendukung KU yang dipilih dan memiliki tautan L (Langsung) / P (Penunjang) ke PK di Langkah 3?
+2. **Karakter-KU & Matriks L/P/T Alignment**: Apakah Karakter Kristus mendukung KU yang dipilih dan memiliki tautan L (Langsung) / P (Penguat) ke PK di Langkah 3?
 3. **TIK Reflection**: Apakah TIK mencerminkan semua pilihan Langkah 1-3?
 
 Format output (JSON strict):

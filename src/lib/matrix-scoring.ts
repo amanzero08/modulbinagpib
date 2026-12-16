@@ -11,7 +11,7 @@ export interface PkT1MatrixScore {
   profilId: number;
   deskripsi: string;
   directCount: number; // Jumlah L (Langsung)
-  supportCount: number; // Jumlah P (Penunjang)
+  supportCount: number; // Jumlah P (Penguat)
   directKarakterIds: number[];
   supportKarakterIds: number[];
   matchedT2: Array<{ t2: PerilakuKunciT2; tipe: 'L' | 'P' }>;
@@ -179,7 +179,7 @@ export function checkStep2To3MatrixAlignment(
     return {
       status: 'fail',
       message: `Perilaku Kunci terpilih (#${unlinkedPks.join(', #')}) hanya bertautan T (Tidak Langsung) dengan Karakter Kristus di Langkah 2.`,
-      suggestion: 'Pilih Perilaku Kunci yang memiliki tautan L (Langsung) atau P (Penunjang) pada matriks T1↔T2.',
+      suggestion: 'Pilih Perilaku Kunci yang memiliki tautan L (Langsung) atau P (Penguat) pada matriks T1↔T2.',
       directLinks: totalDirect,
       supportLinks: totalSupport,
     };
@@ -191,7 +191,7 @@ export function checkStep2To3MatrixAlignment(
       notes.push(`PK #${unlinkedPks.join(', #')} berstatus T (Tidak Langsung)`);
     }
     if (supportOnlyPks.length > 0) {
-      notes.push(`PK #${supportOnlyPks.join(', #')} hanya berstatus P (Penunjang)`);
+      notes.push(`PK #${supportOnlyPks.join(', #')} hanya berstatus P (Penguat)`);
     }
     return {
       status: 'warning',

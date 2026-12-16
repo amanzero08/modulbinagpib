@@ -98,7 +98,7 @@ Menyediakan platform PWA (Progressive Web App) berbasis web yang memungkinkan ke
 - Menampilkan definisi resmi dan Kompetensi Fundamental induknya saat di-hover
 
 ### 3.4 Langkah 3 – Perilaku Kunci (PK)
-**Deskripsi:** Pilih maksimal 3 dari 49 Perilaku Kunci (Tabel 1), disertai **180 PK Tabel 2** sebagai indikator perilaku teramati melalui matriks `T` (Tidak Langsung), `L` (Langsung), dan `P` (Penunjang).
+**Deskripsi:** Pilih maksimal 3 dari 49 Perilaku Kunci (Tabel 1), disertai **180 PK Tabel 2** sebagai indikator perilaku teramati melalui matriks `T` (Tidak Langsung), `L` (Langsung), dan `P` (Penguat).
 
 **Field:**
 - Pilihan 1 (wajib)

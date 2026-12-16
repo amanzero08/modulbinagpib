@@ -304,7 +304,7 @@ export const aiUsageLogs = pgTable('ai_usage_logs', {
 -- - karakter_kristus (35 Kompetensi Inti + fundamental_id + version)
 -- - perilaku_kunci (49 PK Tabel 1 + version)
 -- - perilaku_kunci_t2 (180 PK Tabel 2 + potensi_irisan + catatan + version)
--- - perilaku_kunci_relasi (756 tautan L=Langsung, P=Penunjang; T=Tidak Langsung implisit)
+-- - perilaku_kunci_relasi (756 tautan L=Langsung, P=Penguat; T=Tidak Langsung implisit)
 -- - form_groups: kolom opsional Kelompok B-F (002_add_bagian0_context.sql) & parameter_terkait
 -- - form_step4: parameter_per_ranah (JSONB P1-P7)
 

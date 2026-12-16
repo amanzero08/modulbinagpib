@@ -271,7 +271,7 @@ ${selectedKu || '-'}
 - Karakter Kristus terpilih:
 ${selectedKarakter || '-'}
 
-Tugas: Dari daftar Perilaku Kunci berikut (sudah dihitung keterhubungannya terhadap Karakter Kristus lewat matriks L=Langsung, P=Penunjang), pilih tepat 3 ID yang PALING NYATA dan terukur terlihat setelah peserta mengikuti materi ini. Prioritaskan yang memiliki tautan L (Langsung) tinggi. Pastikan ID hanya berasal dari daftar di bawah. Urutkan rank 1-3, beri skor 0-100 dan alasan singkat 1-2 kalimat dalam bahasa Indonesia.
+Tugas: Dari daftar Perilaku Kunci berikut (sudah dihitung keterhubungannya terhadap Karakter Kristus lewat matriks L=Langsung, P=Penguat), pilih tepat 3 ID yang PALING NYATA dan terukur terlihat setelah peserta mengikuti materi ini. Prioritaskan yang memiliki tautan L (Langsung) tinggi. Pastikan ID hanya berasal dari daftar di bawah. Urutkan rank 1-3, beri skor 0-100 dan alasan singkat 1-2 kalimat dalam bahasa Indonesia.
 
 Daftar Perilaku Kunci:
 ${pkText}`;
@@ -419,7 +419,7 @@ ${karakterSummary || '(kosong)'}
 Langkah 3 (Perilaku Kunci):
 ${pkSummary || '(kosong)'}
 
-Hasil Matriks Resmi T1↔T2 (L=Langsung, P=Penunjang, T=Tidak Langsung):
+Hasil Matriks Resmi T1↔T2 (L=Langsung, P=Penguat, T=Tidak Langsung):
 - Status Matriks: ${matrixAlign.status.toUpperCase()} — ${matrixAlign.message}
 ${t2Summary ? `Indikator T2 Teramati:\n${t2Summary}` : ''}
 

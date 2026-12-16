@@ -195,7 +195,7 @@ export const Langkah3Form: React.FC<Langkah3FormProps> = ({
                 Indikator Perilaku Teramati (180 PK T2 — Matriks T1↔T2)
               </h3>
               <p className="text-xs text-muted">
-                Tanda-tanda perilaku terukur yang bertautan Langsung (L) atau Penunjang (P) dengan
+                Tanda-tanda perilaku terukur yang bertautan Langsung (L) atau Penguat (P) dengan
                 Karakter Kristus di Langkah 2.
               </p>
             </div>
@@ -223,7 +223,7 @@ export const Langkah3Form: React.FC<Langkah3FormProps> = ({
                           : 'bg-brand-soft text-brand'
                       }`}
                     >
-                      {item.tipe === 'L' ? 'L · Langsung' : 'P · Penunjang'}
+                      {item.tipe === 'L' ? 'L · Langsung' : 'P · Penguat'}
                     </span>
                     <span className="font-mono text-[11px] text-faint">
                       PK #{item.pkT1Id} → T2 #{item.t2.id}

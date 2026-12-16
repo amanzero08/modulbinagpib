@@ -624,9 +624,13 @@ export function createApiApp() {
     } catch (error: any) {
       console.error('Gemini suggest-bagian0 error:', error);
       const code = error?.status;
+      const msg = error instanceof Error ? error.message : String(error ?? '');
+      const isAuthErr = code === 401 || code === 403 || /401|UNAUTHENTICATED|API key not valid/i.test(msg);
       kelompokCError =
         code === 429
           ? 'Batas permintaan AI tercapai (429). Silakan coba lagi sebentar.'
+          : isAuthErr
+          ? 'Konfigurasi API Key AI pada server tidak valid (401). Hubungi admin.'
           : 'AI sedang sibuk atau tidak tersedia (503). Silakan coba lagi nanti.';
     }
 
