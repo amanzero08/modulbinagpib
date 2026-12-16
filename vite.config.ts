@@ -18,7 +18,7 @@ export default defineConfig(() => {
           id: '/',
           name: 'Modul Bina GPIB — Lokakarya Kolaboratif',
           short_name: 'Form GPIB',
-          description: 'Aplikasi PWA Desktop-First Form Kerja Kelompok Modul–Materi Bina GPIB berbasis PKUPPG III.',
+          description: 'Ruang kerja kolaboratif penyusunan Modul–Materi Bina GPIB (PKUPPG III): Form Kerja Kelompok Bagian 0–5, kolaborasi real-time, Asisten AI, dan ekspor PDF/JSON.',
           theme_color: COLORS.brand,
           background_color: COLORS.surfaceMuted,
           display: 'standalone',

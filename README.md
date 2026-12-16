@@ -2,6 +2,9 @@
 
 Aplikasi PWA untuk kerja kelompok penyusunan Modul–Materi Bina GPIB (Bagian 0 hingga Langkah 5): pemilihan Kemampuan Utama, Karakter Kristus, Perilaku Kunci (matriks T1↔T2), TIK, hingga usulan Tim Penulis — dengan kolaborasi real-time, Asisten AI Gemini, ekspor PDF/JSON, dan penyimpanan Supabase Cloud (fallback lokal otomatis saat offline).
 
+**URL Aplikasi:** https://modulbina.amanharini.my.id/  
+**Narasi aplikasi & aset Open Graph:** [docs/NARASI-APLIKASI.md](./docs/NARASI-APLIKASI.md)
+
 ## Menjalankan Lokal
 
 1. Salin `.env.example` menjadi `.env`, lalu isi `GEMINI_API_KEY` dan kredensial Supabase (opsional — tanpa Supabase aplikasi memakai penyimpanan JSON lokal + WebSocket).

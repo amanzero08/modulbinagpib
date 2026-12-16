@@ -1,6 +1,6 @@
 {
   "name": "Modul Bina GPIB",
-  "description": "Aplikasi PWA Desktop-First Form Kerja Kelompok untuk Lokakarya Kolaboratif Modul–Materi Bina GPIB (PKUPPG III) dengan dukungan Supabase di Docker, kolaborasi real-time, dan Asisten AI Gemini.",
+  "description": "Ruang kerja kolaboratif penyusunan Modul–Materi Bina GPIB berbasis PKUPPG III — Form Kerja Kelompok Bagian 0–5 dengan kolaborasi real-time, Asisten AI Gemini, ekspor PDF/JSON, dan akses offline. https://modulbina.amanharini.my.id/",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }
