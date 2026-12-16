@@ -617,7 +617,7 @@ export const FormWorkspace: React.FC<FormWorkspaceProps> = ({
           </div>
         </div>
 
-        <div className="flex items-center justify-between gap-2 px-4 pb-2 text-[11px] text-faint">
+        <div className="flex h-6 items-center justify-between gap-2 px-4 pb-1 text-[11px] text-faint">
           <div className="flex min-w-0 items-center gap-1.5">
             <span
               className={`badge py-0 text-[10px] ${
