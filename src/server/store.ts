@@ -209,7 +209,9 @@ export async function listForms(): Promise<WorkshopForm[]> {
     const client = getSupabaseClient()!;
     const { data, error } = await client
       .from('form_groups')
-      .select('*, form_step1(*), form_step2(*), form_step3(*), form_step4(*), form_step5(*)')
+      .select(
+        '*, form_step1(ku_id_1,ku_id_2,ku_id_3), form_step2(karakter_id_1,karakter_id_2,karakter_id_3), form_step3(pk_id_1,pk_id_2,pk_id_3), form_step4(*), form_step5(*)'
+      )
       .order('updated_at', { ascending: false });
     if (!error && Array.isArray(data)) {
       return data.map(mapSupabaseRowToForm);

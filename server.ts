@@ -316,7 +316,10 @@ export function createApiApp() {
   // MASTER DATA ROUTES
   // ============================================
   const setMasterCache = (res: express.Response) => {
-    res.setHeader('Cache-Control', 'public, max-age=3600, stale-while-revalidate=86400');
+    res.setHeader(
+      'Cache-Control',
+      'public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800'
+    );
   };
   app.get('/api/master/all', rateLimit(500), (_req, res) => {
     setMasterCache(res);
