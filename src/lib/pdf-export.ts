@@ -85,8 +85,16 @@ export function generateFormPdf(form: WorkshopForm): jsPDF {
     doc.setTextColor(...color);
   };
 
+  const sanitizePdfText = (raw: string): string =>
+    String(raw ?? '')
+      .replace(/↔/g, '-')
+      .replace(/→/g, '->')
+      .replace(/←/g, '<-')
+      .replace(/[✓✔]/g, '[v]')
+      .replace(/[^\x09\x0A\x0D\x20-\x7E\xA0-\xFF\u2013\u2014\u2018\u2019\u201C\u201D\u2022\u2026]/g, '');
+
   const fitText = (text: string, maxWidth: number): string => {
-    const clean = String(text || '').replace(/\s+/g, ' ').trim();
+    const clean = sanitizePdfText(text).replace(/\s+/g, ' ').trim();
     if (!clean) return '';
     if (doc.getTextWidth(clean) <= maxWidth) return clean;
     let cut = clean;
@@ -106,7 +114,7 @@ export function generateFormPdf(form: WorkshopForm): jsPDF {
     const size = options.size ?? 8.8;
     const lineHeight = options.lineHeight ?? 1.42;
     applyText(font, style, size, options.color ?? RGB.body);
-    const lines = doc.splitTextToSize(String(text || '-'), width) as string[];
+    const lines = doc.splitTextToSize(sanitizePdfText(text) || '-', width) as string[];
     const step = size * PT_TO_MM * lineHeight;
     return { height: lines.length * step, lines, step };
   };
@@ -125,7 +133,7 @@ export function generateFormPdf(form: WorkshopForm): jsPDF {
     const align = options.align ?? 'left';
     const lineHeight = options.lineHeight ?? 1.42;
     applyText(font, style, size, color);
-    const lines = doc.splitTextToSize(String(text || '-'), width) as string[];
+    const lines = doc.splitTextToSize(sanitizePdfText(text) || '-', width) as string[];
     const step = size * PT_TO_MM * lineHeight;
     const baseline = top + size * PT_TO_MM * 0.82;
     const textX = align === 'center' ? x + width / 2 : align === 'right' ? x + width : x;
@@ -306,7 +314,7 @@ export function generateFormPdf(form: WorkshopForm): jsPDF {
     applyText('helvetica', 'bold', 7.4, RGB.accent);
     doc.text(kicker.toUpperCase(), left, y + 3.2);
 
-    const titleLines = doc.splitTextToSize(title, contentWidth - 28) as string[];
+    const titleLines = doc.splitTextToSize(sanitizePdfText(title), contentWidth - 28) as string[];
     const titleSize = 20;
     const titleStep = titleSize * PT_TO_MM * 1.1;
     applyText('times', 'bold', titleSize, RGB.ink);
@@ -585,7 +593,7 @@ export function generateFormPdf(form: WorkshopForm): jsPDF {
     const quoteSize = 11.2;
     const quoteStep = quoteSize * PT_TO_MM * 1.36;
     applyText('times', 'italic', quoteSize, RGB.inkSoft);
-    const lines = doc.splitTextToSize(quote || '-', innerWidth - 3) as string[];
+    const lines = doc.splitTextToSize(sanitizePdfText(quote) || '-', innerWidth - 3) as string[];
     const cardHeight = 5 + 3.2 + 2 + lines.length * quoteStep + 5;
     ensureSpace(cardHeight + 4);
 
@@ -627,7 +635,7 @@ export function generateFormPdf(form: WorkshopForm): jsPDF {
     const bodyStep = bodySize * PT_TO_MM * 1.42;
     applyText('helvetica', 'normal', bodySize, RGB.body);
     const bodyLines = body
-      ? (doc.splitTextToSize(body, contentWidth - pad * 2 - 4) as string[])
+      ? (doc.splitTextToSize(sanitizePdfText(body), contentWidth - pad * 2 - 4) as string[])
       : [];
     const cardHeight = pad + 4 + (bodyLines.length ? 1.5 + bodyLines.length * bodyStep : 0) + pad;
     ensureSpace(cardHeight + 4);
