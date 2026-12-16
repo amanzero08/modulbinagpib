@@ -4,6 +4,7 @@ import {
   ArrowLeft,
   ArrowRight,
   Check,
+  ChevronUp,
   CloudOff,
   Loader2,
   Save,
@@ -83,6 +84,7 @@ export const FormWorkspace: React.FC<FormWorkspaceProps> = ({
   const [form, setForm] = useState<WorkshopForm>(initialForm);
   const [currentStep, setCurrentStep] = useState<number>(0);
   const [aiSheetOpen, setAiSheetOpen] = useState(false);
+  const [stepPickerOpen, setStepPickerOpen] = useState(false);
   const [validationErrors, setValidationErrors] = useState<
     Array<{ field: string; message: string }>
   >([]);
@@ -663,6 +665,13 @@ export const FormWorkspace: React.FC<FormWorkspaceProps> = ({
             </span>
           </div>
         </div>
+
+        <div className="h-0.5 w-full bg-surface-sunken" aria-hidden="true">
+          <div
+            className="h-full bg-brand transition-[width] duration-300 ease-out"
+            style={{ width: `${Math.round(((currentStep + 1) / FORM_STEPS.length) * 100)}%` }}
+          />
+        </div>
       </div>
 
       {/* Context bar: form identity, status, collaboration & save state */}
@@ -869,26 +878,202 @@ export const FormWorkspace: React.FC<FormWorkspaceProps> = ({
         </div>
       )}
 
+      {/* Step Picker — Mobile Bottom Sheet */}
+      {stepPickerOpen && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Pilih tahapan pengisian"
+          onClick={() => setStepPickerOpen(false)}
+          className="fixed inset-0 z-50 flex items-end bg-overlay backdrop-blur-sm lg:hidden"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="max-h-[80dvh] w-full overflow-y-auto rounded-t-3xl border-t border-line bg-surface px-4 pt-3 pb-[calc(1rem+env(safe-area-inset-bottom))] shadow-2xl"
+          >
+            <div className="mx-auto mb-3 h-1.5 w-10 rounded-full bg-line-strong" aria-hidden="true" />
+            <div className="mb-3 flex items-center justify-between px-1">
+              <div>
+                <p className="text-micro font-semibold tracking-wider text-faint uppercase">
+                  Navigasi Cepat
+                </p>
+                <h2 className="font-display text-lg font-semibold text-ink">
+                  Pilih Tahapan Form
+                </h2>
+              </div>
+              <button
+                type="button"
+                onClick={() => setStepPickerOpen(false)}
+                aria-label="Tutup daftar langkah"
+                className="btn-icon h-9 w-9 rounded-full bg-surface-muted"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+
+            <ol className="space-y-1.5">
+              {FORM_STEPS.map((step) => {
+                const isCurrent = currentStep === step.index;
+                const isCompleted = stepStatuses[step.index] === 'completed';
+                const disabled = form.status === 'Dihapus' && step.index > 0;
+                return (
+                  <li key={step.index}>
+                    <button
+                      type="button"
+                      disabled={disabled}
+                      onClick={() => {
+                        setStepPickerOpen(false);
+                        void goToStep(step.index);
+                      }}
+                      className={`flex w-full items-center gap-3 rounded-2xl border px-3.5 py-3 text-left transition-colors active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-40 ${
+                        isCurrent
+                          ? 'border-brand-line bg-brand-soft/80 text-brand-deep'
+                          : isCompleted
+                          ? 'border-line/70 bg-surface-muted/50 text-ink'
+                          : 'border-line/60 bg-surface text-body'
+                      }`}
+                    >
+                      <span
+                        className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full font-mono text-xs font-bold ${
+                          isCurrent
+                            ? 'bg-brand text-surface'
+                            : isCompleted
+                            ? 'bg-success-soft text-success-strong'
+                            : 'bg-surface-sunken text-faint'
+                        }`}
+                      >
+                        {isCompleted && !isCurrent ? (
+                          <Check className="h-3.5 w-3.5" aria-hidden="true" />
+                        ) : (
+                          step.index
+                        )}
+                      </span>
+                      <span className="min-w-0 flex-1">
+                        <span className="block text-[11px] font-semibold tracking-wider text-faint uppercase">
+                          {step.shortLabel}
+                        </span>
+                        <span className="block truncate text-sm font-semibold text-ink">
+                          {step.title}
+                        </span>
+                      </span>
+                      {isCurrent && (
+                        <span className="rounded-full bg-brand px-2 py-0.5 text-[10px] font-semibold text-surface">
+                          Aktif
+                        </span>
+                      )}
+                    </button>
+                  </li>
+                );
+              })}
+            </ol>
+          </div>
+        </div>
+      )}
+
       {/* Bottom Sticky Navigation Footer */}
       <footer className="sticky bottom-0 z-20 border-t border-line/80 bg-surface/90 backdrop-blur-xl">
-        <div className="pb-safe-bar mx-auto grid max-w-app grid-cols-[1fr_auto_1fr] items-center gap-2.5 px-4 pt-2.5 sm:gap-3 sm:px-6 sm:py-3 lg:px-8">
+        <div className="pb-safe-bar relative mx-auto grid max-w-app grid-cols-[auto_1fr_auto] items-center gap-2 px-3 pt-2.5 sm:grid-cols-[1fr_auto_1fr] sm:gap-3 sm:px-6 sm:py-3 lg:px-8">
           <button
             type="button"
             disabled={currentStep === 0}
+            aria-label="Langkah sebelumnya"
             onClick={() => void goToStep(currentStep - 1)}
             className="btn-secondary justify-self-start px-3 text-xs active:scale-[0.97] sm:px-4 sm:text-sm"
           >
-            <ArrowLeft className="h-3.5 w-3.5 sm:h-4 sm:w-4" aria-hidden="true" />
-            Sebelumnya
+            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+            <span className="hidden sm:inline">Sebelumnya</span>
           </button>
 
-          <div className="hidden text-center lg:block">
-            <p className="text-nano font-semibold tracking-widest text-faint uppercase">
-              {FORM_STEPS[currentStep]?.shortLabel ?? `Langkah ${currentStep}`}
-            </p>
-            <p className="mt-0.5 font-display text-sm font-medium text-ink-soft">
-              {FORM_STEPS[currentStep]?.title}
-            </p>
+          <div className="relative justify-self-center">
+            {stepPickerOpen && (
+              <>
+                <div
+                  className="fixed inset-0 z-10 hidden lg:block"
+                  onClick={() => setStepPickerOpen(false)}
+                  aria-hidden="true"
+                />
+                <div
+                  role="menu"
+                  aria-label="Pilih tahapan pengisian"
+                  className="absolute bottom-full left-1/2 z-20 mb-2 hidden w-72 -translate-x-1/2 rounded-2xl border border-line bg-surface p-2 shadow-xl lg:block"
+                >
+                  <p className="px-2.5 py-1 text-[10px] font-semibold tracking-wider text-faint uppercase">
+                    Lompat ke Tahapan
+                  </p>
+                  <div className="mt-1 space-y-1">
+                    {FORM_STEPS.map((step) => {
+                      const isCurrent = currentStep === step.index;
+                      const isCompleted = stepStatuses[step.index] === 'completed';
+                      const disabled = form.status === 'Dihapus' && step.index > 0;
+                      return (
+                        <button
+                          key={step.index}
+                          type="button"
+                          role="menuitem"
+                          disabled={disabled}
+                          onClick={() => {
+                            setStepPickerOpen(false);
+                            void goToStep(step.index);
+                          }}
+                          className={`flex w-full items-center gap-2.5 rounded-xl px-2.5 py-2 text-left text-xs transition-colors disabled:cursor-not-allowed disabled:opacity-40 ${
+                            isCurrent
+                              ? 'bg-brand-soft font-semibold text-brand-deep'
+                              : 'text-body hover:bg-surface-muted'
+                          }`}
+                        >
+                          <span
+                            className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full font-mono text-[11px] font-bold ${
+                              isCurrent
+                                ? 'bg-brand text-surface'
+                                : isCompleted
+                                ? 'bg-success-soft text-success-strong'
+                                : 'bg-surface-sunken text-faint'
+                            }`}
+                          >
+                            {isCompleted && !isCurrent ? (
+                              <Check className="h-3 w-3" aria-hidden="true" />
+                            ) : (
+                              step.index
+                            )}
+                          </span>
+                          <span className="min-w-0 flex-1">
+                            <span className="block text-[10px] font-semibold text-faint uppercase">
+                              {step.shortLabel}
+                            </span>
+                            <span className="block truncate text-xs font-medium text-ink">
+                              {step.title}
+                            </span>
+                          </span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              </>
+            )}
+
+            <button
+              type="button"
+              aria-expanded={stepPickerOpen}
+              aria-label="Pilih tahapan pengisian form"
+              onClick={() => setStepPickerOpen((open) => !open)}
+              className="inline-flex min-h-10 items-center gap-1.5 rounded-xl border border-line/80 bg-surface-muted/80 px-2.5 py-1.5 text-center transition-colors hover:border-line-strong hover:bg-surface-muted active:scale-[0.98] lg:border-transparent lg:bg-transparent lg:px-3"
+            >
+              <span className="text-left lg:text-center">
+                <span className="block text-[10px] font-semibold tracking-wider text-faint uppercase lg:text-nano">
+                  {FORM_STEPS[currentStep]?.shortLabel ?? `Langkah ${currentStep}`}
+                </span>
+                <span className="hidden font-display text-sm font-medium text-ink-soft lg:block">
+                  {FORM_STEPS[currentStep]?.title}
+                </span>
+              </span>
+              <ChevronUp
+                className={`h-3.5 w-3.5 text-faint transition-transform duration-200 ${
+                  stepPickerOpen ? 'rotate-180' : ''
+                }`}
+                aria-hidden="true"
+              />
+            </button>
           </div>
 
           <div className="flex items-center gap-2 justify-self-end sm:gap-2.5">

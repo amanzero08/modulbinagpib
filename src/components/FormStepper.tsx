@@ -38,7 +38,7 @@ export const FormStepper: React.FC<FormStepperProps> = ({
       {/* Desktop stepper */}
       <nav
         aria-label="Tahapan pengisian form"
-        className="hidden border-b border-line bg-surface/95 backdrop-blur-md lg:sticky lg:top-16 lg:z-20 lg:block"
+        className="hidden border-b border-line bg-surface lg:block"
       >
         <div className="mx-auto flex max-w-app items-center gap-6 px-4 sm:px-6 lg:px-8">
           <div className="min-w-0 flex-1 overflow-x-auto">
@@ -133,7 +133,7 @@ export const FormStepper: React.FC<FormStepperProps> = ({
       {/* Mobile-native step switcher */}
       <nav
         aria-label="Tahapan pengisian form"
-        className="sticky top-[calc(4.75rem+env(safe-area-inset-top))] z-20 border-b border-line/80 bg-surface/95 backdrop-blur-md lg:hidden"
+        className="border-b border-line/80 bg-surface/95 lg:hidden"
       >
         <div className="scrollbar-none flex gap-2 overflow-x-auto px-4 py-2.5">
           {FORM_STEPS.map((step) => {
