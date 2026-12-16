@@ -133,9 +133,9 @@ export const FormStepper: React.FC<FormStepperProps> = ({
       {/* Mobile-native step switcher */}
       <nav
         aria-label="Tahapan pengisian form"
-        className="border-b border-line bg-surface lg:hidden"
+        className="border-b border-line/80 bg-surface/95 lg:hidden"
       >
-        <div className="scrollbar-none flex gap-2 overflow-x-auto px-4 pt-2.5 pb-2">
+        <div className="scrollbar-none flex gap-2 overflow-x-auto px-4 py-2.5">
           {FORM_STEPS.map((step) => {
             const isCurrent = currentStep === step.index;
             const isCompleted = stepStatuses[step.index] === 'completed';
@@ -149,25 +149,25 @@ export const FormStepper: React.FC<FormStepperProps> = ({
                 aria-current={isCurrent ? 'step' : undefined}
                 aria-label={`${step.shortLabel}: ${step.title}`}
                 onClick={() => onSelectStep(step.index)}
-                className={`inline-flex shrink-0 items-center gap-1.5 rounded-full border px-3 py-2 text-xs font-semibold transition-all active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-40 ${
+                className={`inline-flex shrink-0 items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold transition-all active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-40 ${
                   isCurrent
-                    ? 'border-brand bg-brand text-surface shadow-sm'
+                    ? 'border-brand bg-brand text-surface shadow-xs'
                     : isCompleted
                     ? 'border-success-line bg-success-soft text-success-strong'
-                    : 'border-line bg-surface text-body'
+                    : 'border-line bg-surface-muted/70 text-body'
                 }`}
               >
                 <span
-                  className={`flex h-5 w-5 items-center justify-center rounded-full font-mono text-[10px] font-bold ${
+                  className={`flex h-4.5 w-4.5 items-center justify-center rounded-full font-mono text-[10px] font-bold ${
                     isCurrent
-                      ? 'bg-white/15 text-surface'
+                      ? 'bg-white/20 text-surface'
                       : isCompleted
                       ? 'bg-success-line/40 text-success-strong'
-                      : 'bg-surface-sunken text-faint'
+                      : 'bg-surface text-faint'
                   }`}
                 >
                   {isCompleted && !isCurrent ? (
-                    <Check className="h-3 w-3" aria-hidden="true" />
+                    <Check className="h-2.5 w-2.5" aria-hidden="true" />
                   ) : (
                     step.index
                   )}
@@ -177,19 +177,11 @@ export const FormStepper: React.FC<FormStepperProps> = ({
             );
           })}
         </div>
-        <div className="mx-4 mb-2.5 flex gap-1" aria-hidden="true">
-          {FORM_STEPS.map((step) => {
-            const isCurrent = currentStep === step.index;
-            const isCompleted = stepStatuses[step.index] === 'completed';
-            return (
-              <span
-                key={step.index}
-                className={`h-1 flex-1 rounded-full transition-colors duration-300 ${
-                  isCurrent ? 'bg-brand' : isCompleted ? 'bg-success' : 'bg-surface-sunken'
-                }`}
-              />
-            );
-          })}
+        <div className="h-0.5 w-full bg-surface-sunken" aria-hidden="true">
+          <div
+            className="h-full bg-brand transition-[width] duration-300 ease-out"
+            style={{ width: `${Math.round(((currentStep + 1) / total) * 100)}%` }}
+          />
         </div>
       </nav>
     </>

@@ -73,10 +73,10 @@ export const Langkah2Form: React.FC<Langkah2FormProps> = ({
   };
 
   return (
-    <div className="space-y-8">
-      <div className="space-y-3 border-b border-line pb-5">
+    <div className="space-y-6 sm:space-y-8">
+      <div className="space-y-2.5 border-b border-line pb-4 sm:space-y-3 sm:pb-5">
         <p className="eyebrow">Langkah 2 dari 5 · 9 Fundamental · 35 Karakter Kristus</p>
-        <h2 className="text-2xl font-bold tracking-tight text-ink">
+        <h2 className="text-[22px] leading-tight font-bold tracking-tight text-ink sm:text-2xl">
           Karakter Kristus (Kompetensi Inti)
         </h2>
         <div className="prompt-callout">

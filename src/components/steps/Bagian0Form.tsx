@@ -237,13 +237,13 @@ export const Bagian0Form: React.FC<Bagian0FormProps> = ({
   };
 
   return (
-    <div className="space-y-8">
-      <div className="space-y-2 border-b border-line pb-5">
+    <div className="space-y-6 sm:space-y-8">
+      <div className="space-y-1.5 border-b border-line pb-4 sm:space-y-2 sm:pb-5">
         <p className="eyebrow">Bagian 0 dari 5</p>
-        <h2 className="text-2xl font-bold tracking-tight text-ink">
+        <h2 className="text-[22px] leading-tight font-bold tracking-tight text-ink sm:text-2xl">
           Identitas Kelompok & Data Materi
         </h2>
-        <p className="text-sm text-muted">
+        <p className="text-[13px] leading-relaxed text-muted sm:text-sm">
           Isi daftar anggota tim kerja lokakarya dan informasi dasar materi bina sebelum menyusun
           kompetensi.
         </p>
@@ -271,14 +271,30 @@ export const Bagian0Form: React.FC<Bagian0FormProps> = ({
           {form.anggotaTim.map((member, idx) => (
             <div
               key={idx}
-              className="grid grid-cols-1 gap-3 rounded-xl border border-line bg-surface-muted/40 p-3 sm:grid-cols-12 sm:items-end sm:rounded-none sm:border-0 sm:bg-transparent sm:p-0"
+              className="grid grid-cols-1 gap-3 rounded-2xl border border-line/80 bg-surface-muted/50 p-4 sm:grid-cols-12 sm:items-end sm:rounded-none sm:border-0 sm:bg-transparent sm:p-0"
             >
+              <div className="flex items-center justify-between sm:hidden">
+                <span className="text-[11px] font-semibold tracking-wider text-faint uppercase">
+                  Anggota {idx + 1}
+                </span>
+                <button
+                  type="button"
+                  disabled={form.anggotaTim.length <= 1}
+                  aria-label={`Hapus anggota ${idx + 1}`}
+                  onClick={() => handleRemoveMember(idx)}
+                  className="flex h-8 w-8 items-center justify-center rounded-full text-faint transition-colors hover:bg-danger-soft hover:text-danger-strong active:bg-danger-soft disabled:cursor-not-allowed disabled:opacity-30"
+                >
+                  <Trash2 className="h-4 w-4" />
+                </button>
+              </div>
+
               <div className="sm:col-span-5">
                 <label
                   htmlFor={`anggota-nama-${idx}`}
                   className="block text-xs font-medium text-body"
                 >
-                  Anggota {idx + 1} — Nama Lengkap
+                  <span className="sm:hidden">Nama Lengkap</span>
+                  <span className="hidden sm:inline">Anggota {idx + 1} — Nama Lengkap</span>
                 </label>
                 <input
                   id={`anggota-nama-${idx}`}
@@ -307,13 +323,13 @@ export const Bagian0Form: React.FC<Bagian0FormProps> = ({
                 />
               </div>
 
-              <div className="flex justify-end sm:col-span-1">
+              <div className="hidden justify-end sm:col-span-1 sm:flex">
                 <button
                   type="button"
                   disabled={form.anggotaTim.length <= 1}
                   aria-label={`Hapus anggota ${idx + 1}`}
                   onClick={() => handleRemoveMember(idx)}
-                  className="flex h-10 w-10 items-center justify-center rounded-xl border border-line bg-surface text-faint transition-colors hover:border-danger-line hover:bg-danger-soft hover:text-danger-strong disabled:cursor-not-allowed disabled:opacity-35 sm:h-auto sm:w-auto sm:rounded-md sm:bg-transparent sm:p-2"
+                  className="flex items-center justify-center rounded-md p-2 text-faint transition-colors hover:border-danger-line hover:bg-danger-soft hover:text-danger-strong disabled:cursor-not-allowed disabled:opacity-35"
                 >
                   <Trash2 className="h-4 w-4" />
                 </button>
@@ -389,7 +405,7 @@ export const Bagian0Form: React.FC<Bagian0FormProps> = ({
               return (
                 <label
                   key={opt.value}
-                  className={`flex cursor-pointer items-start gap-3 rounded-md border p-3.5 transition-colors ${
+                  className={`flex cursor-pointer items-start gap-3 rounded-xl border p-3.5 transition-colors sm:rounded-md ${
                     checked
                       ? 'border-brand bg-brand/5'
                       : 'border-line bg-surface hover:border-line-strong'
@@ -447,7 +463,7 @@ export const Bagian0Form: React.FC<Bagian0FormProps> = ({
               return (
                 <label
                   key={opt.value}
-                  className={`flex cursor-pointer items-start gap-2.5 rounded-md border p-3.5 transition-colors ${
+                  className={`flex cursor-pointer items-start gap-2.5 rounded-xl border p-3.5 transition-colors sm:rounded-md ${
                     checked
                       ? opt.value === 'Dihapus'
                         ? 'border-danger bg-danger-soft/50'

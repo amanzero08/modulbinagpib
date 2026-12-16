@@ -37,10 +37,10 @@ export const Langkah1Form: React.FC<Langkah1FormProps> = ({
   };
 
   return (
-    <div className="space-y-8">
-      <div className="space-y-3 border-b border-line pb-5">
+    <div className="space-y-6 sm:space-y-8">
+      <div className="space-y-2.5 border-b border-line pb-4 sm:space-y-3 sm:pb-5">
         <p className="eyebrow">Langkah 1 dari 5 · 7 Profil · 14 Kemampuan Utama</p>
-        <h2 className="text-2xl font-bold tracking-tight text-ink">
+        <h2 className="text-[22px] leading-tight font-bold tracking-tight text-ink sm:text-2xl">
           Kemampuan Utama (KU)
         </h2>
         <div className="prompt-callout">

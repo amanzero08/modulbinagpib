@@ -570,80 +570,98 @@ export const FormWorkspace: React.FC<FormWorkspaceProps> = ({
 
   return (
     <div className="app-shell flex flex-col">
-      {/* Mobile-native app bar (replaces global header on mobile form view) */}
-      <div className="safe-top sticky top-0 z-30 border-b border-line bg-surface/90 backdrop-blur-md lg:hidden">
-        <div className="flex h-14 items-center gap-1 px-2">
+      {/* Mobile-native iOS navigation bar (replaces global header on mobile form view) */}
+      <div className="safe-top sticky top-0 z-30 border-b border-line/80 bg-surface/90 backdrop-blur-xl lg:hidden">
+        <div className="flex h-13 items-center gap-1.5 px-2">
           <button
             type="button"
             onClick={onBackToDashboard}
             aria-label="Kembali ke daftar materi"
-            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-ink transition-colors active:bg-surface-sunken focus-visible:outline-2 focus-visible:outline-brand"
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-ink transition-colors active:bg-surface-sunken focus-visible:outline-2 focus-visible:outline-brand"
           >
             <ArrowLeft className="h-5 w-5" aria-hidden="true" />
           </button>
 
-          <div className="min-w-0 flex-1 px-1">
+          <div className="min-w-0 flex-1 pr-1">
             <div className="flex items-center gap-1.5">
-              <span className="rounded-md bg-brand-soft px-1.5 py-0.5 font-mono text-[10px] font-bold tracking-wide text-brand">
+              <span className="shrink-0 rounded-md bg-brand-soft px-1.5 py-0.5 font-mono text-[10px] font-bold tracking-wide text-brand">
                 {form.kode || 'BARU'}
               </span>
-              <span
-                className={`badge ${
-                  form.step5.status === 'submitted' ? 'badge-success' : 'badge-warning'
-                }`}
-              >
-                {form.step5.status === 'submitted' ? 'Submitted' : 'Draft'}
-              </span>
-              <span className="truncate text-[11px] text-faint">{form.jalur}</span>
+              <p className="truncate font-display text-[15px] leading-tight font-semibold text-ink">
+                {form.namaMateri || 'Materi Baru'}
+              </p>
             </div>
-            <p className="truncate font-display text-[15px] leading-tight font-semibold text-ink">
-              {form.namaMateri || 'Materi Baru'}
-            </p>
           </div>
 
-          {onShareLink && (
+          <div className="flex shrink-0 items-center gap-1">
             <button
               type="button"
-              onClick={onShareLink}
-              aria-label="Bagikan tautan kolaborasi"
-              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-muted transition-colors active:bg-surface-sunken focus-visible:outline-2 focus-visible:outline-brand"
+              onClick={() => setAiSheetOpen(true)}
+              aria-label="Buka Asisten AI dan Crosscheck"
+              className="inline-flex h-8 items-center gap-1 rounded-full border border-brand-line bg-brand-soft px-2.5 text-xs font-semibold text-brand transition-transform active:scale-95 focus-visible:outline-2 focus-visible:outline-brand"
             >
-              <Share2 className="h-[18px] w-[18px]" aria-hidden="true" />
+              <Sparkles className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
+              <span>AI</span>
             </button>
-          )}
+
+            {onShareLink && (
+              <button
+                type="button"
+                onClick={onShareLink}
+                aria-label="Bagikan tautan kolaborasi"
+                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-muted transition-colors active:bg-surface-sunken focus-visible:outline-2 focus-visible:outline-brand"
+              >
+                <Share2 className="h-[18px] w-[18px]" aria-hidden="true" />
+              </button>
+            )}
+          </div>
         </div>
 
         <div className="flex items-center justify-between gap-2 px-4 pb-2 text-[11px] text-faint">
-          <span className="inline-flex min-w-0 items-center gap-1.5 font-medium">
-            {saveState === 'saving' && (
-              <>
-                <Loader2 className="h-3 w-3 animate-spin text-brand" aria-hidden="true" />
-                Menyimpan...
-              </>
-            )}
-            {saveState === 'saved' && (
-              <>
-                <Check className="h-3 w-3 text-success-strong" aria-hidden="true" />
-                Tersimpan {savedTimeLabel}
-              </>
-            )}
-            {saveState === 'dirty' && (
-              <>
-                <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-warning" />
-                Perubahan belum disimpan
-              </>
-            )}
-            {saveState === 'offline' && (
-              <>
-                <CloudOff className="h-3 w-3 text-warning-strong" aria-hidden="true" />
-                Tersimpan lokal (Offline)
-              </>
-            )}
-          </span>
-          <span className="inline-flex shrink-0 items-center gap-1 tabular-nums">
-            <Users className="h-3 w-3 text-subtle" aria-hidden="true" />
-            {activeUsers} kolaborator
-          </span>
+          <div className="flex min-w-0 items-center gap-1.5">
+            <span
+              className={`badge py-0 text-[10px] ${
+                form.step5.status === 'submitted' ? 'badge-success' : 'badge-warning'
+              }`}
+            >
+              {form.step5.status === 'submitted' ? 'Submitted' : 'Draft'}
+            </span>
+            <span className="truncate font-medium text-muted">{form.jalur}</span>
+          </div>
+
+          <div className="flex shrink-0 items-center gap-2.5 tabular-nums">
+            <span className="inline-flex items-center gap-1 font-medium">
+              {saveState === 'saving' && (
+                <>
+                  <Loader2 className="h-3 w-3 animate-spin text-brand" aria-hidden="true" />
+                  Menyimpan...
+                </>
+              )}
+              {saveState === 'saved' && (
+                <>
+                  <Check className="h-3 w-3 text-success-strong" aria-hidden="true" />
+                  {savedTimeLabel}
+                </>
+              )}
+              {saveState === 'dirty' && (
+                <>
+                  <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-warning" />
+                  Belum disimpan
+                </>
+              )}
+              {saveState === 'offline' && (
+                <>
+                  <CloudOff className="h-3 w-3 text-warning-strong" aria-hidden="true" />
+                  Offline
+                </>
+              )}
+            </span>
+            <span aria-hidden="true" className="text-line-strong">·</span>
+            <span className="inline-flex items-center gap-1">
+              <Users className="h-3 w-3 text-subtle" aria-hidden="true" />
+              {activeUsers}
+            </span>
+          </div>
         </div>
       </div>
 
@@ -733,7 +751,7 @@ export const FormWorkspace: React.FC<FormWorkspaceProps> = ({
       />
 
       {/* Main 65 / 35 Desktop Grid */}
-      <main className="mx-auto w-full max-w-app flex-1 px-3 py-4 pb-20 sm:px-6 sm:py-8 sm:pb-8 lg:px-8">
+      <main className="mx-auto w-full max-w-app flex-1 px-4 py-4 pb-6 sm:px-6 sm:py-8 lg:px-8">
         {validationErrors.length > 0 && (
           <div
             role="alert"
@@ -756,7 +774,7 @@ export const FormWorkspace: React.FC<FormWorkspaceProps> = ({
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start lg:gap-8">
           {/* Form Area: 65% (8 of 12 cols) */}
           <div className="lg:col-span-8">
-            <div className="card-elevated p-4 sm:p-8">
+            <div className="card-elevated p-5 sm:p-8">
               <Suspense fallback={<StepLoadingFallback />}>
                 {currentStep === 0 && (
                   <Bagian0Form
@@ -814,16 +832,7 @@ export const FormWorkspace: React.FC<FormWorkspaceProps> = ({
         </div>
       </main>
 
-      {/* Mobile AI Floating Action Button + Bottom Sheet */}
-      <button
-        type="button"
-        onClick={() => setAiSheetOpen(true)}
-        className="fixed right-4 bottom-[calc(5.4rem+env(safe-area-inset-bottom))] z-30 inline-flex items-center gap-2 rounded-full bg-brand py-3 pr-4 pl-4 text-xs font-semibold text-surface shadow-lg shadow-brand/25 transition-transform active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand lg:hidden"
-      >
-        <Sparkles className="h-4 w-4 text-accent" aria-hidden="true" />
-        Asisten AI
-      </button>
-
+      {/* Mobile AI Bottom Sheet (triggered from top navbar AI pill) */}
       {aiSheetOpen && (
         <div
           role="dialog"
@@ -861,8 +870,8 @@ export const FormWorkspace: React.FC<FormWorkspaceProps> = ({
       )}
 
       {/* Bottom Sticky Navigation Footer */}
-      <footer className="safe-bottom sticky bottom-0 z-20 border-t border-line bg-surface/90 backdrop-blur-md">
-        <div className="mx-auto grid max-w-app grid-cols-[1fr_auto_1fr] items-center gap-2 px-3 py-2.5 sm:gap-3 sm:px-6 sm:py-3 lg:px-8">
+      <footer className="sticky bottom-0 z-20 border-t border-line/80 bg-surface/90 backdrop-blur-xl">
+        <div className="pb-safe-bar mx-auto grid max-w-app grid-cols-[1fr_auto_1fr] items-center gap-2.5 px-4 pt-2.5 sm:gap-3 sm:px-6 sm:py-3 lg:px-8">
           <button
             type="button"
             disabled={currentStep === 0}

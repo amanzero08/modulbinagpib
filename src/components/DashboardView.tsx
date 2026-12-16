@@ -238,9 +238,9 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
       </section>
 
       {/* Form List — mobile cards + desktop table */}
-      <section className="mt-4 overflow-hidden rounded-2xl border border-line bg-surface sm:mt-6 lg:rounded-lg">
+      <section className="mt-4 sm:mt-6 lg:overflow-hidden lg:rounded-lg lg:border lg:border-line lg:bg-surface">
         {loading ? (
-          <div className="divide-y divide-line p-4 sm:p-6">
+          <div className="divide-y divide-line rounded-2xl border border-line bg-surface p-4 sm:p-6 lg:rounded-none lg:border-0">
             {[1, 2, 3].map((row) => (
               <div key={row} className="flex items-center justify-between gap-4 py-4 animate-pulse">
                 <div className="min-w-0 flex-1 space-y-2">
@@ -252,7 +252,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
             ))}
           </div>
         ) : filteredForms.length === 0 ? (
-          <div className="flex flex-col items-center justify-center px-6 py-16 text-center">
+          <div className="flex flex-col items-center justify-center rounded-2xl border border-line bg-surface px-6 py-16 text-center lg:rounded-none lg:border-0">
             <FileText className="h-10 w-10 text-line-strong" aria-hidden="true" />
             <h2 className="mt-4 text-lg font-semibold text-ink">
               Belum ada materi yang cocok
@@ -272,8 +272,8 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
           </div>
         ) : (
           <>
-            {/* Mobile-native card list */}
-            <div className="divide-y divide-line lg:hidden">
+            {/* Mobile-native iOS inset cards */}
+            <div className="space-y-3 lg:hidden">
               {filteredForms.map((form) => {
                 const derived = derivedByForm.get(form.id);
                 const progress = derived?.progress ?? computeCompletionPercent(form);
@@ -285,7 +285,10 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                 const score = crosscheck.overallScore;
 
                 return (
-                  <article key={form.id} className="p-4">
+                  <article
+                    key={form.id}
+                    className="rounded-2xl border border-line/80 bg-surface p-4 shadow-xs"
+                  >
                     <div className="flex items-start justify-between gap-3">
                       <button
                         type="button"

@@ -119,10 +119,10 @@ export const Langkah5Form: React.FC<Langkah5FormProps> = ({
   };
 
   return (
-    <div className="space-y-8">
-      <div className="border-b border-line pb-4">
-        <p className="text-xs font-medium text-faint">Langkah 5 dari 5 · Usulan & Finalisasi</p>
-        <h2 className="mt-1 text-xl tracking-tight font-semibold text-ink">
+    <div className="space-y-6 sm:space-y-8">
+      <div className="border-b border-line pb-4 sm:pb-5">
+        <p className="eyebrow">Langkah 5 dari 5 · Usulan & Finalisasi</p>
+        <h2 className="mt-1.5 text-[22px] leading-tight font-bold tracking-tight text-ink sm:text-2xl">
           Tim Penulis & Pengajuan Materi
         </h2>
         <p className="mt-1.5 text-sm text-muted">
@@ -300,7 +300,7 @@ export const Langkah5Form: React.FC<Langkah5FormProps> = ({
       {/* Checklist Komposisi Tim */}
       <section
         aria-labelledby="checklist-heading"
-        className="rounded-lg border border-line bg-surface-muted p-5 space-y-3"
+        className="space-y-3 rounded-2xl border border-line/80 bg-surface-muted/60 p-4 sm:rounded-lg sm:p-5"
       >
         <h3 id="checklist-heading" className="text-sm font-semibold text-ink">
           Checklist Keseimbangan Tim Penulis
@@ -309,7 +309,7 @@ export const Langkah5Form: React.FC<Langkah5FormProps> = ({
           {CHECKLIST_ITEMS.map((item) => (
             <label
               key={item.key}
-              className="flex cursor-pointer items-center gap-2.5 rounded-md border border-line bg-surface px-3.5 py-2.5 text-xs font-medium text-ink-soft hover:border-line-strong"
+              className="flex min-h-11 cursor-pointer items-center gap-2.5 rounded-xl border border-line bg-surface px-3.5 py-2.5 text-xs font-medium text-ink-soft hover:border-line-strong sm:min-h-0 sm:rounded-md"
             >
               <input
                 type="checkbox"
@@ -324,7 +324,7 @@ export const Langkah5Form: React.FC<Langkah5FormProps> = ({
       </section>
 
       {/* Final Submit & Export Bar */}
-      <section className="flex flex-col justify-between gap-4 rounded-lg border border-line bg-surface p-5 sm:flex-row sm:items-center">
+      <section className="flex flex-col justify-between gap-4 rounded-2xl border border-line/80 bg-surface p-4 sm:flex-row sm:items-center sm:rounded-lg sm:p-5">
         <div>
           <p className="text-sm font-semibold text-ink">
             Siap mengajukan materi hasil kerja kelompok?

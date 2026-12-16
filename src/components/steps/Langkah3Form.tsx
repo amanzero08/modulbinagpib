@@ -59,12 +59,12 @@ export const Langkah3Form: React.FC<Langkah3FormProps> = ({
   };
 
   return (
-    <div className="space-y-8">
-      <div className="space-y-3 border-b border-line pb-5">
+    <div className="space-y-6 sm:space-y-8">
+      <div className="space-y-2.5 border-b border-line pb-4 sm:space-y-3 sm:pb-5">
         <p className="eyebrow">
           Langkah 3 dari 5 · {availablePks.length} dari 49 Perilaku Kunci ditampilkan
         </p>
-        <h2 className="text-2xl font-bold tracking-tight text-ink">
+        <h2 className="text-[22px] leading-tight font-bold tracking-tight text-ink sm:text-2xl">
           Perilaku Kunci (PK)
         </h2>
         <div className="prompt-callout">

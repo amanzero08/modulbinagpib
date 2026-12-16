@@ -57,11 +57,11 @@
 
   /* Surfaces & layout -------------------------------------------------- */
   .card-panel {
-    @apply rounded-xl border border-line bg-surface shadow-xs;
+    @apply rounded-2xl border border-line/80 bg-surface shadow-xs sm:rounded-xl;
   }
 
   .card-elevated {
-    @apply rounded-2xl border border-line bg-surface shadow-sm;
+    @apply rounded-2xl border border-line/80 bg-surface shadow-xs sm:shadow-sm;
   }
 
   .ai-panel {
@@ -128,12 +128,15 @@
 
   .field {
     min-height: 2.75rem;
-    border-radius: var(--radius-lg);
+    border-radius: 0.75rem;
+    padding-top: 0.625rem;
+    padding-bottom: 0.625rem;
   }
 
   .btn-primary,
   .btn-secondary {
     min-height: 2.75rem;
+    border-radius: 0.75rem;
   }
 
   .btn-icon {

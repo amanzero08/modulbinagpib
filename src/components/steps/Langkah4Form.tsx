@@ -74,13 +74,13 @@ export const Langkah4Form: React.FC<Langkah4FormProps> = ({
   };
 
   return (
-    <div className="space-y-8">
-      <div className="flex flex-col justify-between gap-4 border-b border-line pb-4 sm:flex-row sm:items-end">
+    <div className="space-y-6 sm:space-y-8">
+      <div className="flex flex-col justify-between gap-4 border-b border-line pb-4 sm:flex-row sm:items-end sm:pb-5">
         <div>
-          <p className="text-xs font-medium text-faint">
+          <p className="eyebrow">
             Langkah 4 dari 5 · Maksimal {MAX_TIK_LENGTH} karakter per dimensi
           </p>
-          <h2 className="mt-1 text-xl tracking-tight font-semibold text-ink">
+          <h2 className="mt-1.5 text-[22px] leading-tight font-bold tracking-tight text-ink sm:text-2xl">
             Dimensi Kompetensi (TIK)
           </h2>
           <p className="mt-1.5 text-sm text-muted">
