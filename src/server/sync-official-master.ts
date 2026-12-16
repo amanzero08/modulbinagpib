@@ -81,21 +81,25 @@ async function sync() {
   );
   if (pk2Err) throw new Error(`perilaku_kunci_t2: ${pk2Err.message}`);
 
-  // 6. Replace 756 T1<->T2 L/P relations
+  // 6. Replace 756 T1<->T2 L/P relations (batched to keep requests small)
   const { error: delRelErr } = await supabase
     .from('perilaku_kunci_relasi')
     .delete()
     .gte('pk_t1_id', 0);
   if (delRelErr) throw new Error(`delete perilaku_kunci_relasi: ${delRelErr.message}`);
 
-  const { error: relErr } = await supabase.from('perilaku_kunci_relasi').insert(
-    PERILAKU_KUNCI_RELASI.map((r) => ({
-      pk_t1_id: r.pkT1Id,
-      pk_t2_id: r.pkT2Id,
-      tipe: r.tipe,
-    }))
-  );
-  if (relErr) throw new Error(`insert perilaku_kunci_relasi: ${relErr.message}`);
+  const relationRows = PERILAKU_KUNCI_RELASI.map((r) => ({
+    pk_t1_id: r.pkT1Id,
+    pk_t2_id: r.pkT2Id,
+    tipe: r.tipe,
+  }));
+  const CHUNK_SIZE = 250;
+  for (let i = 0; i < relationRows.length; i += CHUNK_SIZE) {
+    const { error: relErr } = await supabase
+      .from('perilaku_kunci_relasi')
+      .insert(relationRows.slice(i, i + CHUNK_SIZE));
+    if (relErr) throw new Error(`insert perilaku_kunci_relasi: ${relErr.message}`);
+  }
 
   console.log(
     `Synced official master (${MASTER_DATA_VERSION}): 9 fundamental, 35 karakter, 49 PK T1, 180 PK T2, ${PERILAKU_KUNCI_RELASI.length} relasi.`

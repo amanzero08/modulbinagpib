@@ -3,6 +3,7 @@ import express from 'express';
 import http from 'node:http';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import zlib from 'node:zlib';
 import { WebSocket, WebSocketServer } from 'ws';
 import { z } from 'zod';
 import {
@@ -36,14 +37,26 @@ const __dirname = path.dirname(__filename);
 const PORT = Number(process.env.PORT || 3000);
 const isProduction = process.env.NODE_ENV === 'production';
 
-// Simple in-memory IP rate limiter
+// Simple in-memory IP rate limiter with bounded memory (prunes expired buckets)
 const rateBuckets = new Map<string, { count: number; resetAt: number }>();
+const MAX_RATE_BUCKETS = 5000;
+
+function pruneRateBuckets(now = Date.now()) {
+  for (const [key, bucket] of rateBuckets) {
+    if (bucket.resetAt <= now) rateBuckets.delete(key);
+  }
+}
+
+const ratePruneTimer = setInterval(() => pruneRateBuckets(), 5 * 60_000);
+ratePruneTimer.unref?.();
+
 function rateLimit(limitPerMin: number) {
   return (req: express.Request, res: express.Response, next: express.NextFunction) => {
     const key = `${req.ip || 'local'}:${limitPerMin}`;
     const now = Date.now();
     const bucket = rateBuckets.get(key);
     if (!bucket || bucket.resetAt <= now) {
+      if (rateBuckets.size >= MAX_RATE_BUCKETS) pruneRateBuckets(now);
       rateBuckets.set(key, { count: 1, resetAt: now + 60_000 });
       return next();
     }
@@ -240,12 +253,57 @@ const updateFormSchema = createFormSchema.extend({
     .optional(),
 });
 
-async function startServer() {
+export function createApiApp() {
   const app = express();
+  app.disable('x-powered-by');
   app.use(express.json({ limit: '2mb' }));
+
+  // Sensible baseline headers
+  app.use((_req, res, next) => {
+    res.setHeader('X-Content-Type-Options', 'nosniff');
+    res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+    next();
+  });
+
+  // Lightweight gzip compression for JSON/text payloads (no extra dependency).
+  app.use((req, res, next) => {
+    const acceptEncoding = req.headers['accept-encoding'];
+    if (
+      req.method === 'HEAD' ||
+      typeof acceptEncoding !== 'string' ||
+      !acceptEncoding.includes('gzip')
+    ) {
+      return next();
+    }
+    const originalSend = res.send.bind(res);
+    res.send = function sendCompressed(body?: unknown) {
+      if (res.getHeader('Content-Encoding') || body == null) {
+        return originalSend(body);
+      }
+      const isBuffer = Buffer.isBuffer(body);
+      const isString = typeof body === 'string';
+      if (!isBuffer && !isString) return originalSend(body);
+      const raw = isBuffer ? body : Buffer.from(body);
+      if (raw.length < 1024) return originalSend(body);
+      zlib.gzip(raw, { level: 6 }, (err, zipped) => {
+        if (err) {
+          originalSend(body);
+          return;
+        }
+        res.removeHeader('Content-Length');
+        res.setHeader('Content-Encoding', 'gzip');
+        res.setHeader('Vary', 'Accept-Encoding');
+        res.setHeader('Content-Length', String(zipped.length));
+        originalSend(zipped);
+      });
+      return res;
+    } as typeof res.send;
+    next();
+  });
 
   // Health & storage mode endpoint
   app.get('/api/health', async (_req, res) => {
+    res.setHeader('Cache-Control', 'no-store');
     const storageMode = await getStorageMode();
     return ok(res, {
       status: 'ok',
@@ -257,10 +315,23 @@ async function startServer() {
   // ============================================
   // MASTER DATA ROUTES
   // ============================================
-  app.get('/api/master/all', rateLimit(500), (_req, res) => ok(res, MASTER_DATA));
-  app.get('/api/master/profil', rateLimit(500), (_req, res) => ok(res, PROFIL_PEMIMPIN));
-  app.get('/api/master/karakter', rateLimit(500), (_req, res) => ok(res, KARAKTER_KRISTUS));
+  const setMasterCache = (res: express.Response) => {
+    res.setHeader('Cache-Control', 'public, max-age=3600, stale-while-revalidate=86400');
+  };
+  app.get('/api/master/all', rateLimit(500), (_req, res) => {
+    setMasterCache(res);
+    return ok(res, MASTER_DATA);
+  });
+  app.get('/api/master/profil', rateLimit(500), (_req, res) => {
+    setMasterCache(res);
+    return ok(res, PROFIL_PEMIMPIN);
+  });
+  app.get('/api/master/karakter', rateLimit(500), (_req, res) => {
+    setMasterCache(res);
+    return ok(res, KARAKTER_KRISTUS);
+  });
   app.get('/api/master/kemampuan-utama', rateLimit(500), (req, res) => {
+    setMasterCache(res);
     const profilId = Number(req.query.profilId);
     const items = profilId
       ? KEMAMPUAN_UTAMA.filter((ku) => ku.profilId === profilId)
@@ -268,6 +339,7 @@ async function startServer() {
     return ok(res, items);
   });
   app.get('/api/master/perilaku-kunci', rateLimit(500), (req, res) => {
+    setMasterCache(res);
     const profilId = Number(req.query.profilId);
     const items = profilId
       ? PERILAKU_KUNCI.filter((pk) => pk.profilId === profilId)
@@ -279,6 +351,7 @@ async function startServer() {
   // FORM CRUD ROUTES
   // ============================================
   app.get('/api/form', rateLimit(120), async (_req, res) => {
+    res.setHeader('Cache-Control', 'no-cache');
     try {
       const forms = await listForms();
       return ok(res, forms);
@@ -303,6 +376,7 @@ async function startServer() {
   });
 
   app.get('/api/form/:formId', rateLimit(120), async (req, res) => {
+    res.setHeader('Cache-Control', 'no-cache');
     try {
       const form = await getFormById(req.params.formId);
       if (!form) {
@@ -586,13 +660,21 @@ async function startServer() {
     }
   });
 
+  return app;
+}
+
+async function startServer() {
+  const app = createApiApp();
+
   // ============================================
   // FRONTEND (Vite dev middleware or built dist/)
   // ============================================
   const httpServer = http.createServer(app);
 
   // Attach WebSocket server on /ws for real-time collaboration
-  const wss = new WebSocketServer({ server: httpServer, path: '/ws' });
+  const wss = new WebSocketServer({ server: httpServer, path: '/ws', maxPayload: 64 * 1024 });
+  const aliveSockets = new WeakSet<WebSocket>();
+
   wss.on('connection', (ws, req) => {
     const url = new URL(req.url || '/ws', `http://${req.headers.host || 'localhost'}`);
     const formId = url.searchParams.get('formId');
@@ -600,6 +682,8 @@ async function startServer() {
       ws.close();
       return;
     }
+    aliveSockets.add(ws);
+    ws.on('pong', () => aliveSockets.add(ws));
     if (!rooms.has(formId)) {
       rooms.set(formId, new Set());
     }
@@ -631,6 +715,14 @@ async function startServer() {
       }
     });
 
+    ws.on('error', () => {
+      try {
+        ws.terminate();
+      } catch {
+        // ignore
+      }
+    });
+
     ws.on('close', () => {
       const set = rooms.get(formId);
       if (set) {
@@ -644,6 +736,24 @@ async function startServer() {
     });
   });
 
+  // Heartbeat: terminate dead connections so rooms/presence stay accurate.
+  const wsHeartbeat = setInterval(() => {
+    for (const ws of wss.clients) {
+      if (!aliveSockets.has(ws)) {
+        ws.terminate();
+        continue;
+      }
+      aliveSockets.delete(ws);
+      try {
+        ws.ping();
+      } catch {
+        ws.terminate();
+      }
+    }
+  }, 30_000);
+  wsHeartbeat.unref?.();
+  wss.on('close', () => clearInterval(wsHeartbeat));
+
   if (!isProduction) {
     const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
@@ -653,8 +763,24 @@ async function startServer() {
     app.use(vite.middlewares);
   } else {
     const distDir = path.resolve(__dirname, 'dist');
-    app.use(express.static(distDir));
+    app.use(
+      express.static(distDir, {
+        index: false,
+        setHeaders: (res, filePath) => {
+          const normalized = filePath.split(path.sep).join('/');
+          if (normalized.includes('/assets/')) {
+            // Vite emits content-hashed filenames → safe to cache forever.
+            res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
+          } else if (/\/(sw|registerSW)\.js$/.test(normalized) || normalized.endsWith('manifest.webmanifest')) {
+            res.setHeader('Cache-Control', 'no-cache');
+          } else {
+            res.setHeader('Cache-Control', 'public, max-age=3600');
+          }
+        },
+      })
+    );
     app.get('*', (_req, res) => {
+      res.setHeader('Cache-Control', 'no-cache');
       res.sendFile(path.join(distDir, 'index.html'));
     });
   }
@@ -664,7 +790,9 @@ async function startServer() {
   });
 }
 
-startServer().catch((err) => {
-  console.error('Failed to start server:', err);
-  process.exit(1);
-});
+if (!process.env.VERCEL) {
+  startServer().catch((err) => {
+    console.error('Failed to start server:', err);
+    process.exit(1);
+  });
+}

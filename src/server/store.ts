@@ -7,7 +7,7 @@ import type { WorkshopForm } from '../types/form.ts';
 
 export interface AiUsageLogEntry {
   formId?: string;
-  tipe: 'recommend' | 'crosscheck' | 'generate-tik';
+  tipe: 'recommend' | 'crosscheck' | 'generate-tik' | 'suggest-bagian0';
   inputHash: string;
   latencyMs: number;
   cached: boolean;
@@ -19,7 +19,9 @@ interface LocalDbShape {
   aiLogs: AiUsageLogEntry[];
 }
 
-const DATA_DIR = path.resolve(process.cwd(), '.data');
+const DATA_DIR = process.env.VERCEL
+  ? path.resolve('/tmp', '.data')
+  : path.resolve(process.cwd(), '.data');
 const DATA_FILE = path.join(DATA_DIR, 'forms-store.json');
 
 let supabaseClient: SupabaseClient | null = null;
@@ -196,6 +198,7 @@ function mapSupabaseRowToForm(row: Record<string, any>): WorkshopForm {
       status: s5?.status === 'submitted' ? 'submitted' : 'draft',
       submittedAt: s5?.submitted_at ?? null,
     },
+    lastCrosscheck: row.last_crosscheck ?? null,
     createdAt: row.created_at ?? new Date().toISOString(),
     updatedAt: row.updated_at ?? new Date().toISOString(),
   });
@@ -226,10 +229,10 @@ export async function getFormById(id: string): Promise<WorkshopForm | null> {
       .select('*, form_step1(*), form_step2(*), form_step3(*), form_step4(*), form_step5(*)')
       .eq('id', id)
       .maybeSingle();
-    if (!error && data) {
-      return mapSupabaseRowToForm(data);
+    if (!error) {
+      return data ? mapSupabaseRowToForm(data) : null;
     }
-    return null;
+    console.error('Supabase getFormById failed, falling back to local store:', error.message);
   }
   const db = readLocalDb();
   return db.forms.find((f) => f.id === id) ?? null;
@@ -267,7 +270,7 @@ export async function createForm(payload?: Partial<WorkshopForm>): Promise<Works
       sesi_lokakarya: newForm.sesiLokakarya || null,
     });
     if (!error) {
-      await Promise.all([
+      const stepResults = await Promise.all([
         client.from('form_step1').upsert({ form_id: newForm.id }),
         client.from('form_step2').upsert({ form_id: newForm.id }),
         client.from('form_step3').upsert({ form_id: newForm.id }),
@@ -280,8 +283,13 @@ export async function createForm(payload?: Partial<WorkshopForm>): Promise<Works
           status: newForm.step5.status,
         }),
       ]);
+      const stepError = stepResults.find((result) => result.error)?.error;
+      if (stepError) {
+        console.error('Supabase createForm step rows failed:', stepError.message);
+      }
       return newForm;
     }
+    console.error('Supabase createForm insert failed, falling back to local store:', error.message);
   }
 
   const db = readLocalDb();
@@ -311,7 +319,26 @@ export async function saveForm(
       updatedAt: now,
     };
     const client = getSupabaseClient()!;
-    await Promise.all([
+
+    // Fast path (migration 004): save master + all 5 steps atomically in ONE
+    // RPC round-trip instead of 6 parallel table writes.
+    const { error: rpcError } = await client.rpc('save_form_bundle', {
+      p_id: id,
+      p_payload: merged,
+    });
+    if (!rpcError) {
+      return merged;
+    }
+
+    const rpcMissing =
+      rpcError.code === 'PGRST202' ||
+      /save_form_bundle|could not find the function/i.test(rpcError.message || '');
+    if (!rpcMissing) {
+      throw new Error(`Supabase save_form_bundle failed: ${rpcError.message}`);
+    }
+
+    // Backward-compatible fallback when migration 004 has not been applied.
+    const results = await Promise.all([
       client
         .from('form_groups')
         .update({
@@ -402,6 +429,10 @@ export async function saveForm(
         { onConflict: 'form_id' }
       ),
     ]);
+    const writeError = results.find((result) => result.error)?.error;
+    if (writeError) {
+      throw new Error(`Supabase legacy save failed: ${writeError.message}`);
+    }
     return merged;
   }
 

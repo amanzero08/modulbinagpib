@@ -70,11 +70,25 @@ async function generateContentWithFallback(
 }
 
 const memoryCache = new Map<string, { data: unknown; expiresAt: number }>();
+const MAX_CACHE_ENTRIES = 400;
 
 function hashKey(prefix: string, payload: unknown): string {
   return createHash('sha256')
     .update(`${prefix}:${JSON.stringify(payload)}`)
     .digest('hex');
+}
+
+function pruneCache(): void {
+  const now = Date.now();
+  for (const [key, entry] of memoryCache) {
+    if (entry.expiresAt <= now) memoryCache.delete(key);
+  }
+  // Drop oldest entries first if still over budget (Map preserves insertion order).
+  while (memoryCache.size >= MAX_CACHE_ENTRIES) {
+    const oldestKey = memoryCache.keys().next().value;
+    if (oldestKey === undefined) break;
+    memoryCache.delete(oldestKey);
+  }
 }
 
 function getCached<T>(key: string): T | null {
@@ -87,27 +101,51 @@ function getCached<T>(key: string): T | null {
 }
 
 function setCached(key: string, data: unknown, ttlSeconds: number): void {
+  if (memoryCache.has(key)) memoryCache.delete(key);
+  if (memoryCache.size >= MAX_CACHE_ENTRIES) pruneCache();
   memoryCache.set(key, { data, expiresAt: Date.now() + ttlSeconds * 1000 });
 }
+
+let aiClient: GoogleGenAI | null = null;
+let aiClientApiKey = '';
 
 function createAiClient(): GoogleGenAI {
   const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey || apiKey === 'MY_GEMINI_API_KEY') {
     throw new Error('GEMINI_API_KEY belum dikonfigurasi pada server.');
   }
-  return new GoogleGenAI({
-    apiKey,
-    httpOptions: {
-      headers: {
-        'User-Agent': 'aistudio-build',
+  // Reuse the SDK client (and its HTTP connection pool) across requests.
+  if (!aiClient || aiClientApiKey !== apiKey) {
+    aiClient = new GoogleGenAI({
+      apiKey,
+      httpOptions: {
+        headers: {
+          'User-Agent': 'aistudio-build',
+        },
       },
-    },
-  });
+    });
+    aiClientApiKey = apiKey;
+  }
+  return aiClient;
 }
 
 function parseJsonSafe<T>(raw: string | undefined): T {
-  const cleaned = (raw ?? '').trim().replace(/^```json\s*/i, '').replace(/```$/, '').trim();
-  return JSON.parse(cleaned) as T;
+  const cleaned = (raw ?? '')
+    .trim()
+    .replace(/^```json\s*/i, '')
+    .replace(/^```\s*/i, '')
+    .replace(/```$/, '')
+    .trim();
+  try {
+    return JSON.parse(cleaned) as T;
+  } catch {
+    const start = cleaned.indexOf('{');
+    const end = cleaned.lastIndexOf('}');
+    if (start !== -1 && end > start) {
+      return JSON.parse(cleaned.slice(start, end + 1)) as T;
+    }
+    throw new Error('Respons AI bukan JSON yang valid.');
+  }
 }
 
 export async function generateRecommendations(params: {
@@ -132,7 +170,7 @@ export async function generateRecommendations(params: {
   const key = hashKey(`rec:step${step}`, context);
   const cached = getCached<AiRecommendationItem[]>(key);
   if (cached) {
-    await logAiUsage({
+    void logAiUsage({
       formId,
       tipe: 'recommend',
       inputHash: key,
@@ -304,7 +342,7 @@ ${pkText}`;
   });
 
   setCached(key, enriched, 86400);
-  await logAiUsage({
+  void logAiUsage({
     formId,
     tipe: 'recommend',
     inputHash: key,
@@ -336,7 +374,7 @@ export async function runAiCrosscheck(params: {
   const key = hashKey('crosscheck', params);
   const cached = getCached<CrosscheckResult>(key);
   if (cached) {
-    await logAiUsage({
+    void logAiUsage({
       formId: params.formId,
       tipe: 'crosscheck',
       inputHash: key,
@@ -450,7 +488,7 @@ Berikan overallScore (0-100), status ("pass" | "warning" | "fail"), message sing
   };
 
   setCached(key, result, 300);
-  await logAiUsage({
+  void logAiUsage({
     formId: params.formId,
     tipe: 'crosscheck',
     inputHash: key,
@@ -489,7 +527,7 @@ export async function generateTikWithAi(params: {
   }>(key);
 
   if (cached) {
-    await logAiUsage({
+    void logAiUsage({
       formId: params.formId,
       tipe: 'generate-tik',
       inputHash: key,
@@ -579,7 +617,7 @@ Tugas: Rumuskan 4 TIK (masing-masing 1–2 kalimat yang jelas, operasional, menc
   };
 
   setCached(key, sanitized, 3600);
-  await logAiUsage({
+  void logAiUsage({
     formId: params.formId,
     tipe: 'generate-tik',
     inputHash: key,
@@ -618,9 +656,9 @@ export async function suggestBagian0Context(params: {
   if (!params.bypassCache) {
     const cached = getCached<Bagian0KelompokCSuggestion>(key);
     if (cached) {
-      await logAiUsage({
+      void logAiUsage({
         formId: params.formId,
-        tipe: 'recommend',
+        tipe: 'suggest-bagian0',
         inputHash: key,
         latencyMs: 1,
         cached: true,
@@ -689,9 +727,9 @@ Buatkan 4 rumusan untuk Bagian 0 Kelompok C (Deskripsi & Tujuan) dalam bahasa In
   };
 
   setCached(key, sanitized, 86400);
-  await logAiUsage({
+  void logAiUsage({
     formId: params.formId,
-    tipe: 'recommend',
+    tipe: 'suggest-bagian0',
     inputHash: key,
     latencyMs,
     cached: false,

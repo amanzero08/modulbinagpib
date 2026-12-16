@@ -1,11 +1,37 @@
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import React, { lazy, Suspense, useCallback, useEffect, useMemo, useState } from 'react';
 import { CheckCircle2, Info, X, XCircle } from 'lucide-react';
-import { DashboardView } from './components/DashboardView.tsx';
-import { FormWorkspace } from './components/FormWorkspace.tsx';
 import { Header, OfflineIndicator } from './components/Header.tsx';
 import { SEED_FORMS } from './data/master-data.ts';
 import { createBlankForm } from './lib/form-logic.ts';
 import type { WorkshopForm } from './types/form.ts';
+
+// Route-level code splitting: Dashboard and Workspace load on demand.
+const DashboardView = lazy(() =>
+  import('./components/DashboardView.tsx').then((m) => ({ default: m.DashboardView }))
+);
+const FormWorkspace = lazy(() =>
+  import('./components/FormWorkspace.tsx').then((m) => ({ default: m.FormWorkspace }))
+);
+
+function ViewLoadingFallback() {
+  return (
+    <div
+      className="mx-auto w-full max-w-app px-4 py-8 sm:px-6 lg:px-8"
+      aria-busy="true"
+      aria-label="Memuat tampilan"
+    >
+      <div className="card-elevated space-y-4 p-6 sm:p-8">
+        <div className="h-3 w-32 animate-pulse rounded bg-skeleton" />
+        <div className="h-7 w-72 max-w-full animate-pulse rounded bg-surface-sunken" />
+        <div className="h-3 w-full max-w-xl animate-pulse rounded bg-surface-sunken" />
+        <div className="mt-6 grid gap-4 sm:grid-cols-2">
+          <div className="h-24 animate-pulse rounded-xl bg-surface-muted" />
+          <div className="h-24 animate-pulse rounded-xl bg-surface-muted" />
+        </div>
+      </div>
+    </div>
+  );
+}
 
 interface ToastMessage {
   id: number;
@@ -242,24 +268,26 @@ export default function App() {
         onShareLink={activeForm ? () => void handleShareLink() : undefined}
       />
 
-      {activeForm ? (
-        <FormWorkspace
-          initialForm={activeForm}
-          clientId={clientId}
-          onSavedForm={handleSavedForm}
-          onNotify={notify}
-          onBackToDashboard={() => navigateTo('/', null)}
-        />
-      ) : (
-        <DashboardView
-          forms={forms}
-          loading={loadingForms}
-          onOpenForm={(id) => navigateTo(`/form/${id}`, id)}
-          onCreateNew={() => void handleCreateNew()}
-          onDuplicateForm={(f) => void handleDuplicateForm(f)}
-          onDeleteForm={(id) => void handleDeleteForm(id)}
-        />
-      )}
+      <Suspense fallback={<ViewLoadingFallback />}>
+        {activeForm ? (
+          <FormWorkspace
+            initialForm={activeForm}
+            clientId={clientId}
+            onSavedForm={handleSavedForm}
+            onNotify={notify}
+            onBackToDashboard={() => navigateTo('/', null)}
+          />
+        ) : (
+          <DashboardView
+            forms={forms}
+            loading={loadingForms}
+            onOpenForm={(id) => navigateTo(`/form/${id}`, id)}
+            onCreateNew={() => void handleCreateNew()}
+            onDuplicateForm={(f) => void handleDuplicateForm(f)}
+            onDeleteForm={(id) => void handleDeleteForm(id)}
+          />
+        )}
+      </Suspense>
 
       <OfflineIndicator />
 

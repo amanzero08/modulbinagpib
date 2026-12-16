@@ -1,4 +1,4 @@
-import excelMaster from './excel-master.json';
+import excelMaster from './excel-master.json' with { type: 'json' };
 import type {
   KarakterKristus,
   KemampuanUtama,

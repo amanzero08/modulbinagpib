@@ -25,7 +25,10 @@ services:
       JWT_EXP: 3600
     volumes:
       - supabase_db_data:/var/lib/postgresql/data
-      - ./supabase/init/001_initial.sql:/docker-entrypoint-initdb.d/zz-gpib-schema.sql:ro
+      - ./supabase/init/001_initial.sql:/docker-entrypoint-initdb.d/zz-gpib-001-schema.sql:ro
+      - ./supabase/migrations/002_add_bagian0_context.sql:/docker-entrypoint-initdb.d/zz-gpib-002-context.sql:ro
+      - ./supabase/migrations/003_excel_master_and_t2.sql:/docker-entrypoint-initdb.d/zz-gpib-003-master.sql:ro
+      - ./supabase/migrations/004_performance_and_integrity.sql:/docker-entrypoint-initdb.d/zz-gpib-004-performance.sql:ro
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U postgres -h localhost"]
       interval: 5s

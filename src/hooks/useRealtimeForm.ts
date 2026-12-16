@@ -7,6 +7,9 @@ interface UseRealtimeFormOptions {
   onRemoteUpdate: (updatedForm: WorkshopForm) => void;
 }
 
+const HEARTBEAT_INTERVAL_MS = 25_000;
+const MAX_RECONNECT_DELAY_MS = 30_000;
+
 export function useRealtimeForm({
   formId,
   clientId,
@@ -22,7 +25,20 @@ export function useRealtimeForm({
 
     let ws: WebSocket | null = null;
     let reconnectTimer: number | null = null;
+    let heartbeatTimer: number | null = null;
     let closedByCleanup = false;
+    let attempt = 0;
+
+    const clearTimers = () => {
+      if (reconnectTimer) {
+        window.clearTimeout(reconnectTimer);
+        reconnectTimer = null;
+      }
+      if (heartbeatTimer) {
+        window.clearInterval(heartbeatTimer);
+        heartbeatTimer = null;
+      }
+    };
 
     const connect = () => {
       if (closedByCleanup) return;
@@ -35,7 +51,13 @@ export function useRealtimeForm({
       }
 
       ws.onopen = () => {
+        attempt = 0;
         setConnected(true);
+        heartbeatTimer = window.setInterval(() => {
+          if (ws?.readyState === WebSocket.OPEN) {
+            ws.send(JSON.stringify({ event: 'ping' }));
+          }
+        }, HEARTBEAT_INTERVAL_MS);
       };
 
       ws.onmessage = (event) => {
@@ -57,8 +79,21 @@ export function useRealtimeForm({
 
       ws.onclose = () => {
         setConnected(false);
+        if (heartbeatTimer) {
+          window.clearInterval(heartbeatTimer);
+          heartbeatTimer = null;
+        }
         if (!closedByCleanup) {
-          reconnectTimer = window.setTimeout(connect, 3500);
+          // Exponential backoff with jitter to avoid reconnect storms.
+          const delay = Math.min(
+            MAX_RECONNECT_DELAY_MS,
+            1_000 * 2 ** Math.min(attempt, 5)
+          );
+          attempt += 1;
+          reconnectTimer = window.setTimeout(
+            connect,
+            delay + Math.floor(Math.random() * 400)
+          );
         }
       };
 
@@ -71,7 +106,7 @@ export function useRealtimeForm({
 
     return () => {
       closedByCleanup = true;
-      if (reconnectTimer) window.clearTimeout(reconnectTimer);
+      clearTimers();
       ws?.close();
     };
   }, [formId, clientId]);

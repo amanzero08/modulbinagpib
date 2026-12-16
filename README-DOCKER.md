@@ -24,7 +24,10 @@ Stack ini menyediakan instance **Supabase Self-Hosted** (PostgreSQL 15, PostgRES
    - **PostgreSQL Direct:** `localhost:54352` (user: `postgres`, db: `postgres`, port disesuaikan agar tidak bentrok dengan instance Postgres lain di `54322`)
 
 ## Skema & Seed Otomatis
-File `supabase/init/001_initial.sql` otomatis dijalankan saat container PostgreSQL pertama kali dibuat. Skema mencakup:
-- Master data PKUPPG III: **7 Profil Pemimpin**, **14 Kemampuan Utama**, **35 Karakter Kristus**, **49 Perilaku Kunci**
-- Tabel form kolaboratif: `form_groups`, `form_step1`–`form_step5`, `ai_usage_logs`
-- Publikasi `supabase_realtime` aktif untuk sinkronisasi real-time antar-anggota kelompok.
+File `supabase/init/001_initial.sql` beserta seluruh migrasi `supabase/migrations/002`–`004` otomatis dijalankan saat container PostgreSQL pertama kali dibuat (urutan alfabetis setelah init bawaan Supabase). Skema mencakup:
+- Master data PKUPPG III: **7 Profil Pemimpin**, **14 Kemampuan Utama**, **35 Karakter Kristus**, **49 Perilaku Kunci**, serta tabel master resmi Excel (`kompetensi_fundamental`, `perilaku_kunci_t2`, `perilaku_kunci_relasi`) — isi tabel resmi Excel dengan menjalankan `npm run sync-master` setelah `.env` terisi
+- Tabel form kolaboratif: `form_groups` (termasuk `last_crosscheck`, `parameter_terkait`), `form_step1`–`form_step5`, `ai_usage_logs`
+- Indeks performa untuk daftar form, log AI, dan relasi matriks; fungsi RPC `save_form_bundle` untuk penyimpanan atomik satu round-trip; trigger `updated_at`
+- RLS eksplisit untuk model tautan lokakarya tanpa-auth (master data read-only, data form baca/tulis) serta publikasi `supabase_realtime` untuk sinkronisasi real-time antar-anggota kelompok.
+
+> Catatan: jika volume PostgreSQL sudah terlanjur dibuat sebelum perubahan ini, terapkan migrasi 002–004 secara manual melalui Supabase SQL Editor / `psql`.

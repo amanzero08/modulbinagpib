@@ -1,7 +1,11 @@
 import React from 'react';
 import { CheckCircle2, Download, FileDown, Send } from 'lucide-react';
-import { downloadFormJson, downloadFormPdf } from '../../lib/pdf-export.ts';
+import { downloadFormJson } from '../../lib/json-export.ts';
 import type { PenulisPeran, TimPenulisChecklist, WorkshopForm } from '../../types/form.ts';
+
+function downloadPdfLazy(form: WorkshopForm) {
+  void import('../../lib/pdf-export.ts').then((mod) => mod.downloadFormPdf(form));
+}
 
 interface Langkah5FormProps {
   form: WorkshopForm;
@@ -149,7 +153,7 @@ export const Langkah5Form: React.FC<Langkah5FormProps> = ({
           <div className="flex items-center gap-2 shrink-0">
             <button
               type="button"
-              onClick={() => downloadFormPdf(form)}
+              onClick={() => downloadPdfLazy(form)}
               className="btn-primary px-3.5 py-2 text-xs"
             >
               <FileDown className="h-3.5 w-3.5" aria-hidden="true" />
@@ -334,7 +338,7 @@ export const Langkah5Form: React.FC<Langkah5FormProps> = ({
         <div className="flex flex-wrap items-center gap-2.5 shrink-0">
           <button
             type="button"
-            onClick={() => downloadFormPdf(form)}
+            onClick={() => downloadPdfLazy(form)}
             className="btn-secondary px-3.5 py-2.5 text-sm"
           >
             <FileDown className="h-4 w-4 text-muted" aria-hidden="true" />

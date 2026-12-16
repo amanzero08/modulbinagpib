@@ -10,3 +10,6 @@ coverage/
 .data/
 .aistudio/
 ~$*
+
+.vercel
+.env*

@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useDeferredValue, useMemo, useState } from 'react';
 import {
   ArrowRight,
   Copy,
@@ -10,7 +10,7 @@ import {
   Trash2,
 } from 'lucide-react';
 import { computeCompletionPercent, runStructuralCrosscheck } from '../lib/form-logic.ts';
-import { downloadFormJson, downloadFormPdf } from '../lib/pdf-export.ts';
+import { downloadFormJson } from '../lib/json-export.ts';
 import { usePWAInstall } from '../hooks/usePWAInstall.ts';
 import type { JalurMateri, WorkshopForm } from '../types/form.ts';
 
@@ -40,10 +40,31 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
   onDeleteForm,
 }) => {
   const [search, setSearch] = useState('');
+  const deferredSearch = useDeferredValue(search);
   const [jalurFilter, setJalurFilter] = useState<'Semua' | JalurMateri>('Semua');
   const [statusFilter, setStatusFilter] = useState<'semua' | 'draft' | 'submitted'>('semua');
   const [pendingDeleteId, setPendingDeleteId] = useState<string | null>(null);
   const { isInstallable, isInstalled, install } = usePWAInstall();
+
+  // Derived metrics are computed once per `forms` change, not on every filter/search render.
+  const derivedByForm = useMemo(() => {
+    const map = new Map<
+      string,
+      {
+        progress: number;
+        crosscheck: ReturnType<typeof runStructuralCrosscheck>;
+        activeMembers: WorkshopForm['anggotaTim'];
+      }
+    >();
+    for (const f of forms) {
+      map.set(f.id, {
+        progress: computeCompletionPercent(f),
+        crosscheck: f.lastCrosscheck ?? runStructuralCrosscheck(f),
+        activeMembers: f.anggotaTim.filter((m) => m.nama.trim()),
+      });
+    }
+    return map;
+  }, [forms]);
 
   const stats = useMemo(() => {
     const total = forms.length;
@@ -52,17 +73,17 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
     const avgScore =
       total > 0
         ? Math.round(
-            forms.reduce((acc, f) => {
-              const score = f.lastCrosscheck?.overallScore ?? runStructuralCrosscheck(f).overallScore;
-              return acc + score;
-            }, 0) / total
+            forms.reduce(
+              (acc, f) => acc + (derivedByForm.get(f.id)?.crosscheck.overallScore ?? 0),
+              0
+            ) / total
           )
         : 0;
     return { total, submitted, draft, avgScore };
-  }, [forms]);
+  }, [forms, derivedByForm]);
 
   const filteredForms = useMemo(() => {
-    const q = search.trim().toLowerCase();
+    const q = deferredSearch.trim().toLowerCase();
     return forms.filter((f) => {
       if (jalurFilter !== 'Semua' && f.jalur !== jalurFilter) return false;
       if (statusFilter !== 'semua' && f.step5.status !== statusFilter) return false;
@@ -75,7 +96,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
         memberNames.includes(q)
       );
     });
-  }, [forms, search, jalurFilter, statusFilter]);
+  }, [forms, deferredSearch, jalurFilter, statusFilter]);
 
   return (
     <main className="mx-auto max-w-app px-4 py-8 sm:px-6 lg:px-8">
@@ -257,10 +278,12 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
               </thead>
               <tbody className="divide-y divide-line">
                 {filteredForms.map((form) => {
-                  const progress = computeCompletionPercent(form);
+                  const derived = derivedByForm.get(form.id);
+                  const progress = derived?.progress ?? computeCompletionPercent(form);
                   const crosscheck =
-                    form.lastCrosscheck ?? runStructuralCrosscheck(form);
-                  const activeMembers = form.anggotaTim.filter((m) => m.nama.trim());
+                    derived?.crosscheck ?? form.lastCrosscheck ?? runStructuralCrosscheck(form);
+                  const activeMembers =
+                    derived?.activeMembers ?? form.anggotaTim.filter((m) => m.nama.trim());
                   const isSubmitted = form.step5.status === 'submitted';
 
                   return (
@@ -366,7 +389,11 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                             type="button"
                             aria-label={`Unduh PDF untuk ${form.kode || form.namaMateri}`}
                             title="Unduh PDF"
-                            onClick={() => downloadFormPdf(form)}
+                            onClick={() => {
+                              void import('../lib/pdf-export.ts').then((mod) =>
+                                mod.downloadFormPdf(form)
+                              );
+                            }}
                             className="rounded-md p-1.5 text-faint hover:bg-surface-sunken hover:text-ink"
                           >
                             <FileDown className="h-4 w-4" />

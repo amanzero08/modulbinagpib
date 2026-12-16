@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import React, { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   AlertCircle,
   ArrowLeft,
@@ -28,11 +28,35 @@ import type {
 import { AiAssistantPanel } from './AiAssistantPanel.tsx';
 import { FormStepper, FORM_STEPS } from './FormStepper.tsx';
 import { Bagian0Form } from './steps/Bagian0Form.tsx';
-import { Langkah1Form } from './steps/Langkah1Form.tsx';
-import { Langkah2Form } from './steps/Langkah2Form.tsx';
-import { Langkah3Form } from './steps/Langkah3Form.tsx';
-import { Langkah4Form } from './steps/Langkah4Form.tsx';
-import { Langkah5Form } from './steps/Langkah5Form.tsx';
+
+// Steps 1–5 are loaded on demand so the initial workspace chunk stays lean.
+const Langkah1Form = lazy(() =>
+  import('./steps/Langkah1Form.tsx').then((m) => ({ default: m.Langkah1Form }))
+);
+const Langkah2Form = lazy(() =>
+  import('./steps/Langkah2Form.tsx').then((m) => ({ default: m.Langkah2Form }))
+);
+const Langkah3Form = lazy(() =>
+  import('./steps/Langkah3Form.tsx').then((m) => ({ default: m.Langkah3Form }))
+);
+const Langkah4Form = lazy(() =>
+  import('./steps/Langkah4Form.tsx').then((m) => ({ default: m.Langkah4Form }))
+);
+const Langkah5Form = lazy(() =>
+  import('./steps/Langkah5Form.tsx').then((m) => ({ default: m.Langkah5Form }))
+);
+
+function StepLoadingFallback() {
+  return (
+    <div className="space-y-5 animate-pulse" aria-busy="true" aria-label="Memuat langkah">
+      <div className="h-3 w-40 rounded bg-skeleton" />
+      <div className="h-7 w-64 max-w-full rounded bg-surface-sunken" />
+      <div className="h-16 rounded-xl bg-surface-muted" />
+      <div className="h-10 rounded-lg bg-surface-muted" />
+      <div className="h-10 rounded-lg bg-surface-muted" />
+    </div>
+  );
+}
 
 interface FormWorkspaceProps {
   initialForm: WorkshopForm;
@@ -82,6 +106,7 @@ export const FormWorkspace: React.FC<FormWorkspaceProps> = ({
 
   const isOnline = useOnlineStatus();
   const dirtyRef = useRef(false);
+  const changeSeqRef = useRef(0);
   const formRef = useRef(form);
   formRef.current = form;
 
@@ -118,6 +143,7 @@ export const FormWorkspace: React.FC<FormWorkspaceProps> = ({
 
   const persistForm = useCallback(
     async (targetForm: WorkshopForm, silent = true): Promise<WorkshopForm | null> => {
+      const startSeq = changeSeqRef.current;
       // Always save to localStorage immediately for offline resilience
       try {
         localStorage.setItem(`${LOCAL_DRAFT_PREFIX}${targetForm.id}`, JSON.stringify(targetForm));
@@ -149,8 +175,11 @@ export const FormWorkspace: React.FC<FormWorkspaceProps> = ({
           throw new Error(json?.error?.message || 'Gagal menyimpan ke server');
         }
         const saved = json.data as WorkshopForm;
-        dirtyRef.current = false;
-        setSaveState('saved');
+        // If the user kept typing while the request was in flight, stay dirty
+        // so the next auto-save cycle persists the newer edits too.
+        const changedMeanwhile = changeSeqRef.current !== startSeq;
+        dirtyRef.current = changedMeanwhile;
+        setSaveState(changedMeanwhile ? 'dirty' : 'saved');
         setLastSavedAt(saved.updatedAt);
         onSavedForm(saved);
         if (!silent) {
@@ -158,6 +187,7 @@ export const FormWorkspace: React.FC<FormWorkspaceProps> = ({
         }
         return saved;
       } catch {
+        dirtyRef.current = true;
         setSaveState('offline');
         if (!silent) {
           onNotify('Koneksi server terputus. Draf tetap aman tersimpan di browser.', 'error');
@@ -188,6 +218,7 @@ export const FormWorkspace: React.FC<FormWorkspaceProps> = ({
   const handleFormChange = useCallback((updater: (prev: WorkshopForm) => WorkshopForm) => {
     setForm((prev) => {
       const next = updater(prev);
+      changeSeqRef.current += 1;
       dirtyRef.current = true;
       setSaveState('dirty');
       setValidationErrors([]);
@@ -604,51 +635,53 @@ export const FormWorkspace: React.FC<FormWorkspaceProps> = ({
           {/* Form Area: 65% (8 of 12 cols) */}
           <div className="lg:col-span-8">
             <div className="card-elevated p-6 sm:p-8">
-              {currentStep === 0 && (
-                <Bagian0Form
-                  form={form}
-                  onChange={handleFormChange}
-                  onArchiveDeleted={handleArchiveDeleted}
-                />
-              )}
-              {currentStep === 1 && (
-                <Langkah1Form
-                  form={form}
-                  recommendations={recommendationsByStep[1] ?? []}
-                  onChange={handleFormChange}
-                />
-              )}
-              {currentStep === 2 && (
-                <Langkah2Form
-                  form={form}
-                  recommendations={recommendationsByStep[2] ?? []}
-                  onChange={handleFormChange}
-                />
-              )}
-              {currentStep === 3 && (
-                <Langkah3Form
-                  form={form}
-                  recommendations={recommendationsByStep[3] ?? []}
-                  onChange={handleFormChange}
-                />
-              )}
-              {currentStep === 4 && (
-                <Langkah4Form
-                  form={form}
-                  generatingTik={generatingTik}
-                  tikError={tikError}
-                  onGenerateTik={() => void handleGenerateTik()}
-                  onChange={handleFormChange}
-                />
-              )}
-              {currentStep === 5 && (
-                <Langkah5Form
-                  form={form}
-                  submitting={submitting}
-                  onChange={handleFormChange}
-                  onSubmitForm={() => void handleSubmitForm()}
-                />
-              )}
+              <Suspense fallback={<StepLoadingFallback />}>
+                {currentStep === 0 && (
+                  <Bagian0Form
+                    form={form}
+                    onChange={handleFormChange}
+                    onArchiveDeleted={handleArchiveDeleted}
+                  />
+                )}
+                {currentStep === 1 && (
+                  <Langkah1Form
+                    form={form}
+                    recommendations={recommendationsByStep[1] ?? []}
+                    onChange={handleFormChange}
+                  />
+                )}
+                {currentStep === 2 && (
+                  <Langkah2Form
+                    form={form}
+                    recommendations={recommendationsByStep[2] ?? []}
+                    onChange={handleFormChange}
+                  />
+                )}
+                {currentStep === 3 && (
+                  <Langkah3Form
+                    form={form}
+                    recommendations={recommendationsByStep[3] ?? []}
+                    onChange={handleFormChange}
+                  />
+                )}
+                {currentStep === 4 && (
+                  <Langkah4Form
+                    form={form}
+                    generatingTik={generatingTik}
+                    tikError={tikError}
+                    onGenerateTik={() => void handleGenerateTik()}
+                    onChange={handleFormChange}
+                  />
+                )}
+                {currentStep === 5 && (
+                  <Langkah5Form
+                    form={form}
+                    submitting={submitting}
+                    onChange={handleFormChange}
+                    onSubmitForm={() => void handleSubmitForm()}
+                  />
+                )}
+              </Suspense>
             </div>
           </div>
 
