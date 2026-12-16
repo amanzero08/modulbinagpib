@@ -3,8 +3,23 @@ import { CheckCircle2, Download, FileDown, Send } from 'lucide-react';
 import { downloadFormJson } from '../../lib/json-export.ts';
 import type { PenulisPeran, TimPenulisChecklist, WorkshopForm } from '../../types/form.ts';
 
-function downloadPdfLazy(form: WorkshopForm) {
-  void import('../../lib/pdf-export.ts').then((mod) => mod.downloadFormPdf(form));
+async function runPdfAction(form: WorkshopForm, mode: 'download' | 'preview') {
+  try {
+    const mod = await import('../../lib/pdf-export.ts');
+    if (mode === 'preview') {
+      mod.previewFormPdf(form);
+    } else {
+      mod.downloadFormPdf(form);
+    }
+  } catch (err) {
+    console.error('PDF action failed:', err);
+    const msg = err instanceof Error ? err.message : String(err ?? '');
+    if (/Failed to fetch dynamically imported module|Importing a module script failed|ChunkLoadError/i.test(msg)) {
+      window.location.reload();
+      return;
+    }
+    window.alert('Gagal membuat PDF. Silakan muat ulang halaman dan coba lagi.');
+  }
 }
 
 interface Langkah5FormProps {
@@ -153,7 +168,7 @@ export const Langkah5Form: React.FC<Langkah5FormProps> = ({
           <div className="flex items-center gap-2 shrink-0">
             <button
               type="button"
-              onClick={() => downloadPdfLazy(form)}
+              onClick={() => void runPdfAction(form, 'download')}
               className="btn-primary px-3.5 py-2 text-xs"
             >
               <FileDown className="h-3.5 w-3.5" aria-hidden="true" />
@@ -338,7 +353,7 @@ export const Langkah5Form: React.FC<Langkah5FormProps> = ({
         <div className="flex flex-wrap items-center gap-2.5 shrink-0">
           <button
             type="button"
-            onClick={() => downloadPdfLazy(form)}
+            onClick={() => void runPdfAction(form, 'preview')}
             className="btn-secondary px-3.5 py-2.5 text-sm"
           >
             <FileDown className="h-4 w-4 text-muted" aria-hidden="true" />

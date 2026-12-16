@@ -411,9 +411,17 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                         aria-label={`Unduh PDF untuk ${form.kode || form.namaMateri}`}
                         title="Unduh PDF"
                         onClick={() => {
-                          void import('../lib/pdf-export.ts').then((mod) =>
-                            mod.downloadFormPdf(form)
-                          );
+                          void import('../lib/pdf-export.ts')
+                            .then((mod) => mod.downloadFormPdf(form))
+                            .catch((err) => {
+                              console.error('PDF download failed:', err);
+                              const msg = err instanceof Error ? err.message : String(err ?? '');
+                              if (/Failed to fetch dynamically imported module|Importing a module script failed/i.test(msg)) {
+                                window.location.reload();
+                              } else {
+                                window.alert('Gagal mengunduh PDF. Silakan muat ulang halaman.');
+                              }
+                            });
                         }}
                         className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-line bg-surface text-faint transition-colors active:bg-surface-sunken"
                       >

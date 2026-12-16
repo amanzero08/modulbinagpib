@@ -1332,10 +1332,51 @@ export function generateFormPdf(form: WorkshopForm): jsPDF {
   return doc;
 }
 
-export function downloadFormPdf(form: WorkshopForm): void {
-  const doc = generateFormPdf(form);
+function buildPdfFilename(form: WorkshopForm): string {
   const safeName = `${form.kode || 'form'}-${form.namaMateri || 'materi'}`
     .replace(/[^a-zA-Z0-9-_]+/g, '-')
     .slice(0, 60);
-  doc.save(`form-${safeName}.pdf`);
+  return `form-${safeName}.pdf`;
+}
+
+function triggerBlobDownload(blob: Blob, filename: string): void {
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = filename;
+  link.rel = 'noopener';
+  link.style.display = 'none';
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+  window.setTimeout(() => URL.revokeObjectURL(url), 15_000);
+}
+
+export function downloadFormPdf(form: WorkshopForm): void {
+  const doc = generateFormPdf(form);
+  const filename = buildPdfFilename(form);
+  try {
+    const blob = doc.output('blob');
+    triggerBlobDownload(blob, filename);
+  } catch {
+    doc.save(filename);
+  }
+}
+
+export function previewFormPdf(form: WorkshopForm): void {
+  const doc = generateFormPdf(form);
+  const filename = buildPdfFilename(form);
+  try {
+    const blob = doc.output('blob');
+    const url = URL.createObjectURL(blob);
+    const opened = window.open(url, '_blank', 'noopener');
+    if (!opened) {
+      // Popup blocked (common on mobile/PWA): fall back to direct download.
+      triggerBlobDownload(blob, filename);
+      return;
+    }
+    window.setTimeout(() => URL.revokeObjectURL(url), 60_000);
+  } catch {
+    doc.save(filename);
+  }
 }
